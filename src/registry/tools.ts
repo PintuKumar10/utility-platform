@@ -206,6 +206,32 @@ export const TOOLS: ToolMeta[] = [
   { id: 'retirement-planner', name: 'Retirement Planner', description: 'Project retirement corpus, expenses and shortfall.', category: 'calculators', keywords: ['retirement', 'corpus', 'planning', 'finance'] },
   { id: 'savings-goal', name: 'Savings Goal Calculator', description: 'Find time or monthly savings needed to reach a goal.', category: 'calculators', keywords: ['savings', 'goal', 'target', 'finance'] },
   { id: 'shoe-size', name: 'Shoe Size Converter', description: 'Convert between EU, UK, US and CM shoe sizes.', category: 'calculators', keywords: ['shoe', 'size', 'convert'] },
+
+// --- BATCH 8 ---
+  { id: 'image-to-ascii', name: 'Image to ASCII Art', description: 'Convert any image to ASCII art.', category: 'image', keywords: ['ascii', 'art', 'convert', 'text'] },
+  { id: 'image-edge-detect', name: 'Image Edge Detection', description: 'Detect edges using the Sobel operator.', category: 'image', keywords: ['edge', 'sobel', 'detect', 'outline'] },
+  { id: 'image-median-filter', name: 'Image Median Filter', description: 'Denoise an image with a 3×3 median filter.', category: 'image', keywords: ['median', 'denoise', 'filter', 'noise'] },
+  { id: 'image-posterize', name: 'Image Posterize', description: 'Reduce the number of colors per channel.', category: 'image', keywords: ['posterize', 'quantize', 'color', 'reduce'] },
+  { id: 'pdf-insert-text', name: 'PDF Insert Text', description: 'Add text (like "DRAFT") to every page of a PDF.', category: 'pdf', keywords: ['pdf', 'text', 'stamp', 'label'] },
+  { id: 'css-specificity', name: 'CSS Specificity Calculator', description: 'Calculate the specificity of a CSS selector.', category: 'developer', keywords: ['css', 'specificity', 'selector'] },
+  { id: 'json-path', name: 'JSON Path Evaluator', description: 'Query JSON with a simple path syntax.', category: 'developer', keywords: ['json', 'path', 'query', 'jsonpath'] },
+  { id: 'csv-to-sql', name: 'CSV to SQL INSERT', description: 'Convert CSV rows into INSERT statements.', category: 'developer', keywords: ['csv', 'sql', 'insert', 'database'] },
+  { id: 'uuid-v7', name: 'UUID v7 Generator', description: 'Generate time-sortable UUID v7 identifiers.', category: 'developer', keywords: ['uuid', 'v7', 'guid', 'sortable'] },
+  { id: 'html-print-preview', name: 'HTML Print Preview', description: 'Edit HTML and print it or save as PDF via your browser.', category: 'developer', keywords: ['html', 'print', 'pdf', 'preview'] },
+  { id: 'rot13', name: 'ROT13 Cipher', description: 'Apply ROT13 letter substitution.', category: 'text', keywords: ['rot13', 'cipher', 'encode', 'caesar'] },
+  { id: 'nato-phonetic', name: 'NATO Phonetic Alphabet', description: 'Spell any text using the NATO phonetic alphabet.', category: 'text', keywords: ['nato', 'phonetic', 'spelling', 'military'] },
+  { id: 'pig-latin', name: 'Pig Latin Translator', description: 'Convert text to Pig Latin.', category: 'text', keywords: ['pig latin', 'translate', 'fun'] },
+  { id: 'word-scramble', name: 'Word Scramble', description: 'Randomly scramble the letters of each word.', category: 'text', keywords: ['scramble', 'shuffle', 'word', 'game'] },
+  { id: 'password-strength', name: 'Password Strength Checker', description: 'Score a password and get suggestions.', category: 'text', keywords: ['password', 'strength', 'security', 'score'], popular: true },
+  { id: 'aspect-ratio', name: 'Aspect Ratio Calculator', description: 'Find the reduced aspect ratio of any dimensions.', category: 'calculators', keywords: ['aspect', 'ratio', 'dimensions', 'screen'] },
+  { id: 'pregnancy-due-date', name: 'Pregnancy Due Date Calculator', description: 'Estimate due date from last menstrual period.', category: 'calculators', keywords: ['pregnancy', 'due date', 'naegele', 'baby'] },
+  { id: 'blood-type', name: 'Blood Type Compatibility', description: 'Check blood donation compatibility between types.', category: 'calculators', keywords: ['blood', 'type', 'compatibility', 'donation'] },
+  { id: 'date-add-subtract', name: 'Date Add / Subtract', description: 'Add or subtract years, months, weeks or days from a date.', category: 'calculators', keywords: ['date', 'add', 'subtract', 'days'] },
+  { id: 'team-generator', name: 'Random Team Generator', description: 'Split a list of names into random teams.', category: 'text', keywords: ['team', 'random', 'split', 'group'] },
+  { id: 'bingo-card', name: 'Bingo Card Generator', description: 'Generate a printable 5×5 bingo card.', category: 'text', keywords: ['bingo', 'card', 'game', 'random'] },
+  { id: 'number-base', name: 'Number Base Converter', description: 'Convert numbers between binary, octal, decimal, hex and other bases.', category: 'text', keywords: ['base', 'binary', 'hex', 'decimal'], popular: true },
+  { id: 'emoji-picker', name: 'Emoji Picker', description: 'Browse and copy emojis by category.', category: 'text', keywords: ['emoji', 'copy', 'picker'] },
+  { id: 'random-quote', name: 'Random Quote Generator', description: 'Display a random inspirational quote.', category: 'text', keywords: ['quote', 'random', 'inspire', 'motivation'] },
 ];
 
 export const getTool = (id: string) => TOOLS.find(t => t.id === id);

@@ -173,6 +173,31 @@ import RetirementPlanner from './tools/calculators/RetirementPlanner';
 import SavingsGoal from './tools/calculators/SavingsGoal';
 import ShoeSizeConverter from './tools/calculators/ShoeSizeConverter';
 
+import ImageToAscii from './tools/image/ImageToAscii';
+import ImageEdgeDetect from './tools/image/ImageEdgeDetect';
+import ImageMedianFilter from './tools/image/ImageMedianFilter';
+import ImagePosterize from './tools/image/ImagePosterize';
+import PdfInsertText from './tools/pdf/PdfInsertText';
+import CssSpecificity from './tools/developer/CssSpecificity';
+import JsonPath from './tools/developer/JsonPath';
+import CsvToSql from './tools/developer/CsvToSql';
+import UuidV7 from './tools/developer/UuidV7';
+import HtmlPrintPreview from './tools/developer/HtmlPrintPreview';
+import Rot13 from './tools/text/Rot13';
+import NatoPhonetic from './tools/text/NatoPhonetic';
+import PigLatin from './tools/text/PigLatin';
+import WordScramble from './tools/text/WordScramble';
+import PasswordStrength from './tools/text/PasswordStrength';
+import AspectRatio from './tools/calculators/AspectRatio';
+import PregnancyDueDate from './tools/calculators/PregnancyDueDate';
+import BloodTypeCompatibility from './tools/calculators/BloodTypeCompatibility';
+import DateAddSubtract from './tools/calculators/DateAddSubtract';
+import TeamGenerator from './tools/text/TeamGenerator';
+import BingoCard from './tools/text/BingoCard';
+import NumberBaseConverter from './tools/text/NumberBaseConverter';
+import EmojiPicker from './tools/text/EmojiPicker';
+import RandomQuote from './tools/text/RandomQuote';
+
 const toolComponents: Record<string, React.ComponentType> = {
   'image-resizer': ImageResizer,
   'image-compressor': ImageCompressor,
@@ -340,6 +365,30 @@ const toolComponents: Record<string, React.ComponentType> = {
   'retirement-planner': RetirementPlanner,
   'savings-goal': SavingsGoal,
   'shoe-size': ShoeSizeConverter,
+  'image-to-ascii': ImageToAscii,
+  'image-edge-detect': ImageEdgeDetect,
+  'image-median-filter': ImageMedianFilter,
+  'image-posterize': ImagePosterize,
+  'pdf-insert-text': PdfInsertText,
+  'css-specificity': CssSpecificity,
+  'json-path': JsonPath,
+  'csv-to-sql': CsvToSql,
+  'uuid-v7': UuidV7,
+  'html-print-preview': HtmlPrintPreview,
+  'rot13': Rot13,
+  'nato-phonetic': NatoPhonetic,
+  'pig-latin': PigLatin,
+  'word-scramble': WordScramble,
+  'password-strength': PasswordStrength,
+  'aspect-ratio': AspectRatio,
+  'pregnancy-due-date': PregnancyDueDate,
+  'blood-type': BloodTypeCompatibility,
+  'date-add-subtract': DateAddSubtract,
+  'team-generator': TeamGenerator,
+  'bingo-card': BingoCard,
+  'number-base': NumberBaseConverter,
+  'emoji-picker': EmojiPicker,
+  'random-quote': RandomQuote,
 };
 
 function ToolPage() {
