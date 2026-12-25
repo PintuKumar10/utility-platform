@@ -59,6 +59,39 @@ export const TOOLS: ToolMeta[] = [
   { id: 'duplicate-line-remover', name: 'Duplicate Line Remover', description: 'Remove duplicate lines from text.', category: 'text', keywords: ['duplicate', 'unique', 'lines', 'remove'] },
   { id: 'text-reverser', name: 'Text Reverser', description: 'Reverse characters, words or lines.', category: 'text', keywords: ['reverse', 'backwards', 'text'] },
   { id: 'lorem-ipsum', name: 'Lorem Ipsum Generator', description: 'Generate placeholder Lorem Ipsum text.', category: 'text', keywords: ['lorem', 'ipsum', 'placeholder', 'dummy'] },
+
+  // --- BATCH 3 ---
+  { id: 'image-stretcher', name: 'Image Stretcher', description: 'Resize an image to exact dimensions (ignoring aspect ratio).', category: 'image', keywords: ['stretch', 'resize', 'distort'] },
+  { id: 'collage-maker', name: 'Collage Maker', description: 'Combine multiple images into a grid collage.', category: 'image', keywords: ['collage', 'grid', 'combine', 'montage'] },
+  { id: 'favicon-generator', name: 'Favicon Generator', description: 'Generate favicons in all standard sizes from one image.', category: 'image', keywords: ['favicon', 'icon', 'site'] },
+  { id: 'image-watermark', name: 'Image Watermark', description: 'Add text watermarks to images with position/opacity control.', category: 'image', keywords: ['watermark', 'brand', 'copyright'] },
+  { id: 'image-format-converter', name: 'Image Format Converter', description: 'Convert between JPEG, PNG and WebP.', category: 'image', keywords: ['convert', 'format', 'jpeg', 'png', 'webp'] },
+  { id: 'image-comparison', name: 'Image Comparison', description: 'Compare two images side by side.', category: 'image', keywords: ['compare', 'diff', 'side'] },
+
+  { id: 'pdf-watermark', name: 'PDF Watermark', description: 'Add diagonal text watermarks to every page of a PDF.', category: 'pdf', keywords: ['watermark', 'pdf', 'stamp'] },
+  { id: 'pdf-page-numbering', name: 'PDF Page Numbering', description: 'Add page numbers to a PDF.', category: 'pdf', keywords: ['numbering', 'pages', 'pdf'] },
+
+  { id: 'json-diff', name: 'JSON Diff', description: 'Compare two JSON objects and show differences.', category: 'developer', keywords: ['json', 'diff', 'compare'] },
+  { id: 'xml-formatter', name: 'XML Formatter', description: 'Pretty-print and validate XML.', category: 'developer', keywords: ['xml', 'format', 'validate'] },
+  { id: 'sql-formatter', name: 'SQL Formatter', description: 'Format SQL queries with keyword casing and line breaks.', category: 'developer', keywords: ['sql', 'format', 'query'] },
+  { id: 'markdown-editor', name: 'Markdown Editor', description: 'Live Markdown editor with sanitized HTML preview.', category: 'developer', keywords: ['markdown', 'md', 'editor', 'preview'], popular: true },
+  { id: 'text-diff', name: 'Text Diff', description: 'Show line-by-line differences between two texts.', category: 'developer', keywords: ['diff', 'compare', 'text'] },
+  { id: 'cron-generator', name: 'Cron Expression Generator', description: 'Build cron expressions with common presets.', category: 'developer', keywords: ['cron', 'schedule', 'expression'] },
+  { id: 'svg-previewer', name: 'SVG Previewer', description: 'Edit and preview SVG markup live.', category: 'developer', keywords: ['svg', 'vector', 'preview'] },
+  { id: 'html-formatter', name: 'HTML Formatter', description: 'Pretty-print HTML markup.', category: 'developer', keywords: ['html', 'format', 'indent'] },
+  { id: 'html-live-preview', name: 'HTML Live Preview', description: 'Edit HTML and see it rendered live in a sandboxed frame.', category: 'developer', keywords: ['html', 'live', 'preview', 'sandbox'] },
+
+  { id: 'loan-calculator', name: 'Loan Calculator', description: 'Calculate monthly payment, interest and total cost.', category: 'calculators', keywords: ['loan', 'emi', 'mortgage'] },
+  { id: 'simple-interest', name: 'Simple Interest Calculator', description: 'Calculate simple interest on principal.', category: 'calculators', keywords: ['simple', 'interest', 'loan'] },
+  { id: 'gst-calculator', name: 'GST Calculator (India)', description: 'Add or remove GST from an amount.', category: 'calculators', keywords: ['gst', 'tax', 'india'], popular: true },
+  { id: 'discount-calculator', name: 'Discount Calculator', description: 'Calculate discounts and final prices with tax.', category: 'calculators', keywords: ['discount', 'sale', 'price'] },
+  { id: 'profit-loss', name: 'Profit / Loss Calculator', description: 'Calculate profit, loss and margin on trades.', category: 'calculators', keywords: ['profit', 'loss', 'margin', 'trade'] },
+  { id: 'unit-converter', name: 'Unit Converter', description: 'Convert length, weight, area, volume, speed, data and time units.', category: 'calculators', keywords: ['unit', 'convert', 'length', 'weight', 'metric'], popular: true },
+  { id: 'working-days', name: 'Working Days Calculator', description: 'Count working days between two dates.', category: 'calculators', keywords: ['working', 'days', 'business', 'weekday'] },
+
+  { id: 'number-to-words', name: 'Number to Words', description: 'Convert numbers into English words.', category: 'text', keywords: ['number', 'words', 'spell'] },
+  { id: 'random-name', name: 'Random Name Generator', description: 'Generate random first + last names.', category: 'text', keywords: ['name', 'random', 'generator'] },
+  { id: 'stopwatch', name: 'Stopwatch', description: 'Precise stopwatch with lap times.', category: 'text', keywords: ['stopwatch', 'timer', 'lap'] },
 ];
 
 export const getTool = (id: string) => TOOLS.find(t => t.id === id);

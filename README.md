@@ -4,7 +4,7 @@ Free, private, browser-based utility platform built with React + Vite + TypeScri
 
 ## Features
 
-- 42 working tools across 6 categories
+- 69 working tools across 6 categories
 - All processing happens locally in the browser (no uploads)
 - No accounts, no tracking
 - Dark/light theme
@@ -43,11 +43,11 @@ The included `public/_redirects` file handles SPA routing (`/* /index.html 200`)
 
 ## Included tools (working)
 
-- **Image (9):** Image Resizer, Image Compressor, Image Rotator, JPG to PNG, Image Flipper, Image Border Generator, Image Color Extractor, Image Splitter, Image Pixelator
-- **PDF (6):** PDF Merger, Image to PDF, PDF Splitter, PDF Page Extractor, PDF Page Rotator, PDF Metadata Viewer
-- **Developer (14):** JSON Formatter, Base64 Encoder/Decoder, Hash Generator, UUID Generator, Password Generator, URL Encoder/Decoder, HTML Entity Encoder/Decoder, JWT Decoder, Regex Tester, Unix Timestamp Converter, Color Code Converter, CSV to JSON, JSON to CSV, Random Number Generator
-- **Calculators (6):** EMI Calculator, Compound Interest Calculator, Percentage Calculator, Age Calculator, Date Difference Calculator, Temperature Converter
-- **Text (6):** Word Counter, Text Case Converter, Text Sorter, Duplicate Line Remover, Text Reverser, Lorem Ipsum Generator
+- **Image (15):** Image Resizer, Image Compressor, Image Rotator, JPG to PNG, Image Flipper, Image Border Generator, Image Color Extractor, Image Splitter, Image Pixelator, Image Stretcher, Collage Maker, Favicon Generator, Image Watermark, Image Format Converter, Image Comparison
+- **PDF (8):** PDF Merger, Image to PDF, PDF Splitter, PDF Page Extractor, PDF Page Rotator, PDF Metadata Viewer, PDF Watermark, PDF Page Numbering
+- **Developer (23):** JSON Formatter, Base64 Encoder/Decoder, Hash Generator, UUID Generator, Password Generator, URL Encoder/Decoder, HTML Entity Encoder/Decoder, JWT Decoder, Regex Tester, Unix Timestamp Converter, Color Code Converter, CSV to JSON, JSON to CSV, Random Number Generator, JSON Diff, XML Formatter, SQL Formatter, Markdown Editor, Text Diff, Cron Expression Generator, SVG Previewer, HTML Formatter, HTML Live Preview
+- **Calculators (13):** EMI Calculator, Compound Interest Calculator, Percentage Calculator, Age Calculator, Date Difference Calculator, Temperature Converter, Loan Calculator, Simple Interest Calculator, GST Calculator, Discount Calculator, Profit/Loss Calculator, Unit Converter, Working Days Calculator
+- **Text (9):** Word Counter, Text Case Converter, Text Sorter, Duplicate Line Remover, Text Reverser, Lorem Ipsum Generator, Number to Words, Random Name Generator, Stopwatch
 - **QR (1):** QR Code Generator
 
 ## Adding more tools

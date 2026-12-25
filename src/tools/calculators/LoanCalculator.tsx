@@ -1,0 +1,56 @@
+import { useState } from 'react';
+
+export default function LoanCalculator() {
+  const [amount, setAmount] = useState(1000000);
+  const [rate, setRate] = useState(8.5);
+  const [years, setYears] = useState(20);
+  const [result, setResult] = useState<{ emi: number; total: number; interest: number } | null>(null);
+
+  const calc = () => {
+    const n = years * 12;
+    const r = rate / 12 / 100;
+    const emi = r === 0 ? amount / n : (amount * r * Math.pow(1 + r, n)) / (Math.pow(1 + r, n) - 1);
+    const total = emi * n;
+    setResult({ emi, total, interest: total - amount });
+  };
+  const fmt = (n: number) => n.toLocaleString('en-IN', { maximumFractionDigits: 2 });
+
+  return (
+    <div className="space-y-4">
+      <div className="grid sm:grid-cols-3 gap-4">
+        <label className="block">
+          <span className="text-sm font-medium">Loan amount (₹)</span>
+          <input type="number" value={amount} onChange={e => setAmount(+e.target.value)}
+            className="mt-1 w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900" />
+        </label>
+        <label className="block">
+          <span className="text-sm font-medium">Rate (% p.a.)</span>
+          <input type="number" step="0.1" value={rate} onChange={e => setRate(+e.target.value)}
+            className="mt-1 w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900" />
+        </label>
+        <label className="block">
+          <span className="text-sm font-medium">Tenure (years)</span>
+          <input type="number" value={years} onChange={e => setYears(+e.target.value)}
+            className="mt-1 w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900" />
+        </label>
+      </div>
+      <button onClick={calc} className="px-4 py-2 bg-blue-600 text-white rounded-lg">Calculate</button>
+      {result && (
+        <div className="grid sm:grid-cols-3 gap-4">
+          <div className="p-4 rounded-lg bg-blue-50 dark:bg-blue-950/30">
+            <div className="text-xs uppercase text-slate-500">Monthly payment</div>
+            <div className="text-2xl font-bold mt-1">₹ {fmt(result.emi)}</div>
+          </div>
+          <div className="p-4 rounded-lg bg-slate-50 dark:bg-slate-900">
+            <div className="text-xs uppercase text-slate-500">Total interest</div>
+            <div className="text-2xl font-bold mt-1">₹ {fmt(result.interest)}</div>
+          </div>
+          <div className="p-4 rounded-lg bg-slate-50 dark:bg-slate-900">
+            <div className="text-xs uppercase text-slate-500">Total payment</div>
+            <div className="text-2xl font-bold mt-1">₹ {fmt(result.total)}</div>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}

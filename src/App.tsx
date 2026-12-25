@@ -47,6 +47,33 @@ import TextSorter from './tools/text/TextSorter';
 import DuplicateLineRemover from './tools/text/DuplicateLineRemover';
 import TextReverser from './tools/text/TextReverser';
 import LoremIpsum from './tools/text/LoremIpsum';
+import ImageStretcher from './tools/image/ImageStretcher';
+import CollageMaker from './tools/image/CollageMaker';
+import FaviconGenerator from './tools/image/FaviconGenerator';
+import ImageWatermark from './tools/image/ImageWatermark';
+import ImageFormatConverter from './tools/image/ImageFormatConverter';
+import ImageComparison from './tools/image/ImageComparison';
+import PdfWatermark from './tools/pdf/PdfWatermark';
+import PdfPageNumbering from './tools/pdf/PdfPageNumbering';
+import JsonDiff from './tools/developer/JsonDiff';
+import XmlFormatter from './tools/developer/XmlFormatter';
+import SqlFormatter from './tools/developer/SqlFormatter';
+import MarkdownEditor from './tools/developer/MarkdownEditor';
+import TextDiff from './tools/developer/TextDiff';
+import CronGenerator from './tools/developer/CronGenerator';
+import SvgPreviewer from './tools/developer/SvgPreviewer';
+import HtmlFormatter from './tools/developer/HtmlFormatter';
+import HtmlLivePreview from './tools/developer/HtmlLivePreview';
+import LoanCalculator from './tools/calculators/LoanCalculator';
+import SimpleInterest from './tools/calculators/SimpleInterest';
+import GstCalculator from './tools/calculators/GstCalculator';
+import DiscountCalculator from './tools/calculators/DiscountCalculator';
+import ProfitLoss from './tools/calculators/ProfitLoss';
+import UnitConverter from './tools/calculators/UnitConverter';
+import WorkingDays from './tools/calculators/WorkingDays';
+import NumberToWords from './tools/text/NumberToWords';
+import RandomNameGenerator from './tools/text/RandomNameGenerator';
+import Stopwatch from './tools/text/Stopwatch';
 
 const toolComponents: Record<string, React.ComponentType> = {
   'image-resizer': ImageResizer,
@@ -91,6 +118,33 @@ const toolComponents: Record<string, React.ComponentType> = {
   'duplicate-line-remover': DuplicateLineRemover,
   'text-reverser': TextReverser,
   'lorem-ipsum': LoremIpsum,
+  'image-stretcher': ImageStretcher,
+  'collage-maker': CollageMaker,
+  'favicon-generator': FaviconGenerator,
+  'image-watermark': ImageWatermark,
+  'image-format-converter': ImageFormatConverter,
+  'image-comparison': ImageComparison,
+  'pdf-watermark': PdfWatermark,
+  'pdf-page-numbering': PdfPageNumbering,
+  'json-diff': JsonDiff,
+  'xml-formatter': XmlFormatter,
+  'sql-formatter': SqlFormatter,
+  'markdown-editor': MarkdownEditor,
+  'text-diff': TextDiff,
+  'cron-generator': CronGenerator,
+  'svg-previewer': SvgPreviewer,
+  'html-formatter': HtmlFormatter,
+  'html-live-preview': HtmlLivePreview,
+  'loan-calculator': LoanCalculator,
+  'simple-interest': SimpleInterest,
+  'gst-calculator': GstCalculator,
+  'discount-calculator': DiscountCalculator,
+  'profit-loss': ProfitLoss,
+  'unit-converter': UnitConverter,
+  'working-days': WorkingDays,
+  'number-to-words': NumberToWords,
+  'random-name': RandomNameGenerator,
+  'stopwatch': Stopwatch,
 };
 
 function ToolPage() {
