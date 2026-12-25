@@ -3,6 +3,8 @@ import Home from './pages/Home';
 import CategoryPage from './pages/CategoryPage';
 import SearchPage from './pages/SearchPage';
 import NotFound from './pages/NotFound';
+import AudiencePage from './pages/AudiencePage';
+import TypePage from './pages/TypePage';
 import ToolLayout from './components/ToolLayout';
 import { getTool } from './registry/tools';
 import ImageResizer from './tools/image/ImageResizer';
@@ -405,6 +407,8 @@ export default function App() {
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/category/:categoryId" element={<CategoryPage />} />
+        <Route path="/for/:audienceId" element={<AudiencePage />} />
+        <Route path="/type/:typeId" element={<TypePage />} />
         <Route path="/search" element={<SearchPage />} />
         <Route path="/tools/:toolId" element={<ToolPage />} />
         <Route path="*" element={<NotFound />} />
