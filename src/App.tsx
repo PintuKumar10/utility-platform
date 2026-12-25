@@ -20,6 +20,33 @@ import EmiCalculator from './tools/calculators/EmiCalculator';
 import WordCounter from './tools/text/WordCounter';
 import CaseConverter from './tools/text/CaseConverter';
 import QrGenerator from './tools/qr/QrGenerator';
+import ImageFlipper from './tools/image/ImageFlipper';
+import ImageBorder from './tools/image/ImageBorder';
+import ImageColorExtractor from './tools/image/ImageColorExtractor';
+import ImageSplitter from './tools/image/ImageSplitter';
+import ImagePixelator from './tools/image/ImagePixelator';
+import PdfSplitter from './tools/pdf/PdfSplitter';
+import PdfPageExtractor from './tools/pdf/PdfPageExtractor';
+import PdfPageRotator from './tools/pdf/PdfPageRotator';
+import PdfMetadataViewer from './tools/pdf/PdfMetadataViewer';
+import UrlEncoder from './tools/developer/UrlEncoder';
+import HtmlEntityTool from './tools/developer/HtmlEntityTool';
+import JwtDecoder from './tools/developer/JwtDecoder';
+import RegexTester from './tools/developer/RegexTester';
+import UnixTimestampConverter from './tools/developer/UnixTimestampConverter';
+import ColorCodeConverter from './tools/developer/ColorCodeConverter';
+import CsvToJson from './tools/developer/CsvToJson';
+import JsonToCsv from './tools/developer/JsonToCsv';
+import RandomNumberGenerator from './tools/developer/RandomNumberGenerator';
+import CompoundInterest from './tools/calculators/CompoundInterest';
+import PercentageCalculator from './tools/calculators/PercentageCalculator';
+import AgeCalculator from './tools/calculators/AgeCalculator';
+import DateDifference from './tools/calculators/DateDifference';
+import TemperatureConverter from './tools/calculators/TemperatureConverter';
+import TextSorter from './tools/text/TextSorter';
+import DuplicateLineRemover from './tools/text/DuplicateLineRemover';
+import TextReverser from './tools/text/TextReverser';
+import LoremIpsum from './tools/text/LoremIpsum';
 
 const toolComponents: Record<string, React.ComponentType> = {
   'image-resizer': ImageResizer,
@@ -37,6 +64,33 @@ const toolComponents: Record<string, React.ComponentType> = {
   'word-counter': WordCounter,
   'case-converter': CaseConverter,
   'qr-generator': QrGenerator,
+  'image-flipper': ImageFlipper,
+  'image-border': ImageBorder,
+  'image-color-extractor': ImageColorExtractor,
+  'image-splitter': ImageSplitter,
+  'image-pixelator': ImagePixelator,
+  'pdf-splitter': PdfSplitter,
+  'pdf-page-extractor': PdfPageExtractor,
+  'pdf-page-rotator': PdfPageRotator,
+  'pdf-metadata': PdfMetadataViewer,
+  'url-encoder': UrlEncoder,
+  'html-entity': HtmlEntityTool,
+  'jwt-decoder': JwtDecoder,
+  'regex-tester': RegexTester,
+  'unix-timestamp': UnixTimestampConverter,
+  'color-converter': ColorCodeConverter,
+  'csv-to-json': CsvToJson,
+  'json-to-csv': JsonToCsv,
+  'random-number': RandomNumberGenerator,
+  'compound-interest': CompoundInterest,
+  'percentage-calculator': PercentageCalculator,
+  'age-calculator': AgeCalculator,
+  'date-difference': DateDifference,
+  'temperature-converter': TemperatureConverter,
+  'text-sorter': TextSorter,
+  'duplicate-line-remover': DuplicateLineRemover,
+  'text-reverser': TextReverser,
+  'lorem-ipsum': LoremIpsum,
 };
 
 function ToolPage() {

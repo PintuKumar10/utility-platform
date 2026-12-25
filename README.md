@@ -4,12 +4,14 @@ Free, private, browser-based utility platform built with React + Vite + TypeScri
 
 ## Features
 
-- 15 fully working tools across 6 categories
+- 42 working tools across 6 categories
 - All processing happens locally in the browser (no uploads)
 - No accounts, no tracking
 - Dark/light theme
 - Responsive layout
 - Ready to deploy to Cloudflare Pages
+
+Live: https://utility-platform-7ng.pages.dev
 
 ## Local development
 
@@ -41,12 +43,12 @@ The included `public/_redirects` file handles SPA routing (`/* /index.html 200`)
 
 ## Included tools (working)
 
-- **Image:** Image Resizer, Image Compressor, Image Rotator, JPG to PNG
-- **PDF:** PDF Merger, Image to PDF
-- **Developer:** JSON Formatter, Base64 Encoder/Decoder, Hash Generator, UUID Generator, Password Generator
-- **Calculators:** EMI Calculator
-- **Text:** Word Counter, Text Case Converter
-- **QR:** QR Code Generator
+- **Image (9):** Image Resizer, Image Compressor, Image Rotator, JPG to PNG, Image Flipper, Image Border Generator, Image Color Extractor, Image Splitter, Image Pixelator
+- **PDF (6):** PDF Merger, Image to PDF, PDF Splitter, PDF Page Extractor, PDF Page Rotator, PDF Metadata Viewer
+- **Developer (14):** JSON Formatter, Base64 Encoder/Decoder, Hash Generator, UUID Generator, Password Generator, URL Encoder/Decoder, HTML Entity Encoder/Decoder, JWT Decoder, Regex Tester, Unix Timestamp Converter, Color Code Converter, CSV to JSON, JSON to CSV, Random Number Generator
+- **Calculators (6):** EMI Calculator, Compound Interest Calculator, Percentage Calculator, Age Calculator, Date Difference Calculator, Temperature Converter
+- **Text (6):** Word Counter, Text Case Converter, Text Sorter, Duplicate Line Remover, Text Reverser, Lorem Ipsum Generator
+- **QR (1):** QR Code Generator
 
 ## Adding more tools
 
@@ -57,6 +59,6 @@ The included `public/_redirects` file handles SPA routing (`/* /index.html 200`)
 
 ## Limitations / notes
 
-- SEO meta tags are set client-side. For full crawler-friendly prerendering, consider adding a prerender/SSG step.
+- SEO meta tags are set client-side.
 - Heavy AI and FFmpeg-based tools are intentionally not included in this foundation.
-- This is a starter foundation (15 tools), not the full 200-tool catalog described in the original prompt.
+- JWT Decoder decodes header/payload only; it does not verify signatures.
