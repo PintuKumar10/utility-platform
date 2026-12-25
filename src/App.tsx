@@ -74,6 +74,31 @@ import WorkingDays from './tools/calculators/WorkingDays';
 import NumberToWords from './tools/text/NumberToWords';
 import RandomNameGenerator from './tools/text/RandomNameGenerator';
 import Stopwatch from './tools/text/Stopwatch';
+import ImageCropper from './tools/image/ImageCropper';
+import ImageStitcher from './tools/image/ImageStitcher';
+import ImageMetadataViewer from './tools/image/ImageMetadataViewer';
+import ImageToBase64 from './tools/image/ImageToBase64';
+import GradientGenerator from './tools/image/GradientGenerator';
+import PdfPageReorder from './tools/pdf/PdfPageReorder';
+import PdfPageDelete from './tools/pdf/PdfPageDelete';
+import PdfInsertBlankPage from './tools/pdf/PdfInsertBlankPage';
+import JsonSchemaGenerator from './tools/developer/JsonSchemaGenerator';
+import UrlParser from './tools/developer/UrlParser';
+import CssFormatter from './tools/developer/CssFormatter';
+import CssMinifier from './tools/developer/CssMinifier';
+import ApiRequestBuilder from './tools/developer/ApiRequestBuilder';
+import CsvViewer from './tools/developer/CsvViewer';
+import SalaryCalculator from './tools/calculators/SalaryCalculator';
+import IncomeTaxCalculator from './tools/calculators/IncomeTaxCalculator';
+import TimeZoneConverter from './tools/calculators/TimeZoneConverter';
+import CountdownTimer from './tools/calculators/CountdownTimer';
+import WorldClock from './tools/calculators/WorldClock';
+import YouTubeThumbnailMaker from './tools/image/YouTubeThumbnailMaker';
+import InstagramPostResizer from './tools/image/InstagramPostResizer';
+import InstagramStoryResizer from './tools/image/InstagramStoryResizer';
+import InstagramGridSplitter from './tools/image/InstagramGridSplitter';
+import SrtToVtt from './tools/text/SrtToVtt';
+import ColorPicker from './tools/text/ColorPicker';
 
 const toolComponents: Record<string, React.ComponentType> = {
   'image-resizer': ImageResizer,
@@ -145,6 +170,31 @@ const toolComponents: Record<string, React.ComponentType> = {
   'number-to-words': NumberToWords,
   'random-name': RandomNameGenerator,
   'stopwatch': Stopwatch,
+  'image-cropper': ImageCropper,
+  'image-stitcher': ImageStitcher,
+  'image-metadata': ImageMetadataViewer,
+  'image-to-base64': ImageToBase64,
+  'gradient-generator': GradientGenerator,
+  'pdf-page-reorder': PdfPageReorder,
+  'pdf-page-delete': PdfPageDelete,
+  'pdf-insert-blank': PdfInsertBlankPage,
+  'json-schema': JsonSchemaGenerator,
+  'url-parser': UrlParser,
+  'css-formatter': CssFormatter,
+  'css-minifier': CssMinifier,
+  'api-request-builder': ApiRequestBuilder,
+  'csv-viewer': CsvViewer,
+  'salary-calculator': SalaryCalculator,
+  'income-tax': IncomeTaxCalculator,
+  'timezone-converter': TimeZoneConverter,
+  'countdown-timer': CountdownTimer,
+  'world-clock': WorldClock,
+  'youtube-thumbnail': YouTubeThumbnailMaker,
+  'instagram-post-resizer': InstagramPostResizer,
+  'instagram-story-resizer': InstagramStoryResizer,
+  'instagram-grid-splitter': InstagramGridSplitter,
+  'srt-to-vtt': SrtToVtt,
+  'color-picker': ColorPicker,
 };
 
 function ToolPage() {

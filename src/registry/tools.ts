@@ -92,6 +92,38 @@ export const TOOLS: ToolMeta[] = [
   { id: 'number-to-words', name: 'Number to Words', description: 'Convert numbers into English words.', category: 'text', keywords: ['number', 'words', 'spell'] },
   { id: 'random-name', name: 'Random Name Generator', description: 'Generate random first + last names.', category: 'text', keywords: ['name', 'random', 'generator'] },
   { id: 'stopwatch', name: 'Stopwatch', description: 'Precise stopwatch with lap times.', category: 'text', keywords: ['stopwatch', 'timer', 'lap'] },
+
+  // --- BATCH 4 ---
+  { id: 'image-cropper', name: 'Image Cropper', description: 'Crop an image to a chosen region with a live preview.', category: 'image', keywords: ['crop', 'trim', 'cut'], popular: true },
+  { id: 'image-stitcher', name: 'Image Stitcher', description: 'Combine multiple images horizontally or vertically.', category: 'image', keywords: ['stitch', 'combine', 'merge', 'join'] },
+  { id: 'image-metadata', name: 'Image Metadata Viewer', description: 'Inspect file size, dimensions and other properties.', category: 'image', keywords: ['metadata', 'info', 'properties', 'dimensions'] },
+  { id: 'image-to-base64', name: 'Image to Base64', description: 'Convert an image to a Base64 data URL.', category: 'image', keywords: ['base64', 'data url', 'embed'] },
+  { id: 'gradient-generator', name: 'Gradient Generator', description: 'Build CSS linear and radial gradients.', category: 'image', keywords: ['gradient', 'css', 'background'] },
+
+  { id: 'pdf-page-reorder', name: 'PDF Page Reorder', description: 'Change page order in a PDF.', category: 'pdf', keywords: ['reorder', 'organize', 'pdf'] },
+  { id: 'pdf-page-delete', name: 'PDF Page Delete', description: 'Remove selected pages from a PDF.', category: 'pdf', keywords: ['delete', 'remove', 'pdf'] },
+  { id: 'pdf-insert-blank', name: 'PDF Insert Blank Page', description: 'Insert a blank page at any position in a PDF.', category: 'pdf', keywords: ['insert', 'blank', 'pdf'] },
+
+  { id: 'json-schema', name: 'JSON Schema Generator', description: 'Infer a JSON Schema from a JSON sample.', category: 'developer', keywords: ['json', 'schema', 'generate'] },
+  { id: 'url-parser', name: 'URL Parser', description: 'Parse a URL into its components.', category: 'developer', keywords: ['url', 'parse', 'query', 'host'] },
+  { id: 'css-formatter', name: 'CSS Formatter', description: 'Pretty-print CSS.', category: 'developer', keywords: ['css', 'format', 'indent'] },
+  { id: 'css-minifier', name: 'CSS Minifier', description: 'Minify CSS by removing comments and whitespace.', category: 'developer', keywords: ['css', 'minify', 'compress'] },
+  { id: 'api-request-builder', name: 'API Request Builder', description: 'Send HTTP requests directly from your browser.', category: 'developer', keywords: ['api', 'http', 'fetch', 'request'] },
+  { id: 'csv-viewer', name: 'CSV Viewer', description: 'Paste CSV and view it as a table.', category: 'developer', keywords: ['csv', 'viewer', 'table'] },
+
+  { id: 'salary-calculator', name: 'Salary Calculator (India)', description: 'Estimate monthly in-hand salary from annual CTC.', category: 'calculators', keywords: ['salary', 'ctc', 'in-hand', 'india'] },
+  { id: 'income-tax', name: 'Income Tax Calculator (India)', description: 'Calculate income tax under the new regime (FY 2024-25).', category: 'calculators', keywords: ['tax', 'income', 'india', 'regime'] },
+  { id: 'timezone-converter', name: 'Time Zone Converter', description: 'Convert a date and time between time zones.', category: 'calculators', keywords: ['timezone', 'time', 'convert', 'utc'] },
+  { id: 'countdown-timer', name: 'Countdown Timer', description: 'Count down to a target date and time.', category: 'calculators', keywords: ['countdown', 'timer', 'date'] },
+  { id: 'world-clock', name: 'World Clock', description: 'See current time in major cities.', category: 'calculators', keywords: ['world clock', 'time', 'cities'] },
+
+  { id: 'youtube-thumbnail', name: 'YouTube Thumbnail Maker', description: 'Create 1280×720 YouTube thumbnails with title text.', category: 'image', keywords: ['youtube', 'thumbnail', 'creator'] },
+  { id: 'instagram-post-resizer', name: 'Instagram Post Resizer', description: 'Resize an image to 1080×1080 for Instagram posts.', category: 'image', keywords: ['instagram', 'post', 'square', 'resize'] },
+  { id: 'instagram-story-resizer', name: 'Instagram Story Resizer', description: 'Resize an image to 1080×1920 for Instagram stories.', category: 'image', keywords: ['instagram', 'story', 'vertical', 'resize'] },
+  { id: 'instagram-grid-splitter', name: 'Instagram Grid Splitter', description: 'Split an image into a 3×3 grid for Instagram feed posts.', category: 'image', keywords: ['instagram', 'grid', 'split', '3x3'] },
+  { id: 'srt-to-vtt', name: 'SRT to VTT Converter', description: 'Convert SRT subtitle files to WebVTT format.', category: 'text', keywords: ['srt', 'vtt', 'subtitle', 'caption'] },
+
+  { id: 'color-picker', name: 'Color Picker', description: 'Pick a color and copy its HEX, RGB or integer value.', category: 'text', keywords: ['color', 'picker', 'hex', 'rgb'] },
 ];
 
 export const getTool = (id: string) => TOOLS.find(t => t.id === id);
