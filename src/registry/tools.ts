@@ -124,6 +124,32 @@ export const TOOLS: ToolMeta[] = [
   { id: 'srt-to-vtt', name: 'SRT to VTT Converter', description: 'Convert SRT subtitle files to WebVTT format.', category: 'text', keywords: ['srt', 'vtt', 'subtitle', 'caption'] },
 
   { id: 'color-picker', name: 'Color Picker', description: 'Pick a color and copy its HEX, RGB or integer value.', category: 'text', keywords: ['color', 'picker', 'hex', 'rgb'] },
+
+  // --- BATCH 5 ---
+  { id: 'yaml-formatter', name: 'YAML Formatter', description: 'Pretty-print and validate YAML.', category: 'developer', keywords: ['yaml', 'format', 'validate'] },
+  { id: 'yaml-to-json', name: 'YAML to JSON', description: 'Convert YAML to JSON.', category: 'developer', keywords: ['yaml', 'json', 'convert'] },
+  { id: 'json-to-yaml', name: 'JSON to YAML', description: 'Convert JSON to YAML.', category: 'developer', keywords: ['json', 'yaml', 'convert'] },
+  { id: 'excel-to-csv', name: 'Excel to CSV', description: 'Convert the first sheet of an Excel file to CSV.', category: 'developer', keywords: ['excel', 'xlsx', 'csv', 'convert'] },
+  { id: 'csv-to-excel', name: 'CSV to Excel', description: 'Convert CSV data to an Excel (.xlsx) workbook.', category: 'developer', keywords: ['csv', 'excel', 'xlsx', 'convert'] },
+  { id: 'json-to-excel', name: 'JSON to Excel', description: 'Convert a JSON array of objects to an Excel file.', category: 'developer', keywords: ['json', 'excel', 'xlsx'] },
+  { id: 'csv-editor', name: 'CSV Editor', description: 'Edit CSV rows and columns inline, then download.', category: 'developer', keywords: ['csv', 'edit', 'table'], popular: true },
+  { id: 'csv-merger', name: 'CSV Merger', description: 'Combine multiple CSV files with matching headers.', category: 'developer', keywords: ['csv', 'merge', 'combine'] },
+  { id: 'csv-cleaner', name: 'CSV Cleaner', description: 'Trim whitespace, remove empty and duplicate rows.', category: 'developer', keywords: ['csv', 'clean', 'dedupe'] },
+  { id: 'html-to-markdown', name: 'HTML to Markdown', description: 'Convert HTML to clean Markdown.', category: 'developer', keywords: ['html', 'markdown', 'convert'] },
+  { id: 'json-schema-validator', name: 'JSON Schema Validator', description: 'Validate JSON against a JSON Schema (basic subset).', category: 'developer', keywords: ['json', 'schema', 'validate'] },
+  { id: 'pdf-signature', name: 'PDF Signature', description: 'Add an image signature to a PDF.', category: 'pdf', keywords: ['signature', 'sign', 'pdf'] },
+  { id: 'barcode-generator', name: 'Barcode Generator', description: 'Generate CODE128, EAN13, UPC and other barcodes.', category: 'qr', keywords: ['barcode', 'code', 'ean', 'upc'], popular: true },
+  { id: 'vtt-to-srt', name: 'VTT to SRT Converter', description: 'Convert WebVTT subtitles to SRT.', category: 'text', keywords: ['vtt', 'srt', 'subtitle'] },
+  { id: 'subtitle-editor', name: 'Subtitle Editor', description: 'Edit SRT/VTT entries and export as SRT or VTT.', category: 'text', keywords: ['subtitle', 'srt', 'vtt', 'edit'] },
+  { id: 'text-to-image-quote', name: 'Text to Image Quote Maker', description: 'Render text quotes as a downloadable image.', category: 'text', keywords: ['quote', 'image', 'text'] },
+  { id: 'line-counter', name: 'Line Counter', description: 'Count total, empty and non-empty lines in text.', category: 'text', keywords: ['line', 'count', 'text'] },
+  { id: 'morse-code', name: 'Morse Code Converter', description: 'Convert text to Morse code and vice versa.', category: 'text', keywords: ['morse', 'code', 'convert'] },
+  { id: 'binary-text', name: 'Binary Text Converter', description: 'Convert between text and its binary representation.', category: 'text', keywords: ['binary', 'text', 'convert'] },
+  { id: 'slug-generator', name: 'Slug Generator', description: 'Turn a title into a URL-safe slug.', category: 'text', keywords: ['slug', 'url', 'seo'] },
+  { id: 'image-annotation', name: 'Image Annotation', description: 'Place text labels on an image and download the result.', category: 'image', keywords: ['annotate', 'label', 'image'] },
+  { id: 'bmi-calculator', name: 'BMI Calculator', description: 'Calculate body mass index (metric and imperial).', category: 'calculators', keywords: ['bmi', 'body', 'weight', 'health'], popular: true },
+  { id: 'gpa-calculator', name: 'GPA Calculator', description: 'Calculate weighted GPA on a 4.0 scale.', category: 'calculators', keywords: ['gpa', 'grades', 'school'] },
+  { id: 'percentage-change', name: 'Percentage Change Calculator', description: 'Find the percentage increase or decrease between two numbers.', category: 'calculators', keywords: ['percentage', 'change', 'increase', 'decrease'] },
 ];
 
 export const getTool = (id: string) => TOOLS.find(t => t.id === id);

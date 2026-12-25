@@ -99,6 +99,30 @@ import InstagramStoryResizer from './tools/image/InstagramStoryResizer';
 import InstagramGridSplitter from './tools/image/InstagramGridSplitter';
 import SrtToVtt from './tools/text/SrtToVtt';
 import ColorPicker from './tools/text/ColorPicker';
+import YamlFormatter from './tools/developer/YamlFormatter';
+import YamlToJson from './tools/developer/YamlToJson';
+import JsonToYaml from './tools/developer/JsonToYaml';
+import ExcelToCsv from './tools/developer/ExcelToCsv';
+import CsvToExcel from './tools/developer/CsvToExcel';
+import JsonToExcel from './tools/developer/JsonToExcel';
+import CsvEditor from './tools/developer/CsvEditor';
+import CsvMerger from './tools/developer/CsvMerger';
+import CsvCleaner from './tools/developer/CsvCleaner';
+import HtmlToMarkdown from './tools/developer/HtmlToMarkdown';
+import JsonSchemaValidator from './tools/developer/JsonSchemaValidator';
+import PdfSignature from './tools/pdf/PdfSignature';
+import BarcodeGenerator from './tools/qr/BarcodeGenerator';
+import VttToSrt from './tools/text/VttToSrt';
+import SubtitleEditor from './tools/text/SubtitleEditor';
+import TextToImageQuote from './tools/text/TextToImageQuote';
+import LineCounter from './tools/text/LineCounter';
+import MorseCode from './tools/text/MorseCode';
+import BinaryText from './tools/text/BinaryText';
+import SlugGenerator from './tools/text/SlugGenerator';
+import ImageAnnotation from './tools/image/ImageAnnotation';
+import BmiCalculator from './tools/calculators/BmiCalculator';
+import GpaCalculator from './tools/calculators/GpaCalculator';
+import PercentageChange from './tools/calculators/PercentageChange';
 
 const toolComponents: Record<string, React.ComponentType> = {
   'image-resizer': ImageResizer,
@@ -195,6 +219,30 @@ const toolComponents: Record<string, React.ComponentType> = {
   'instagram-grid-splitter': InstagramGridSplitter,
   'srt-to-vtt': SrtToVtt,
   'color-picker': ColorPicker,
+  'yaml-formatter': YamlFormatter,
+  'yaml-to-json': YamlToJson,
+  'json-to-yaml': JsonToYaml,
+  'excel-to-csv': ExcelToCsv,
+  'csv-to-excel': CsvToExcel,
+  'json-to-excel': JsonToExcel,
+  'csv-editor': CsvEditor,
+  'csv-merger': CsvMerger,
+  'csv-cleaner': CsvCleaner,
+  'html-to-markdown': HtmlToMarkdown,
+  'json-schema-validator': JsonSchemaValidator,
+  'pdf-signature': PdfSignature,
+  'barcode-generator': BarcodeGenerator,
+  'vtt-to-srt': VttToSrt,
+  'subtitle-editor': SubtitleEditor,
+  'text-to-image-quote': TextToImageQuote,
+  'line-counter': LineCounter,
+  'morse-code': MorseCode,
+  'binary-text': BinaryText,
+  'slug-generator': SlugGenerator,
+  'image-annotation': ImageAnnotation,
+  'bmi-calculator': BmiCalculator,
+  'gpa-calculator': GpaCalculator,
+  'percentage-change': PercentageChange,
 };
 
 function ToolPage() {

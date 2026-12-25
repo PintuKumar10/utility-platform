@@ -4,7 +4,7 @@ Free, private, browser-based utility platform built with React + Vite + TypeScri
 
 ## Features
 
-- 94 working tools across 6 categories
+- 118 working tools across 6 categories
 - All processing happens locally in the browser (no uploads)
 - No accounts, no tracking
 - Dark/light theme
@@ -43,12 +43,12 @@ The included `public/_redirects` file handles SPA routing (`/* /index.html 200`)
 
 ## Included tools (working)
 
-- **Image (24):** Image Resizer, Image Compressor, Image Rotator, JPG to PNG, Image Flipper, Image Border Generator, Image Color Extractor, Image Splitter, Image Pixelator, Image Stretcher, Collage Maker, Favicon Generator, Image Watermark, Image Format Converter, Image Comparison, Image Cropper, Image Stitcher, Image Metadata Viewer, Image to Base64, Gradient Generator, YouTube Thumbnail Maker, Instagram Post Resizer, Instagram Story Resizer, Instagram Grid Splitter
-- **PDF (11):** PDF Merger, Image to PDF, PDF Splitter, PDF Page Extractor, PDF Page Rotator, PDF Metadata Viewer, PDF Watermark, PDF Page Numbering, PDF Page Reorder, PDF Page Delete, PDF Insert Blank Page
-- **Developer (29):** JSON Formatter, Base64 Encoder/Decoder, Hash Generator, UUID Generator, Password Generator, URL Encoder/Decoder, HTML Entity Encoder/Decoder, JWT Decoder, Regex Tester, Unix Timestamp Converter, Color Code Converter, CSV to JSON, JSON to CSV, Random Number Generator, JSON Diff, XML Formatter, SQL Formatter, Markdown Editor, Text Diff, Cron Expression Generator, SVG Previewer, HTML Formatter, HTML Live Preview, JSON Schema Generator, URL Parser, CSS Formatter, CSS Minifier, API Request Builder, CSV Viewer
-- **Calculators (18):** EMI Calculator, Compound Interest Calculator, Percentage Calculator, Age Calculator, Date Difference Calculator, Temperature Converter, Loan Calculator, Simple Interest Calculator, GST Calculator, Discount Calculator, Profit/Loss Calculator, Unit Converter, Working Days Calculator, Salary Calculator, Income Tax Calculator, Time Zone Converter, Countdown Timer, World Clock
-- **Text (11):** Word Counter, Text Case Converter, Text Sorter, Duplicate Line Remover, Text Reverser, Lorem Ipsum Generator, Number to Words, Random Name Generator, Stopwatch, SRT to VTT Converter, Color Picker
-- **QR (1):** QR Code Generator
+- **Image (25):** Image Resizer, Image Compressor, Image Rotator, JPG to PNG, Image Flipper, Image Border Generator, Image Color Extractor, Image Splitter, Image Pixelator, Image Stretcher, Collage Maker, Favicon Generator, Image Watermark, Image Format Converter, Image Comparison, Image Cropper, Image Stitcher, Image Metadata Viewer, Image to Base64, Gradient Generator, YouTube Thumbnail Maker, Instagram Post Resizer, Instagram Story Resizer, Instagram Grid Splitter, Image Annotation
+- **Pdf (12):** PDF Merger, Image to PDF, PDF Splitter, PDF Page Extractor, PDF Page Rotator, PDF Metadata Viewer, PDF Watermark, PDF Page Numbering, PDF Page Reorder, PDF Page Delete, PDF Insert Blank Page, PDF Signature
+- **Developer (40):** JSON Formatter, Base64 Encoder / Decoder, Hash Generator, UUID Generator, Password Generator, URL Encoder / Decoder, HTML Entity Encoder / Decoder, JWT Decoder, Regex Tester, Unix Timestamp Converter, Color Code Converter, CSV to JSON, JSON to CSV, Random Number Generator, JSON Diff, XML Formatter, SQL Formatter, Markdown Editor, Text Diff, Cron Expression Generator, SVG Previewer, HTML Formatter, HTML Live Preview, JSON Schema Generator, URL Parser, CSS Formatter, CSS Minifier, API Request Builder, CSV Viewer, YAML Formatter, YAML to JSON, JSON to YAML, Excel to CSV, CSV to Excel, JSON to Excel, CSV Editor, CSV Merger, CSV Cleaner, HTML to Markdown, JSON Schema Validator
+- **Calculators (21):** EMI Calculator, Compound Interest Calculator, Percentage Calculator, Age Calculator, Date Difference Calculator, Temperature Converter, Loan Calculator, Simple Interest Calculator, GST Calculator (India), Discount Calculator, Profit / Loss Calculator, Unit Converter, Working Days Calculator, Salary Calculator (India), Income Tax Calculator (India), Time Zone Converter, Countdown Timer, World Clock, BMI Calculator, GPA Calculator, Percentage Change Calculator
+- **Text (18):** Word Counter, Text Case Converter, Text Sorter, Duplicate Line Remover, Text Reverser, Lorem Ipsum Generator, Number to Words, Random Name Generator, Stopwatch, SRT to VTT Converter, Color Picker, VTT to SRT Converter, Subtitle Editor, Text to Image Quote Maker, Line Counter, Morse Code Converter, Binary Text Converter, Slug Generator
+- **Qr (2):** QR Code Generator, Barcode Generator
 
 ## Adding more tools
 
