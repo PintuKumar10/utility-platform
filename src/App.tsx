@@ -148,6 +148,31 @@ import RandomColor from './tools/text/RandomColor';
 import CreditCardValidator from './tools/text/CreditCardValidator';
 import IsbnValidator from './tools/text/IsbnValidator';
 
+import ImageInvert from './tools/image/ImageInvert';
+import ImageBrightnessContrast from './tools/image/ImageBrightnessContrast';
+import ImageSharpen from './tools/image/ImageSharpen';
+import PassportPhotoMaker from './tools/image/PassportPhotoMaker';
+import OcrExtractor from './tools/image/OcrExtractor';
+import PdfToText from './tools/pdf/PdfToText';
+import PdfInsertImage from './tools/pdf/PdfInsertImage';
+import XmlToJson from './tools/developer/XmlToJson';
+import JsonToXml from './tools/developer/JsonToXml';
+import Base85 from './tools/developer/Base85';
+import JsonTreeViewer from './tools/developer/JsonTreeViewer';
+import CsvSplitter from './tools/developer/CsvSplitter';
+import CsvSorter from './tools/developer/CsvSorter';
+import SearchReplace from './tools/text/SearchReplace';
+import TextJoiner from './tools/text/TextJoiner';
+import UnicodeLookup from './tools/text/UnicodeLookup';
+import LineNumberer from './tools/text/LineNumberer';
+import DiceRoller from './tools/text/DiceRoller';
+import CoinFlipper from './tools/text/CoinFlipper';
+import RandomPicker from './tools/text/RandomPicker';
+import CalorieTdee from './tools/calculators/CalorieTdee';
+import RetirementPlanner from './tools/calculators/RetirementPlanner';
+import SavingsGoal from './tools/calculators/SavingsGoal';
+import ShoeSizeConverter from './tools/calculators/ShoeSizeConverter';
+
 const toolComponents: Record<string, React.ComponentType> = {
   'image-resizer': ImageResizer,
   'image-compressor': ImageCompressor,
@@ -291,6 +316,30 @@ const toolComponents: Record<string, React.ComponentType> = {
   'random-color': RandomColor,
   'credit-card-validator': CreditCardValidator,
   'isbn-validator': IsbnValidator,
+  'image-invert': ImageInvert,
+  'image-brightness': ImageBrightnessContrast,
+  'image-sharpen': ImageSharpen,
+  'passport-photo': PassportPhotoMaker,
+  'ocr-extractor': OcrExtractor,
+  'pdf-to-text': PdfToText,
+  'pdf-insert-image': PdfInsertImage,
+  'xml-to-json': XmlToJson,
+  'json-to-xml': JsonToXml,
+  'base85': Base85,
+  'json-tree-viewer': JsonTreeViewer,
+  'csv-splitter': CsvSplitter,
+  'csv-sorter': CsvSorter,
+  'search-replace': SearchReplace,
+  'text-joiner': TextJoiner,
+  'unicode-lookup': UnicodeLookup,
+  'line-numberer': LineNumberer,
+  'dice-roller': DiceRoller,
+  'coin-flipper': CoinFlipper,
+  'random-picker': RandomPicker,
+  'calorie-tdee': CalorieTdee,
+  'retirement-planner': RetirementPlanner,
+  'savings-goal': SavingsGoal,
+  'shoe-size': ShoeSizeConverter,
 };
 
 function ToolPage() {
