@@ -150,6 +150,37 @@ export const TOOLS: ToolMeta[] = [
   { id: 'bmi-calculator', name: 'BMI Calculator', description: 'Calculate body mass index (metric and imperial).', category: 'calculators', keywords: ['bmi', 'body', 'weight', 'health'], popular: true },
   { id: 'gpa-calculator', name: 'GPA Calculator', description: 'Calculate weighted GPA on a 4.0 scale.', category: 'calculators', keywords: ['gpa', 'grades', 'school'] },
   { id: 'percentage-change', name: 'Percentage Change Calculator', description: 'Find the percentage increase or decrease between two numbers.', category: 'calculators', keywords: ['percentage', 'change', 'increase', 'decrease'] },
+
+  // --- BATCH 6 ---
+  { id: 'image-to-avif', name: 'Image to AVIF', description: 'Convert images to AVIF (if your browser supports encoding).', category: 'image', keywords: ['avif', 'convert', 'compress'] },
+  { id: 'favicon-to-ico', name: 'Favicon to ICO', description: 'Generate a multi-size .ico from one image.', category: 'image', keywords: ['favicon', 'ico', 'favicon.ico'] },
+  { id: 'image-grayscale', name: 'Image Grayscale', description: 'Convert an image to grayscale.', category: 'image', keywords: ['grayscale', 'black and white', 'monochrome'] },
+  { id: 'image-sepia', name: 'Image Sepia', description: 'Apply a vintage sepia tone to an image.', category: 'image', keywords: ['sepia', 'vintage', 'filter'] },
+  { id: 'image-blur', name: 'Image Blur', description: 'Apply a Gaussian-style blur to an image.', category: 'image', keywords: ['blur', 'filter', 'soften'] },
+
+  { id: 'pdf-to-image', name: 'PDF to Image', description: 'Render any page of a PDF as a PNG or JPG.', category: 'pdf', keywords: ['pdf', 'image', 'render', 'convert'], popular: true },
+  { id: 'pdf-thumbnail', name: 'PDF Thumbnail Generator', description: 'Generate thumbnails of every page in a PDF.', category: 'pdf', keywords: ['thumbnail', 'preview', 'pdf'] },
+
+  { id: 'json-to-typescript', name: 'JSON to TypeScript', description: 'Generate TypeScript interfaces from JSON.', category: 'developer', keywords: ['json', 'typescript', 'interface', 'types'], popular: true },
+  { id: 'base32', name: 'Base32 Encoder / Decoder', description: 'Encode or decode Base32 strings.', category: 'developer', keywords: ['base32', 'encode', 'decode'] },
+  { id: 'hex-text', name: 'Text to Hex', description: 'Convert between text and hexadecimal bytes.', category: 'developer', keywords: ['hex', 'text', 'bytes', 'encode'] },
+  { id: 'cidr-calculator', name: 'CIDR Calculator', description: 'Calculate network, broadcast and host ranges from a CIDR block.', category: 'developer', keywords: ['cidr', 'subnet', 'ip', 'network'] },
+
+  { id: 'text-encrypt', name: 'Text Encrypt / Decrypt', description: 'Encrypt text with a password using AES-256-GCM.', category: 'text', keywords: ['encrypt', 'decrypt', 'aes', 'cipher'] },
+  { id: 'word-frequency', name: 'Word Frequency Counter', description: 'Count how often each word appears in text.', category: 'text', keywords: ['frequency', 'word', 'count'] },
+  { id: 'levenshtein', name: 'Levenshtein Distance', description: 'Measure edit distance between two strings.', category: 'text', keywords: ['levenshtein', 'edit', 'distance', 'similarity'] },
+  { id: 'text-to-speech', name: 'Text to Speech', description: 'Have your browser read text aloud.', category: 'text', keywords: ['tts', 'speech', 'voice'] },
+  { id: 'speech-to-text', name: 'Speech to Text', description: 'Transcribe speech using your browser\'s recognizer.', category: 'text', keywords: ['stt', 'speech', 'transcribe', 'dictation'] },
+  { id: 'roman-numerals', name: 'Roman Numeral Converter', description: 'Convert between numbers and Roman numerals.', category: 'text', keywords: ['roman', 'numerals', 'convert'] },
+
+  { id: 'tip-calculator', name: 'Tip Calculator', description: 'Calculate tip, total and per-person split.', category: 'calculators', keywords: ['tip', 'restaurant', 'bill', 'split'] },
+  { id: 'fuel-cost', name: 'Fuel Cost Calculator', description: 'Estimate fuel needed and cost for a trip.', category: 'calculators', keywords: ['fuel', 'gas', 'trip', 'mileage'] },
+  { id: 'time-duration', name: 'Time Duration Calculator', description: 'Find the duration between two times of day.', category: 'calculators', keywords: ['time', 'duration', 'hours', 'minutes'] },
+  { id: 'electricity-bill', name: 'Electricity Bill Calculator', description: 'Calculate electricity bill from meter readings.', category: 'calculators', keywords: ['electricity', 'bill', 'units', 'meter'] },
+
+  { id: 'random-color', name: 'Random Color Generator', description: 'Generate random hex colors.', category: 'text', keywords: ['color', 'random', 'hex', 'palette'] },
+  { id: 'credit-card-validator', name: 'Credit Card Validator', description: 'Validate card numbers using the Luhn algorithm.', category: 'text', keywords: ['credit card', 'luhn', 'validate'] },
+  { id: 'isbn-validator', name: 'ISBN Validator', description: 'Validate ISBN-10 and ISBN-13 numbers.', category: 'text', keywords: ['isbn', 'book', 'validate'] },
 ];
 
 export const getTool = (id: string) => TOOLS.find(t => t.id === id);

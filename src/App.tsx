@@ -123,6 +123,30 @@ import ImageAnnotation from './tools/image/ImageAnnotation';
 import BmiCalculator from './tools/calculators/BmiCalculator';
 import GpaCalculator from './tools/calculators/GpaCalculator';
 import PercentageChange from './tools/calculators/PercentageChange';
+import ImageToAvif from './tools/image/ImageToAvif';
+import FaviconToIco from './tools/image/FaviconToIco';
+import ImageGrayscale from './tools/image/ImageGrayscale';
+import ImageSepia from './tools/image/ImageSepia';
+import ImageBlur from './tools/image/ImageBlur';
+import PdfToImage from './tools/pdf/PdfToImage';
+import PdfThumbnail from './tools/pdf/PdfThumbnail';
+import JsonToTypescript from './tools/developer/JsonToTypescript';
+import Base32 from './tools/developer/Base32';
+import HexText from './tools/developer/HexText';
+import CidrCalculator from './tools/developer/CidrCalculator';
+import TextEncrypt from './tools/text/TextEncrypt';
+import WordFrequency from './tools/text/WordFrequency';
+import LevenshteinDistance from './tools/text/Levenshtein';
+import TextToSpeech from './tools/text/TextToSpeech';
+import SpeechToText from './tools/text/SpeechToText';
+import RomanNumerals from './tools/text/RomanNumerals';
+import TipCalculator from './tools/calculators/TipCalculator';
+import FuelCost from './tools/calculators/FuelCost';
+import TimeDuration from './tools/calculators/TimeDuration';
+import ElectricityBill from './tools/calculators/ElectricityBill';
+import RandomColor from './tools/text/RandomColor';
+import CreditCardValidator from './tools/text/CreditCardValidator';
+import IsbnValidator from './tools/text/IsbnValidator';
 
 const toolComponents: Record<string, React.ComponentType> = {
   'image-resizer': ImageResizer,
@@ -243,6 +267,30 @@ const toolComponents: Record<string, React.ComponentType> = {
   'bmi-calculator': BmiCalculator,
   'gpa-calculator': GpaCalculator,
   'percentage-change': PercentageChange,
+  'image-to-avif': ImageToAvif,
+  'favicon-to-ico': FaviconToIco,
+  'image-grayscale': ImageGrayscale,
+  'image-sepia': ImageSepia,
+  'image-blur': ImageBlur,
+  'pdf-to-image': PdfToImage,
+  'pdf-thumbnail': PdfThumbnail,
+  'json-to-typescript': JsonToTypescript,
+  'base32': Base32,
+  'hex-text': HexText,
+  'cidr-calculator': CidrCalculator,
+  'text-encrypt': TextEncrypt,
+  'word-frequency': WordFrequency,
+  'levenshtein': LevenshteinDistance,
+  'text-to-speech': TextToSpeech,
+  'speech-to-text': SpeechToText,
+  'roman-numerals': RomanNumerals,
+  'tip-calculator': TipCalculator,
+  'fuel-cost': FuelCost,
+  'time-duration': TimeDuration,
+  'electricity-bill': ElectricityBill,
+  'random-color': RandomColor,
+  'credit-card-validator': CreditCardValidator,
+  'isbn-validator': IsbnValidator,
 };
 
 function ToolPage() {
