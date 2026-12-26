@@ -1,9 +1,11 @@
 import { useState } from 'react';
 import FileDropzone from '../../components/FileDropzone';
+import { useToast } from '../../components/Toast';
 import { loadImage, canvasToBlob } from '../../utils/image';
 import { downloadBlob, formatBytes } from '../../utils/file';
 
 export default function ImageCompressor() {
+  const toast = useToast();
   const [file, setFile] = useState<File | null>(null);
   const [quality, setQuality] = useState(0.8);
   const [format, setFormat] = useState<'image/jpeg' | 'image/webp'>('image/jpeg');
@@ -21,7 +23,9 @@ export default function ImageCompressor() {
       canvas.getContext('2d')!.drawImage(img, 0, 0);
       const blob = await canvasToBlob(canvas, format, quality);
       setOut(blob);
-    } catch (e) { setErr((e as Error).message); }
+      const saved = file ? Math.max(0, Math.round((1 - blob.size / file.size) * 100)) : 0;
+      toast(saved > 0 ? `Compressed: ${saved}% smaller` : 'Compression complete');
+    } catch (e) { const msg = (e as Error).message; setErr(msg); toast(msg, 'err'); }
     finally { setBusy(false); }
   };
 
@@ -54,7 +58,7 @@ export default function ImageCompressor() {
           </div>
           {err && <p className="text-red-600 text-sm">{err}</p>}
           {out && (
-            <div className="p-4 bg-emerald-50 dark:bg-emerald-950/30 rounded-lg flex items-center justify-between">
+            <div className="p-4 bg-emerald-50 dark:bg-emerald-950/30 rounded-lg flex items-center justify-between" role="status" aria-live="polite">
               <span className="text-sm">
                 {formatBytes(out.size)} (saved {Math.max(0, Math.round((1 - out.size / file.size) * 100))}%)
               </span>

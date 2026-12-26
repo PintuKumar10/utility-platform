@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
@@ -10,12 +11,14 @@ import NotFound from './NotFound';
 export default function TypePage() {
   const { typeId } = useParams();
   const typeMeta = getToolTypeMeta(typeId || '');
+  const [q, setQ] = useState('');
   useSEO(
     `${typeMeta?.name || 'Type'} — UtilityHub`,
     typeMeta?.description || ''
   );
   if (!typeMeta) return <NotFound />;
   const tools = toolsOfType(typeMeta.id);
+  const filtered = q ? tools.filter(t => (t.name + ' ' + t.description + ' ' + t.keywords.join(' ')).toLowerCase().includes(q.toLowerCase())) : tools;
 
   return (
     <div className="min-h-screen flex flex-col">
@@ -29,10 +32,13 @@ export default function TypePage() {
             <div className="text-sm text-slate-500">{typeMeta.description}</div>
           </div>
         </div>
-        <div className="text-sm text-slate-500 mt-2">{tools.length} tool{tools.length !== 1 ? 's' : ''}</div>
+        <div className="text-sm text-slate-500 mt-2">{filtered.length} of {tools.length} tool{tools.length !== 1 ? 's' : ''}</div>
+        <input value={q} onChange={e => setQ(e.target.value)} placeholder={`Filter ${tools.length} tools...`}
+          aria-label="Filter tools" className="mt-4 w-full max-w-md px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900" />
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 mt-6">
-          {tools.map(t => <ToolCard key={t.id} tool={t} />)}
+          {filtered.map(t => <ToolCard key={t.id} tool={t} />)}
         </div>
+        {q && filtered.length === 0 && <p className="text-slate-500 mt-4">No tools match "{q}"</p>}
       </main>
       <Footer />
     </div>

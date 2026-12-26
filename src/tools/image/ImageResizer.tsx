@@ -1,9 +1,11 @@
 import { useState } from 'react';
 import FileDropzone from '../../components/FileDropzone';
+import { useToast } from '../../components/Toast';
 import { loadImage, canvasToBlob } from '../../utils/image';
 import { downloadBlob, formatBytes } from '../../utils/file';
 
 export default function ImageResizer() {
+  const toast = useToast();
   const [file, setFile] = useState<File | null>(null);
   const [dims, setDims] = useState({ w: 0, h: 0, origW: 0, origH: 0 });
   const [maintain, setMaintain] = useState(true);

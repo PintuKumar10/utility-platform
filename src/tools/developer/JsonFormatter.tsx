@@ -1,10 +1,12 @@
 import { useState } from 'react';
 import { useDraft } from '../../hooks/useDraft';
+import { useToast } from '../../components/Toast';
 
 export default function JsonFormatter() {
   const [input, setInput, clearDraft] = useDraft('json-formatter', 'input', '');
   const [output, setOutput] = useState('');
   const [error, setError] = useState<string | null>(null);
+  const toast = useToast();
 
   const run = (mode: 'format' | 'minify' | 'validate') => {
     try {
@@ -12,10 +14,12 @@ export default function JsonFormatter() {
       setError(null);
       if (mode === 'format') setOutput(JSON.stringify(parsed, null, 2));
       else if (mode === 'minify') setOutput(JSON.stringify(parsed));
-      else setOutput('✓ Valid JSON');
+      else setOutput('✓ Valid JSON'); toast('Valid JSON');
     } catch (e) {
-      setError((e as Error).message);
+      const msg = (e as Error).message;
+      setError(msg);
       setOutput('');
+      toast('Invalid JSON: ' + msg, 'err');
     }
   };
 

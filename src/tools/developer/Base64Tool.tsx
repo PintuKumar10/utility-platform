@@ -1,6 +1,8 @@
 import { useState } from 'react';
+import { useToast } from '../../components/Toast';
 
 export default function Base64Tool() {
+  const toast = useToast();
   const [input, setInput] = useState('');
   const [output, setOutput] = useState('');
   const [error, setError] = useState<string | null>(null);

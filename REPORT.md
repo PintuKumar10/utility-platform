@@ -5,7 +5,7 @@ _Last updated: 2026-12-26_
 ## Summary
 
 - **Total tools implemented:** 190 (all routes/components/registry entries wired)
-- **Fully automated-tested (logic-level):** 13 unit tests (calculator/validator utility functions)
+- **Fully automated-tested (logic-level):** 28 unit tests (calc, CSV parser, encoders, validators, PDF merge/output)
 - **Implemented with known limitations:** see below
 - **Not implemented:** see below
 
@@ -37,7 +37,7 @@ QR Code Generator, Barcode Generator.
 - **OCR Text Extractor (`ocr-extractor`):** image is processed locally, but a ~15MB language model may be downloaded on first use and cached.
 - **Image to AVIF (`image-to-avif`):** depends on browser AVIF encoding support.
 - **PDF Signature (`pdf-signature`):** visual placement/signature image only, not cryptographic digital signing.
-- **Heavy operations on main thread (partially mitigated):** median/edge/sharpen run in a Web Worker; PDF merge/split and some xlsx conversions still run on the main thread and may freeze UI for large files.
+- **Heavy operations on main thread (partially mitigated):** median/edge/sharpen and PDF merge run in Web Workers; PDF split and some xlsx conversions still run on the main thread and may freeze UI for very large files.
 - **Markdown/HTML preview sanitization:** basic DOM sanitization is used (scripts/iframes/event handlers/javascript: URLs removed), but this is not a full hardened HTML sanitizer.
 - **JSON Schema Validator:** supports common subset (type/required/properties/items/minimum/maximum/minLength etc.), not full draft compliance.
 - **Spreadsheet tools:** first-sheet/simple CSV assumptions in some flows; very large sheets may be slow.
@@ -58,7 +58,9 @@ QR Code Generator, Barcode Generator.
 - Web Worker for image median/edge/sharpen filters.
 - PWA manifest + simple service worker.
 - Command palette (`Ctrl/⌘K`), recents/favorites, toast system, error boundaries.
-- Build-time sitemap generation.
+- Draft autosave (localStorage) wired into key text/JSON/CSV tools.
+- `How to use` guidance on top tools.
+- Build-time sitemap generation + Puppeteer prerender script (uses system Chrome when available).
 - CSP meta and JSON-LD tool metadata.
 
 ## Tests
@@ -66,6 +68,10 @@ QR Code Generator, Barcode Generator.
 Automated tests currently cover utility logic:
 
 - `src/__tests__/calc.test.ts` (13 tests): EMI, GST add/remove, percentage, Levenshtein, number-to-words.
+- `src/__tests__/csv.test.ts` (4 tests): CSV parsing/quoting/newlines/round-trip.
+- `src/__tests__/encoders.test.ts` (6 tests): UTF-8 Base64, Base32 RFC 4648 vectors, hex.
+- `src/__tests__/validators.test.ts` (4 tests): CIDR, Luhn, ISBN-10/13.
+- `src/__tests__/pdf.test.ts` (1 test): pdf-lib merge output (page count/sizes/PDF header).
 
 Run:
 
