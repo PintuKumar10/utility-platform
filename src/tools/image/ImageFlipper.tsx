@@ -1,12 +1,13 @@
 import { useCallback, useState } from 'react';
 import ImageWorkbench from '../../components/ImageWorkbench';
+import { usePersistedState } from '../../hooks/usePersistedState';
 import { useLiveImagePreview } from '../../hooks/useLiveImagePreview';
 import { canvasToBlob } from '../../utils/image';
 
 export default function ImageFlipper() {
   const [file, setFile] = useState<File | null>(null);
-  const [flipH, setFlipH] = useState(true);
-  const [flipV, setFlipV] = useState(false);
+  const [flipH, setFlipH] = usePersistedState('image-flipper', 'flipH', true);
+  const [flipV, setFlipV] = usePersistedState('image-flipper', 'flipV', false);
 
   const process = useCallback(async (img: HTMLImageElement) => {
     const canvas = document.createElement('canvas');

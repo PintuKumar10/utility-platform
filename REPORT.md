@@ -5,7 +5,7 @@ _Last updated: 2026-12-26_
 ## Summary
 
 - **Total tools implemented:** 190 (all routes/components/registry entries wired)
-- **Fully automated-tested:** 48 tests (logic: calc, CSV parser, encoders, validators, PDF, FY 2025-26 tax, ZIP writer, image limits; components/hooks: image preview workbench, compare slider, results grid, registry)
+- **Fully automated-tested:** 54 tests (logic: calc, CSV parser, encoders, validators, PDF, FY 2025-26 tax, ZIP writer, image limits; components/hooks: image preview workbench, compare slider, results grid, registry, persisted settings, clipboard toast, guidance)
 - **Implemented with known limitations:** see below
 - **Not implemented:** see below
 
@@ -61,8 +61,9 @@ QR Code Generator, Barcode Generator.
 - Image size/dimension limits enforced on load (50 MB / 40 MP).
 - PWA manifest + simple service worker.
 - Command palette (`Ctrl/⌘K`), recents/favorites, toast system, error boundaries.
-- Draft autosave (localStorage) wired into key text/JSON/CSV tools.
-- `How to use` guidance on top tools.
+- Draft autosave (localStorage) wired into key text/JSON/CSV tools; settings persistence (`usePersistedState`) across all 22 live-preview image tools.
+- Uniform clipboard feedback via `useCopy` + toast across all 15 clipboard-based tools.
+- `How to use` guidance on all 190 tools; privacy notes on tools with non-local caveats.
 - Build-time sitemap generation + Puppeteer prerender script (uses system Chrome when available).
 - CSP meta and JSON-LD tool metadata.
 
@@ -79,6 +80,7 @@ Automated tests currently cover utility logic:
 - `src/__tests__/registry.test.tsx` (2 tests): registry/lazy-loader consistency across all 190 tools + Income Tax calculator UI.
 - `src/__tests__/imagePreview.test.tsx` (8 tests): live preview/split/multi-input hooks, file list, preview card modes, compare slider keyboard control, results grid ZIP action.
 - `src/__tests__/zip.test.ts` (3 tests): STORE ZIP structure/CRC32 and image size/dimension limits.
+- `src/__tests__/standardization.test.tsx` (6 tests): persisted settings, clipboard success/error toasts, ToolLayout guidance, clipboard tool integration.
 
 Vitest uses jsdom (`vitest.config.ts` + `src/__tests__/setup.ts`) with `@testing-library/react` and blob-URL mocks; heavy libraries (`pdfjs`, `tesseract.js`, `xlsx`) and canvas pixel output are not exercised in component tests.
 

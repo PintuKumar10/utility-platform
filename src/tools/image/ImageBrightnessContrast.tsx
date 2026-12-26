@@ -1,12 +1,13 @@
 import { useCallback, useState } from 'react';
 import ImageWorkbench from '../../components/ImageWorkbench';
+import { usePersistedState } from '../../hooks/usePersistedState';
 import { useLiveImagePreview } from '../../hooks/useLiveImagePreview';
 import { canvasToBlob } from '../../utils/image';
 
 export default function ImageBrightnessContrast() {
   const [file, setFile] = useState<File | null>(null);
-  const [brightness, setBrightness] = useState(100);
-  const [contrast, setContrast] = useState(100);
+  const [brightness, setBrightness] = usePersistedState('image-brightness', 'brightness', 100);
+  const [contrast, setContrast] = usePersistedState('image-brightness', 'contrast', 100);
   const process = useCallback(async (img: HTMLImageElement) => {
     const canvas = document.createElement('canvas');
     canvas.width = img.width; canvas.height = img.height;

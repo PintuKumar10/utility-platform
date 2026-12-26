@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useCopy } from '../../hooks/useCopy';
 
 function slugify(s: string, sep: string): string {
   return s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
@@ -8,12 +9,8 @@ function slugify(s: string, sep: string): string {
 export default function SlugGenerator() {
   const [input, setInput] = useState('');
   const [sep, setSep] = useState('-');
-  const [copied, setCopied] = useState(false);
+  const { copy } = useCopy();
   const slug = slugify(input, sep);
-
-  const copy = async () => {
-    try { await navigator.clipboard.writeText(slug); setCopied(true); setTimeout(() => setCopied(false), 1500); } catch {}
-  };
 
   return (
     <div className="space-y-4">
@@ -34,7 +31,7 @@ export default function SlugGenerator() {
         <div className="text-xs uppercase text-slate-500 mb-1">Slug</div>
         <div className="flex items-center justify-between gap-2">
           <code className="text-lg font-mono break-all">{slug || '(empty)'}</code>
-          {slug && <button onClick={copy} className="px-3 py-1.5 bg-blue-600 text-white rounded-lg text-sm shrink-0">{copied ? 'Copied!' : 'Copy'}</button>}
+          {slug && <button onClick={() => copy(slug)} className="px-3 py-1.5 bg-blue-600 text-white rounded-lg text-sm shrink-0">Copy</button>}
         </div>
       </div>
     </div>

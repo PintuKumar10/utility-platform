@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useCopy } from '../../hooks/useCopy';
 
 export default function RandomColor() {
   const [colors, setColors] = useState<string[]>([]);
@@ -13,7 +14,7 @@ export default function RandomColor() {
     setColors(out);
   };
 
-  const copy = (c: string) => navigator.clipboard.writeText(c).catch(() => {});
+  const { copy } = useCopy();
 
   return (
     <div className="space-y-4">

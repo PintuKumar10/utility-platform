@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useCopy } from '../../hooks/useCopy';
 
 const PARAS = [
   'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
@@ -16,8 +17,7 @@ export default function LoremIpsum() {
   const generate = () => {
     setParas(Array.from({ length: Math.max(1, Math.min(20, count)) }, (_, i) => PARAS[i % PARAS.length]));
   };
-  const [copied, setCopied] = useState(false);
-  const copy = async () => { try { await navigator.clipboard.writeText(paras.join('\n\n')); setCopied(true); setTimeout(()=>setCopied(false),1500); } catch {} };
+  const { copy } = useCopy();
 
   return (
     <div className="space-y-4">
@@ -28,7 +28,7 @@ export default function LoremIpsum() {
             className="mt-1 w-24 px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900" />
         </label>
         <button onClick={generate} className="px-4 py-2 bg-blue-600 text-white rounded-lg">Generate</button>
-        {paras.length > 0 && <button onClick={copy} className="px-4 py-2 bg-slate-100 dark:bg-slate-700 rounded-lg">{copied ? '✓ Copied' : 'Copy'}</button>}
+        {paras.length > 0 && <button onClick={() => copy(paras.join('\n\n'))} className="px-4 py-2 bg-slate-100 dark:bg-slate-700 rounded-lg">Copy</button>}
       </div>
       {paras.length > 0 && (
         <div className="p-4 rounded-lg bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 space-y-3 text-sm leading-relaxed">

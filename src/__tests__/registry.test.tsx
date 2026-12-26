@@ -13,6 +13,9 @@ describe('tool registry', () => {
       expect(tool.name.length).toBeGreaterThan(0);
       expect(tool.description.length).toBeGreaterThan(0);
       expect(tool.category).toMatch(/^(image|pdf|developer|calculators|text|qr)$/);
+      expect(tool.howTo, `missing howTo for ${tool.id}`).toBeDefined();
+      expect(tool.howTo!.length).toBeGreaterThanOrEqual(2);
+      expect(tool.howTo!.every(s => typeof s === 'string' && s.trim().length > 0)).toBe(true);
       expect(toolComponents[tool.id], `missing component for ${tool.id}`).toBeDefined();
       expect(getTool(tool.id)).toBe(tool);
     }

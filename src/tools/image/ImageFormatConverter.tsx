@@ -1,5 +1,6 @@
 import { useCallback, useState } from 'react';
 import ImageWorkbench from '../../components/ImageWorkbench';
+import { usePersistedState } from '../../hooks/usePersistedState';
 import { useLiveImagePreview } from '../../hooks/useLiveImagePreview';
 import { canvasToBlob } from '../../utils/image';
 
@@ -11,8 +12,8 @@ const FORMATS = [
 
 export default function ImageFormatConverter() {
   const [file, setFile] = useState<File | null>(null);
-  const [format, setFormat] = useState<typeof FORMATS[number]['mime']>('image/png');
-  const [quality, setQuality] = useState(0.92);
+  const [format, setFormat] = usePersistedState<typeof FORMATS[number]['mime']>('image-format-converter', 'format', 'image/png');
+  const [quality, setQuality] = usePersistedState('image-format-converter', 'quality', 0.92);
 
   const process = useCallback(async (img: HTMLImageElement) => {
     const canvas = document.createElement('canvas');

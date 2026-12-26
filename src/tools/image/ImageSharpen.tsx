@@ -1,5 +1,6 @@
 import { useCallback, useState } from 'react';
 import ImageWorkbench from '../../components/ImageWorkbench';
+import { usePersistedState } from '../../hooks/usePersistedState';
 import { useLiveImagePreview } from '../../hooks/useLiveImagePreview';
 import { canvasToBlob } from '../../utils/image';
 import { runImageWorker } from '../../utils/runImageWorker';
@@ -9,7 +10,7 @@ const MAX_DIM = 1600;
 
 export default function ImageSharpen() {
   const [file, setFile] = useState<File | null>(null);
-  const [amount, setAmount] = useState(1);
+  const [amount, setAmount] = usePersistedState('image-sharpen', 'amount', 1);
 
   const process = useCallback(async (img: HTMLImageElement) => {
     const scale = Math.min(1, MAX_DIM / Math.max(img.width, img.height));

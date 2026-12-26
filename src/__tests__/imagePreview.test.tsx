@@ -125,8 +125,10 @@ describe('ImagePreviewCard + BeforeAfterSlider', () => {
   it('toggles Result/Original/Compare and supports keyboard on the compare handle', () => {
     render(<ImagePreviewCard original={original} result={result} processing={false} error={null} downloadName="out.png" />);
     expect(screen.getByAltText('Processed result')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Result' })).toHaveAttribute('aria-pressed', 'true');
     fireEvent.click(screen.getByRole('button', { name: 'Original' }));
     expect(screen.getByAltText('Original image')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Original' })).toHaveAttribute('aria-pressed', 'true');
     fireEvent.click(screen.getByRole('button', { name: 'Compare' }));
     const slider = screen.getByRole('slider', { name: 'Comparison slider' });
     expect(slider).toHaveAttribute('aria-valuenow', '50');

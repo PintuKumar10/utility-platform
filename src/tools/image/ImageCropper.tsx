@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import ImageWorkbench from '../../components/ImageWorkbench';
+import { usePersistedState } from '../../hooks/usePersistedState';
 import ToolPresets from '../../components/ToolPresets';
 import { useLiveImagePreview } from '../../hooks/useLiveImagePreview';
 import { loadImage, canvasToBlob } from '../../utils/image';
@@ -16,8 +17,8 @@ const RATIO_PRESETS = [
 
 export default function ImageCropper() {
   const [file, setFile] = useState<File | null>(null);
-  const [crop, setCrop] = useState<CropBox>({ x: 0, y: 0, w: 100, h: 100 });
-  const [ratio, setRatio] = useState<number | null>(null);
+  const [crop, setCrop] = usePersistedState<CropBox>('image-cropper', 'crop', { x: 0, y: 0, w: 100, h: 100 });
+  const [ratio, setRatio] = usePersistedState<number | null>('image-cropper', 'ratio', null);
 
   useEffect(() => {
     if (!file) { setCrop({ x: 0, y: 0, w: 100, h: 100 }); return; }

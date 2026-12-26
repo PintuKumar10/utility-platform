@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useCopy } from '../../hooks/useCopy';
 
 const FIRST = ['Alex', 'Jordan', 'Taylor', 'Morgan', 'Casey', 'Riley', 'Jamie', 'Avery', 'Quinn', 'Cameron', 'Skyler', 'Drew', 'Parker', 'Reese', 'Sage', 'Rowan', 'River', 'Emery', 'Finley', 'Blake', 'Eden', 'Harper', 'Kendall', 'Logan', 'Marley'];
 const LAST = ['Smith', 'Johnson', 'Williams', 'Brown', 'Jones', 'Garcia', 'Miller', 'Davis', 'Rodriguez', 'Martinez', 'Hernandez', 'Lopez', 'Gonzalez', 'Wilson', 'Anderson', 'Thomas', 'Taylor', 'Moore', 'Jackson', 'Martin', 'Lee', 'Perez', 'Thompson', 'White', 'Harris'];
@@ -16,8 +17,7 @@ export default function RandomNameGenerator() {
     }
     setNames(out);
   };
-  const [copied, setCopied] = useState(false);
-  const copy = async () => { try { await navigator.clipboard.writeText(names.join('\n')); setCopied(true); setTimeout(()=>setCopied(false),1500); } catch {} };
+  const { copy } = useCopy();
 
   return (
     <div className="space-y-4">
@@ -28,7 +28,7 @@ export default function RandomNameGenerator() {
             className="mt-1 w-24 px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900" />
         </label>
         <button onClick={generate} className="px-4 py-2 bg-blue-600 text-white rounded-lg">Generate</button>
-        {names.length > 0 && <button onClick={copy} className="px-4 py-2 bg-slate-100 dark:bg-slate-700 rounded-lg">{copied ? '✓ Copied' : 'Copy all'}</button>}
+        {names.length > 0 && <button onClick={() => copy(names.join('\n'))} className="px-4 py-2 bg-slate-100 dark:bg-slate-700 rounded-lg">Copy all</button>}
       </div>
       {names.length > 0 && (
         <div className="p-3 rounded-lg bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-sm space-y-1">

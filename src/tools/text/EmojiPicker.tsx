@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useCopy } from '../../hooks/useCopy';
 
 const CATEGORIES: Record<string, string[]> = {
   'Smileys': ['😀', '😃', '😄', '😁', '😆', '😅', '😂', '🤣', '😊', '😇', '🙂', '😉', '😍', '🥰', '😘', '😗', '😙', '😚', '🤗', '🤩', '🤔', '🤨', '😐', '😑', '😶', '😏', '😒', '🙄', '😬', '😌', '😔', '😪', '🤤', '😴', '😷', '🤒', '🤕', '🤢', '🤮', '🥵', '🥶', '😵', '🤯', '🤠', '🥳', '😎', '🤓', '🧐', '😕', '😟', '🙁', '😮', '😯', '😲', '😳', '🥺', '😦', '😧', '😨', '😰', '😥', '😢', '😭', '😱', '😖', '😣', '😞', '😓', '😩', '😫', '🥱', '😤', '😡', '😠', '🤬', '😈', '👿', '💀', '💩'],
@@ -12,11 +13,7 @@ const CATEGORIES: Record<string, string[]> = {
 
 export default function EmojiPicker() {
   const [cat, setCat] = useState('Smileys');
-  const [copied, setCopied] = useState<string | null>(null);
-
-  const copy = async (emoji: string) => {
-    try { await navigator.clipboard.writeText(emoji); setCopied(emoji); setTimeout(() => setCopied(null), 1200); } catch {}
-  };
+  const { copy } = useCopy();
 
   return (
     <div className="space-y-4">
@@ -36,11 +33,6 @@ export default function EmojiPicker() {
           </button>
         ))}
       </div>
-      {copied && (
-        <div className="p-3 rounded-lg bg-emerald-50 dark:bg-emerald-950/30 text-sm text-center">
-          Copied "{copied}" to clipboard
-        </div>
-      )}
     </div>
   );
 }

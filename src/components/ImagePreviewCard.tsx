@@ -26,17 +26,18 @@ export default function ImagePreviewCard({ original, result, processing, error, 
       <div className="flex items-center justify-between px-4 py-2 border-b border-slate-200 dark:border-slate-700">
         <div className="flex items-center gap-0.5 p-0.5 bg-slate-100 dark:bg-slate-900 rounded-lg">
           {(['result', 'original', 'compare'] as Mode[]).map(m => (
-            <button key={m} type="button" onClick={() => setMode(m)} disabled={(m === 'original' && !original) || (m === 'compare' && !canCompare)}
-              className={`px-3 py-1 text-xs font-medium rounded-md transition-colors disabled:opacity-40 ${mode === m ? 'bg-white dark:bg-slate-800 text-blue-600 shadow-sm' : 'text-slate-500 hover:text-slate-700'}`}>
+            <button key={m} type="button" onClick={() => setMode(m)} aria-pressed={mode === m}
+              disabled={(m === 'original' && !original) || (m === 'compare' && !canCompare)}
+              className={`px-3 py-1 text-xs font-medium rounded-md transition-colors disabled:opacity-40 focus-visible:ring-2 ring-blue-500 ${mode === m ? 'bg-white dark:bg-slate-800 text-blue-600 shadow-sm' : 'text-slate-500 hover:text-slate-700'}`}>
               {m === 'result' ? 'Result' : m === 'original' ? 'Original' : 'Compare'}
             </button>
           ))}
         </div>
-        {processing && <span className="text-xs text-slate-500 flex items-center gap-1.5"><span className="w-1.5 h-1.5 rounded-full bg-blue-500 animate-pulse" />Updating…</span>}
+        {processing && <span role="status" className="text-xs text-slate-500 flex items-center gap-1.5"><span className="w-1.5 h-1.5 rounded-full bg-blue-500 animate-pulse" />Updating…</span>}
       </div>
 
       <div className="relative bg-slate-50 dark:bg-slate-900 flex items-center justify-center min-h-[240px] max-h-[560px] p-2">
-        {error && <div className="p-6 text-center text-sm text-red-600 max-w-sm">{error}</div>}
+        {error && <div role="alert" className="p-6 text-center text-sm text-red-600 max-w-sm">{error}</div>}
         {!error && !result && !processing && (
           <div className="text-center text-slate-400 py-12"><ImageIcon className="w-8 h-8 mx-auto mb-2 opacity-50" /><div className="text-sm">Preview will appear here</div></div>
         )}

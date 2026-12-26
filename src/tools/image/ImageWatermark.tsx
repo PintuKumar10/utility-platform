@@ -1,5 +1,6 @@
 import { useCallback, useState } from 'react';
 import ImageWorkbench from '../../components/ImageWorkbench';
+import { usePersistedState } from '../../hooks/usePersistedState';
 import { useLiveImagePreview } from '../../hooks/useLiveImagePreview';
 import { canvasToBlob } from '../../utils/image';
 
@@ -7,11 +8,11 @@ type Pos = 'top-left' | 'top-right' | 'bottom-left' | 'bottom-right' | 'center';
 
 export default function ImageWatermark() {
   const [file, setFile] = useState<File | null>(null);
-  const [text, setText] = useState('© Your Name');
-  const [pos, setPos] = useState<Pos>('bottom-right');
-  const [opacity, setOpacity] = useState(0.35);
-  const [size, setSize] = useState(28);
-  const [color, setColor] = useState('#ffffff');
+  const [text, setText] = usePersistedState('image-watermark', 'text', '© Your Name');
+  const [pos, setPos] = usePersistedState<Pos>('image-watermark', 'pos', 'bottom-right');
+  const [opacity, setOpacity] = usePersistedState('image-watermark', 'opacity', 0.35);
+  const [size, setSize] = usePersistedState('image-watermark', 'size', 28);
+  const [color, setColor] = usePersistedState('image-watermark', 'color', '#ffffff');
 
   const process = useCallback(async (img: HTMLImageElement) => {
     const canvas = document.createElement('canvas');

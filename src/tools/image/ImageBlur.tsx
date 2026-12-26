@@ -1,11 +1,12 @@
 import { useCallback, useState } from 'react';
 import ImageWorkbench from '../../components/ImageWorkbench';
+import { usePersistedState } from '../../hooks/usePersistedState';
 import { useLiveImagePreview } from '../../hooks/useLiveImagePreview';
 import { canvasToBlob } from '../../utils/image';
 
 export default function ImageBlur() {
   const [file, setFile] = useState<File | null>(null);
-  const [radius, setRadius] = useState(6);
+  const [radius, setRadius] = usePersistedState('image-blur', 'radius', 6);
   const process = useCallback(async (img: HTMLImageElement) => {
     const pad = radius * 2;
     const canvas = document.createElement('canvas');

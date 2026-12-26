@@ -1,5 +1,6 @@
 import { useCallback, useState } from 'react';
 import ImageWorkbench from '../../components/ImageWorkbench';
+import { usePersistedState } from '../../hooks/usePersistedState';
 import { useLiveImagePreview } from '../../hooks/useLiveImagePreview';
 import { canvasToBlob } from '../../utils/image';
 
@@ -7,10 +8,10 @@ type Format = 'image/jpeg' | 'image/webp';
 
 export default function ImageCompressor() {
   const [file, setFile] = useState<File | null>(null);
-  const [quality, setQuality] = useState(0.8);
-  const [format, setFormat] = useState<Format>('image/jpeg');
-  const [mode, setMode] = useState<'quality' | 'target'>('quality');
-  const [targetKB, setTargetKB] = useState(500);
+  const [quality, setQuality] = usePersistedState('image-compressor', 'quality', 0.8);
+  const [format, setFormat] = usePersistedState<Format>('image-compressor', 'format', 'image/jpeg');
+  const [mode, setMode] = usePersistedState<'quality' | 'target'>('image-compressor', 'mode', 'quality');
+  const [targetKB, setTargetKB] = usePersistedState('image-compressor', 'targetKB', 500);
 
   const process = useCallback(async (img: HTMLImageElement) => {
     const canvas = document.createElement('canvas');

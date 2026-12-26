@@ -1,12 +1,13 @@
 import { useCallback, useState } from 'react';
 import ImageWorkbench from '../../components/ImageWorkbench';
+import { usePersistedState } from '../../hooks/usePersistedState';
 import { useLiveImagePreview } from '../../hooks/useLiveImagePreview';
 import { canvasToBlob } from '../../utils/image';
 
 export default function ImageBorder() {
   const [file, setFile] = useState<File | null>(null);
-  const [size, setSize] = useState(20);
-  const [color, setColor] = useState('#ffffff');
+  const [size, setSize] = usePersistedState('image-border', 'size', 20);
+  const [color, setColor] = usePersistedState('image-border', 'color', '#ffffff');
 
   const process = useCallback(async (img: HTMLImageElement) => {
     const s = Math.max(0, Math.round(size));

@@ -1,20 +1,17 @@
 import { useState } from 'react';
+import { useCopy } from '../../hooks/useCopy';
 import FileDropzone from '../../components/FileDropzone';
 
 export default function ImageToBase64() {
   const [dataUrl, setDataUrl] = useState('');
-  const [copied, setCopied] = useState(false);
-
   const convert = (files: File[]) => {
     const f = files[0];
     const r = new FileReader();
-    r.onload = () => { setDataUrl(r.result as string); setCopied(false); };
+    r.onload = () => setDataUrl(r.result as string);
     r.readAsDataURL(f);
   };
 
-  const copy = async () => {
-    try { await navigator.clipboard.writeText(dataUrl); setCopied(true); setTimeout(() => setCopied(false), 1500); } catch {}
-  };
+  const { copy } = useCopy();
 
   return (
     <div className="space-y-4">
@@ -23,8 +20,8 @@ export default function ImageToBase64() {
         <>
           <div className="flex items-center justify-between">
             <div className="text-sm font-medium">Data URL ({dataUrl.length.toLocaleString()} chars)</div>
-            <button onClick={copy} className="px-3 py-1.5 bg-blue-600 text-white rounded-lg text-sm">
-              {copied ? 'Copied!' : 'Copy'}
+            <button onClick={() => copy(dataUrl)} className="px-3 py-1.5 bg-blue-600 text-white rounded-lg text-sm">
+              Copy
             </button>
           </div>
           <textarea readOnly value={dataUrl}

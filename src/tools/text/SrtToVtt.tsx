@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useCopy } from '../../hooks/useCopy';
 
 function srtToVtt(srt: string): string {
   let vtt = 'WEBVTT\n\n';
@@ -21,8 +22,7 @@ export default function SrtToVtt() {
     setOutput(srtToVtt(input));
   };
 
-  const [copied, setCopied] = useState(false);
-  const copy = async () => { try { await navigator.clipboard.writeText(output); setCopied(true); setTimeout(()=>setCopied(false),1500); } catch {} };
+  const { copy } = useCopy();
   const download = () => {
     const blob = new Blob([output], { type: 'text/vtt' });
     const url = URL.createObjectURL(blob);
@@ -38,7 +38,7 @@ export default function SrtToVtt() {
         className="w-full h-40 p-3 font-mono text-sm rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900" />
       <div className="flex flex-wrap gap-2">
         <button onClick={convert} className="px-4 py-2 bg-blue-600 text-white rounded-lg">Convert to VTT</button>
-        {output && <button onClick={copy} className="px-4 py-2 bg-slate-100 dark:bg-slate-700 rounded-lg">{copied ? '✓ Copied' : 'Copy'}</button>}
+        {output && <button onClick={() => copy(output)} className="px-4 py-2 bg-slate-100 dark:bg-slate-700 rounded-lg">Copy</button>}
         {output && <button onClick={download} className="px-4 py-2 bg-emerald-600 text-white rounded-lg">Download .vtt</button>}
         <button onClick={() => { setInput(''); setOutput(''); setErr(null); }} className="px-4 py-2 bg-slate-100 dark:bg-slate-700 rounded-lg">Reset</button>
       </div>

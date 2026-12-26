@@ -1,14 +1,15 @@
 import { useCallback, useState } from 'react';
 import ImageWorkbench from '../../components/ImageWorkbench';
+import { usePersistedState } from '../../hooks/usePersistedState';
 import { useLiveImagePreview } from '../../hooks/useLiveImagePreview';
 import { canvasToBlob } from '../../utils/image';
 
 export default function ImageResizer() {
   const [file, setFile] = useState<File | null>(null);
-  const [width, setWidth] = useState(800);
-  const [height, setHeight] = useState(600);
-  const [keepAspect, setKeepAspect] = useState(true);
-  const [aspect, setAspect] = useState(4 / 3);
+  const [width, setWidth] = usePersistedState('image-resizer', 'width', 800);
+  const [height, setHeight] = usePersistedState('image-resizer', 'height', 600);
+  const [keepAspect, setKeepAspect] = usePersistedState('image-resizer', 'keepAspect', true);
+  const [aspect, setAspect] = usePersistedState('image-resizer', 'aspect', 4 / 3);
 
   const onFile = (files: File[]) => {
     const f = files[0];

@@ -1,12 +1,13 @@
 import { useCallback, useState } from 'react';
 import ImageWorkbench from '../../components/ImageWorkbench';
+import { usePersistedState } from '../../hooks/usePersistedState';
 import { useLiveImagePreview } from '../../hooks/useLiveImagePreview';
 import { canvasToBlob } from '../../utils/image';
 
 export default function ImageStretcher() {
   const [file, setFile] = useState<File | null>(null);
-  const [width, setWidth] = useState(800);
-  const [height, setHeight] = useState(600);
+  const [width, setWidth] = usePersistedState('image-stretcher', 'width', 800);
+  const [height, setHeight] = usePersistedState('image-stretcher', 'height', 600);
 
   const onFile = (files: File[]) => {
     const f = files[0]; setFile(f);

@@ -1,11 +1,12 @@
 import { useCallback, useState } from 'react';
 import ImageWorkbench from '../../components/ImageWorkbench';
+import { usePersistedState } from '../../hooks/usePersistedState';
 import { useLiveImagePreview } from '../../hooks/useLiveImagePreview';
 import { canvasToBlob } from '../../utils/image';
 
 export default function ImagePixelator() {
   const [file, setFile] = useState<File | null>(null);
-  const [pixelSize, setPixelSize] = useState(12);
+  const [pixelSize, setPixelSize] = usePersistedState('image-pixelator', 'pixelSize', 12);
   const process = useCallback(async (img: HTMLImageElement) => {
     const canvas = document.createElement('canvas');
     canvas.width = img.width; canvas.height = img.height;

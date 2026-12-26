@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useCopy } from '../../hooks/useCopy';
 
 export default function ColorPicker() {
   const [color, setColor] = useState('#3b82f6');
@@ -8,7 +9,7 @@ export default function ColorPicker() {
   const g = parseInt(hex.slice(3, 5), 16);
   const b = parseInt(hex.slice(5, 7), 16);
 
-  const copy = (text: string) => navigator.clipboard.writeText(text).catch(() => {});
+  const { copy } = useCopy();
 
   return (
     <div className="space-y-4">

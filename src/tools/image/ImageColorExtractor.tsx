@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useCopy } from '../../hooks/useCopy';
 import FileDropzone from '../../components/FileDropzone';
 import { loadImage } from '../../utils/image';
 
@@ -29,7 +30,7 @@ export default function ImageColorExtractor() {
     setColors(top);
   };
 
-  const copy = (hex: string) => { navigator.clipboard.writeText(hex).catch(() => {}); };
+  const { copy } = useCopy();
 
   return (
     <div className="space-y-4">

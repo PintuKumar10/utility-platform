@@ -1,13 +1,14 @@
 import { useCallback, useState } from 'react';
 import ImageWorkbench from '../../components/ImageWorkbench';
+import { usePersistedState } from '../../hooks/usePersistedState';
 import { useLiveImagePreview } from '../../hooks/useLiveImagePreview';
 import { canvasToBlob } from '../../utils/image';
 
 export default function ImageRotator() {
   const [file, setFile] = useState<File | null>(null);
-  const [angle, setAngle] = useState(0);
-  const [flipH, setFlipH] = useState(false);
-  const [flipV, setFlipV] = useState(false);
+  const [angle, setAngle] = usePersistedState('image-rotator', 'angle', 0);
+  const [flipH, setFlipH] = usePersistedState('image-rotator', 'flipH', false);
+  const [flipV, setFlipV] = usePersistedState('image-rotator', 'flipV', false);
 
   const process = useCallback(async (img: HTMLImageElement) => {
     const swap = angle === 90 || angle === 270;

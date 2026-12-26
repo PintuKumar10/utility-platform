@@ -1,5 +1,6 @@
 import { useCallback, useState } from 'react';
 import ImageWorkbench from '../../components/ImageWorkbench';
+import { usePersistedState } from '../../hooks/usePersistedState';
 import { useLiveImagePreview } from '../../hooks/useLiveImagePreview';
 import { canvasToBlob } from '../../utils/image';
 import { runImageWorker } from '../../utils/runImageWorker';
@@ -9,7 +10,7 @@ const MAX_DIM = 1400;
 
 export default function ImageEdgeDetect() {
   const [file, setFile] = useState<File | null>(null);
-  const [threshold, setThreshold] = useState(100);
+  const [threshold, setThreshold] = usePersistedState('image-edge-detect', 'threshold', 100);
 
   const process = useCallback(async (img: HTMLImageElement) => {
     const scale = Math.min(1, MAX_DIM / Math.max(img.width, img.height));

@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react';
+import { useCopy } from '../../hooks/useCopy';
 
 export default function GradientGenerator() {
   const [type, setType] = useState<'linear' | 'radial'>('linear');
@@ -15,8 +16,7 @@ export default function GradientGenerator() {
       : `radial-gradient(circle, ${stops})`;
   }, [type, angle, color1, color2, color3, use3]);
 
-  const [copied, setCopied] = useState(false);
-  const copy = async () => { try { await navigator.clipboard.writeText(`background: ${css};`); setCopied(true); setTimeout(()=>setCopied(false),1500); } catch {} };
+  const { copy } = useCopy();
 
   return (
     <div className="space-y-4">
@@ -56,7 +56,7 @@ export default function GradientGenerator() {
       </label>
       <div className="p-3 rounded-lg bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 flex items-center justify-between gap-2">
         <code className="text-xs break-all">background: {css};</code>
-        <button onClick={copy} className="px-3 py-1.5 bg-blue-600 text-white rounded-lg text-xs shrink-0">{copied ? '✓ Copied' : 'Copy CSS'}</button>
+        <button onClick={() => copy(`background: ${css};`)} className="px-3 py-1.5 bg-blue-600 text-white rounded-lg text-xs shrink-0">Copy CSS</button>
       </div>
     </div>
   );

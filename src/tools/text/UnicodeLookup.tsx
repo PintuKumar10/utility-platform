@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useCopy } from '../../hooks/useCopy';
 
 export default function UnicodeLookup() {
   const [query, setQuery] = useState('');
@@ -20,7 +21,7 @@ export default function UnicodeLookup() {
     } catch { return ''; }
   })();
 
-  const copy = (s: string) => navigator.clipboard.writeText(s).catch(() => {});
+  const { copy } = useCopy();
 
   return (
     <div className="space-y-4">
