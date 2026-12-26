@@ -1,56 +1,36 @@
-import { useState } from 'react';
-import FileDropzone from '../../components/FileDropzone';
-import { loadImage, canvasToBlob } from '../../utils/image';
-import { downloadBlob } from '../../utils/file';
+import { useCallback, useState } from 'react';
+import ImageWorkbench from '../../components/ImageWorkbench';
+import { useLiveImagePreview } from '../../hooks/useLiveImagePreview';
+import { canvasToBlob } from '../../utils/image';
 import { runImageWorker } from '../../utils/runImageWorker';
+
+const MAX_DIM = 1200;
 
 export default function ImageMedianFilter() {
   const [file, setFile] = useState<File | null>(null);
-  const [busy, setBusy] = useState(false);
-  const [out, setOut] = useState<Blob | null>(null);
 
-  const apply = async () => {
-    if (!file) return;
-    setBusy(true);
-    try {
-      const img = await loadImage(file);
-      const maxDim = 1200;
-      const scale = Math.min(1, maxDim / Math.max(img.width, img.height));
-      const w = Math.floor(img.width * scale);
-      const h = Math.floor(img.height * scale);
-      const c = document.createElement('canvas');
-      c.width = w; c.height = h;
-      const ctx = c.getContext('2d')!;
-      ctx.drawImage(img, 0, 0, w, h);
-      const src = ctx.getImageData(0, 0, w, h);
-      const result = await runImageWorker({ type: 'median', width: w, height: h, data: src.data.buffer as ArrayBuffer });
-      ctx.putImageData(result, 0, 0);
-      setOut(await canvasToBlob(c, 'image/png'));
-    } finally { setBusy(false); }
-  };
+  const process = useCallback(async (img: HTMLImageElement) => {
+    const scale = Math.min(1, MAX_DIM / Math.max(img.width, img.height));
+    const w = Math.round(img.width * scale);
+    const h = Math.round(img.height * scale);
+    const canvas = document.createElement('canvas');
+    canvas.width = w; canvas.height = h;
+    const ctx = canvas.getContext('2d')!;
+    ctx.drawImage(img, 0, 0, w, h);
+    const src = ctx.getImageData(0, 0, w, h);
+    const buffer = src.data.buffer.slice(0);
+    const out = await runImageWorker({ type: 'median', data: buffer, width: w, height: h });
+    ctx.putImageData(out, 0, 0);
+    const blob = await canvasToBlob(canvas, 'image/png');
+    return { blob, width: w, height: h };
+  }, []);
+
+  const { original, result, processing, error } = useLiveImagePreview(file, {}, process);
 
   return (
-    <div className="space-y-4">
-      {!file && <FileDropzone accept="image/*" onFiles={fs => { setFile(fs[0]); setOut(null); }} label="Drop an image to denoise" />}
-      {file && (
-        <>
-          <div className="text-sm text-slate-600 dark:text-slate-400">
-            Applies a 3×3 median filter — effective for salt-and-pepper noise. Large images are downscaled to 1200px max for speed.
-          </div>
-          <div className="flex gap-2">
-            <button onClick={apply} disabled={busy} className="px-4 py-2 bg-blue-600 text-white rounded-lg disabled:opacity-50">
-              {busy ? 'Processing...' : 'Apply median filter'}
-            </button>
-            <button onClick={() => { setFile(null); setOut(null); }} className="px-4 py-2 bg-slate-100 dark:bg-slate-700 rounded-lg">Reset</button>
-          </div>
-          {out && (
-            <div className="p-4 bg-emerald-50 dark:bg-emerald-950/30 rounded-lg flex justify-between items-center">
-              <span className="text-sm">Denoised</span>
-              <button onClick={() => downloadBlob(out, `denoised-${file.name}`)} className="px-3 py-1.5 bg-emerald-600 text-white rounded-lg text-sm">Download</button>
-            </div>
-          )}
-        </>
-      )}
-    </div>
+    <ImageWorkbench file={file} onFile={fs => setFile(fs[0])} onClear={() => setFile(null)} original={original} result={result} processing={processing} error={error}
+      downloadName={file ? `denoised-${file.name.replace(/\.[^.]+$/, '')}.png` : 'denoised.png'}
+      hint={`3×3 median filter (salt-and-pepper noise). Large images are downscaled to ${MAX_DIM}px max for responsiveness. Download matches the preview.`}
+      settings={<div className="p-3 rounded-lg bg-slate-50 dark:bg-slate-900 text-sm text-slate-600 dark:text-slate-400">No settings — the denoised result appears automatically.</div>} />
   );
 }

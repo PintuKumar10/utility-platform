@@ -1,52 +1,43 @@
-import { useState } from 'react';
-import FileDropzone from '../../components/FileDropzone';
-import { loadImage, canvasToBlob } from '../../utils/image';
-import { downloadBlob } from '../../utils/file';
+import { useCallback, useState } from 'react';
+import ImageWorkbench from '../../components/ImageWorkbench';
+import { useLiveImagePreview } from '../../hooks/useLiveImagePreview';
+import { canvasToBlob } from '../../utils/image';
 import { runImageWorker } from '../../utils/runImageWorker';
+
+const MAX_DIM = 1400;
 
 export default function ImageEdgeDetect() {
   const [file, setFile] = useState<File | null>(null);
   const [threshold, setThreshold] = useState(100);
-  const [out, setOut] = useState<Blob | null>(null);
-  const [busy, setBusy] = useState(false);
 
-  const apply = async () => {
-    if (!file) return;
-    setBusy(true);
-    try {
-      const img = await loadImage(file);
-      const c = document.createElement('canvas');
-      c.width = img.width; c.height = img.height;
-      const ctx = c.getContext('2d')!;
-      ctx.drawImage(img, 0, 0);
-      const src = ctx.getImageData(0, 0, c.width, c.height);
-      const result = await runImageWorker({ type: 'edge', width: c.width, height: c.height, data: src.data.buffer as ArrayBuffer, threshold });
-      ctx.putImageData(result, 0, 0);
-      setOut(await canvasToBlob(c, 'image/png'));
-    } finally { setBusy(false); }
-  };
+  const process = useCallback(async (img: HTMLImageElement) => {
+    const scale = Math.min(1, MAX_DIM / Math.max(img.width, img.height));
+    const w = Math.round(img.width * scale);
+    const h = Math.round(img.height * scale);
+    const canvas = document.createElement('canvas');
+    canvas.width = w; canvas.height = h;
+    const ctx = canvas.getContext('2d')!;
+    ctx.drawImage(img, 0, 0, w, h);
+    const src = ctx.getImageData(0, 0, w, h);
+    const buffer = src.data.buffer.slice(0);
+    const out = await runImageWorker({ type: 'edge', data: buffer, width: w, height: h, threshold });
+    ctx.putImageData(out, 0, 0);
+    const blob = await canvasToBlob(canvas, 'image/png');
+    return { blob, width: w, height: h };
+  }, [threshold]);
+
+  const { original, result, processing, error } = useLiveImagePreview(file, { threshold }, process);
 
   return (
-    <div className="space-y-4">
-      {!file && <FileDropzone accept="image/*" onFiles={fs => { setFile(fs[0]); setOut(null); }} label="Drop an image for edge detection" />}
-      {file && (
-        <>
-          <label className="block">
-            <span className="text-sm font-medium">Threshold: {threshold}</span>
-            <input type="range" min={20} max={400} value={threshold} onChange={e => setThreshold(+e.target.value)} className="mt-1 w-full" />
-          </label>
-          <div className="flex gap-2">
-            <button onClick={apply} disabled={busy} className="px-4 py-2 bg-blue-600 text-white rounded-lg disabled:opacity-50">{busy ? 'Processing...' : 'Detect edges'}</button>
-            <button onClick={() => { setFile(null); setOut(null); }} className="px-4 py-2 bg-slate-100 dark:bg-slate-700 rounded-lg">Reset</button>
-          </div>
-          {out && (
-            <div className="p-4 bg-emerald-50 dark:bg-emerald-950/30 rounded-lg flex justify-between items-center">
-              <span className="text-sm">Edge map ready</span>
-              <button onClick={() => downloadBlob(out, `edges-${file.name}`)} className="px-3 py-1.5 bg-emerald-600 text-white rounded-lg text-sm">Download</button>
-            </div>
-          )}
-        </>
-      )}
-    </div>
+    <ImageWorkbench file={file} onFile={fs => setFile(fs[0])} onClear={() => setFile(null)} original={original} result={result} processing={processing} error={error}
+      downloadName={file ? `edges-${file.name.replace(/\.[^.]+$/, '')}.png` : 'edges.png'}
+      hint={`Sobel edge detection. Large images are downscaled to ${MAX_DIM}px max for responsiveness. Download matches the preview.`}
+      settings={
+        <label className="block">
+          <span className="text-sm font-medium">Threshold: {threshold}</span>
+          <input type="range" min={20} max={400} value={threshold} onChange={e => setThreshold(+e.target.value)} className="mt-2 w-full" />
+          <div className="flex justify-between text-xs text-slate-500 mt-1"><span>More edges</span><span>Fewer edges</span></div>
+        </label>
+      } />
   );
 }

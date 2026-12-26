@@ -21,12 +21,7 @@ export type ProcessFn = (
   settings: any
 ) => Promise<{ blob: Blob; width: number; height: number }>;
 
-export function useLiveImagePreview(
-  file: File | null,
-  settings: any,
-  process: ProcessFn,
-  debounceMs = 200
-) {
+export function useLiveImagePreview(file: File | null, settings: any, process: ProcessFn, debounceMs = 200) {
   const [original, setOriginal] = useState<OriginalImage | null>(null);
   const [result, setResult] = useState<ProcessedImage | null>(null);
   const [processing, setProcessing] = useState(false);
@@ -39,7 +34,7 @@ export function useLiveImagePreview(
   useEffect(() => {
     if (!file) {
       setOriginal(null);
-      setResult(null);
+      setResult(prev => { if (prev?.url) URL.revokeObjectURL(prev.url); return null; });
       setError(null);
       setProcessing(false);
       return;
@@ -53,7 +48,9 @@ export function useLiveImagePreview(
         url = URL.createObjectURL(file);
         setOriginal({ url, width: img.width, height: img.height, size: file.size });
       })
-      .catch(e => { if (!cancelled) { setError((e as Error).message); setOriginal(null); } });
+      .catch(e => {
+        if (!cancelled) { setError((e as Error).message); setOriginal(null); }
+      });
     return () => {
       cancelled = true;
       if (url) URL.revokeObjectURL(url);
@@ -63,7 +60,7 @@ export function useLiveImagePreview(
   useEffect(() => {
     if (!file || !original) return;
     let cancelled = false;
-    let resultUrl: string | null = null;
+    let pendingUrl: string | null = null;
     setProcessing(true);
     setError(null);
     const timer = setTimeout(async () => {
@@ -72,32 +69,28 @@ export function useLiveImagePreview(
         if (cancelled) return;
         const out = await processRef.current(img, file, settings);
         if (cancelled) return;
-        resultUrl = URL.createObjectURL(out.blob);
+        pendingUrl = URL.createObjectURL(out.blob);
+        const next = { blob: out.blob, url: pendingUrl, width: out.width, height: out.height };
         setResult(prev => {
-          if (prev?.url) URL.revokeObjectURL(prev.url);
-          return { blob: out.blob, url: resultUrl!, width: out.width, height: out.height };
+          if (prev?.url && prev.url !== next.url) URL.revokeObjectURL(prev.url);
+          return next;
         });
+        pendingUrl = null; // committed
       } catch (e) {
         if (!cancelled) setError((e as Error).message);
       } finally {
         if (!cancelled) setProcessing(false);
+        if (pendingUrl) { URL.revokeObjectURL(pendingUrl); pendingUrl = null; }
       }
     }, debounceMs);
 
     return () => {
       cancelled = true;
       clearTimeout(timer);
-      // don't revoke resultUrl here if it was committed? we only created it locally; if committed, cleanup happens on next result change/unmount
-      if (resultUrl) {
-        // if it wasn't committed, revoke
-        setTimeout(() => {
-          // no-op: committed URLs are revoked on replacement
-        }, 0);
-      }
+      if (pendingUrl) { URL.revokeObjectURL(pendingUrl); pendingUrl = null; }
     };
   }, [file, original?.url, settingsKey, debounceMs]);
 
-  // revoke last result on unmount/file change
   useEffect(() => {
     return () => {
       setResult(prev => { if (prev?.url) URL.revokeObjectURL(prev.url); return null; });
