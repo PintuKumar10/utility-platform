@@ -63,6 +63,15 @@ export default function ToolLayout({ meta, children }: { meta: ToolMeta; childre
           </div>
         )}
 
+        {meta.howTo && meta.howTo.length > 0 && (
+          <section className="mt-6 p-4 rounded-lg bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700">
+            <h2 className="font-semibold text-sm mb-2">How to use</h2>
+            <ol className="list-decimal pl-5 text-sm space-y-1 text-slate-700 dark:text-slate-300">
+              {meta.howTo.map((step, i) => <li key={i}>{step}</li>)}
+            </ol>
+          </section>
+        )}
+
         <section className="mt-8 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-2xl p-6" aria-label="Tool">
           {children}
         </section>

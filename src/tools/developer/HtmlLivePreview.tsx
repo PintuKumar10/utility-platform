@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useDraft } from '../../hooks/useDraft';
 
 export default function HtmlLivePreview() {
   const [html, setHtml] = useState('<h1>Hello</h1>\n<p>Edit on the left, see it live.</p>\n<style>body { font-family: sans-serif; padding: 20px; }</style>');

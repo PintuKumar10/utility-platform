@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { useDraft } from '../../hooks/useDraft';
 import { loadMarked } from '../../utils/heavy';
 
 function sanitize(html: string): string {
@@ -14,7 +15,7 @@ function sanitize(html: string): string {
 }
 
 export default function MarkdownEditor() {
-  const [text, setText] = useState('# Hello\n\nWrite **markdown** here.\n\n- Item 1\n- Item 2');
+  const [text, setText] = useDraft('markdown-editor', 'text', '# Hello\n\nWrite **markdown** here.\n\n- Item 1\n- Item 2');
   const [html, setHtml] = useState('');
   useEffect(() => { let on = true; loadMarked().then(marked => { if (on) setHtml(sanitize(marked.parse(text) as string)); }); return () => { on = false; }; }, [text]);
 

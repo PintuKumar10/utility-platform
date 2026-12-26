@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useDraft } from '../../hooks/useDraft';
 
 export default function HtmlPrintPreview() {
   const [html, setHtml] = useState('<!doctype html>\n<html>\n<head>\n  <style>\n    body { font-family: Georgia, serif; padding: 40px; }\n    h1 { color: #333; }\n  </style>\n</head>\n<body>\n  <h1>My Document</h1>\n  <p>Edit on the left, print preview on the right.</p>\n</body>\n</html>');

@@ -9,24 +9,25 @@ export interface ToolMeta {
   popular?: boolean;
   recent?: boolean;
   privacyNote?: string;
+  howTo?: string[];
 }
 
 export const TOOLS: ToolMeta[] = [
-  { id: 'image-resizer', name: 'Image Resizer', description: 'Resize any image to custom dimensions.', category: 'image', keywords: ['resize', 'scale', 'dimensions'], popular: true },
-  { id: 'image-compressor', name: 'Image Compressor', description: 'Compress JPG/PNG/WebP images locally.', category: 'image', keywords: ['compress', 'optimize', 'quality'], popular: true },
+  { id: 'image-resizer', name: 'Image Resizer', description: 'Resize any image to custom dimensions.', category: 'image', keywords: ['resize', 'scale', 'dimensions'], popular: true , howTo: ["Upload an image by dropping it in or clicking the file picker.", "Enter the target width/height (keep aspect ratio if you want proportional scaling).", "Click Resize to generate the new image locally.", "Download the resized image."]},
+  { id: 'image-compressor', name: 'Image Compressor', description: 'Compress JPG/PNG/WebP images locally.', category: 'image', keywords: ['compress', 'optimize', 'quality'], popular: true , howTo: ["Upload a JPG, PNG, or WebP image.", "Adjust quality/target size settings.", "Run compression and compare before/after file size.", "Download the compressed image."]},
   { id: 'image-rotator', name: 'Image Rotator', description: 'Rotate and flip images 90° at a time.', category: 'image', keywords: ['rotate', 'flip', 'mirror'] },
   { id: 'jpg-to-png', name: 'JPG to PNG', description: 'Convert JPG images to PNG format.', category: 'image', keywords: ['convert', 'jpg', 'png'] },
-  { id: 'pdf-merger', name: 'PDF Merger', description: 'Combine multiple PDFs into one file.', category: 'pdf', keywords: ['pdf', 'merge', 'combine'], popular: true },
-  { id: 'image-to-pdf', name: 'Image to PDF', description: 'Turn images into a single PDF document.', category: 'pdf', keywords: ['pdf', 'image', 'convert'] },
-  { id: 'json-formatter', name: 'JSON Formatter', description: 'Format, validate and minify JSON.', category: 'developer', keywords: ['json', 'format', 'validate', 'minify'], popular: true },
-  { id: 'base64-tool', name: 'Base64 Encoder / Decoder', description: 'Encode or decode Base64 strings.', category: 'developer', keywords: ['base64', 'encode', 'decode'] },
+  { id: 'pdf-merger', name: 'PDF Merger', description: 'Combine multiple PDFs into one file.', category: 'pdf', keywords: ['pdf', 'merge', 'combine'], popular: true , howTo: ["Add two or more PDF files.", "Arrange them in the desired order.", "Click Merge to combine them locally.", "Download the merged PDF."]},
+  { id: 'image-to-pdf', name: 'Image to PDF', description: 'Turn images into a single PDF document.', category: 'pdf', keywords: ['pdf', 'image', 'convert'] , howTo: ["Select one or more images.", "Arrange order if needed.", "Click Convert to build a PDF locally.", "Download the PDF."]},
+  { id: 'json-formatter', name: 'JSON Formatter', description: 'Format, validate and minify JSON.', category: 'developer', keywords: ['json', 'format', 'validate', 'minify'], popular: true , howTo: ["Paste or type JSON into the input box.", "Click Format, Minify, or Validate.", "Review the output or error message.", "Copy the result or clear the draft."]},
+  { id: 'base64-tool', name: 'Base64 Encoder / Decoder', description: 'Encode or decode Base64 strings.', category: 'developer', keywords: ['base64', 'encode', 'decode'] , howTo: ["Paste text or Base64 input.", "Choose Encode or Decode.", "Copy the result.", "For files/binary data, verify the expected encoding."]},
   { id: 'hash-generator', name: 'Hash Generator', description: 'SHA-1, SHA-256, SHA-384, SHA-512 hashes.', category: 'developer', keywords: ['hash', 'sha', 'crypto'] },
   { id: 'uuid-generator', name: 'UUID Generator', description: 'Generate random UUID v4 identifiers.', category: 'developer', keywords: ['uuid', 'guid', 'random'] },
-  { id: 'password-generator', name: 'Password Generator', description: 'Create strong, random passwords.', category: 'developer', keywords: ['password', 'random', 'secure'] },
-  { id: 'emi-calculator', name: 'EMI Calculator', description: 'Calculate loan EMI, interest and totals.', category: 'calculators', keywords: ['emi', 'loan', 'interest'], popular: true },
-  { id: 'word-counter', name: 'Word Counter', description: 'Count words, characters and lines.', category: 'text', keywords: ['word', 'count', 'character'], popular: true },
-  { id: 'case-converter', name: 'Text Case Converter', description: 'Convert text between upper, lower, title and more.', category: 'text', keywords: ['case', 'upper', 'lower', 'title'] },
-  { id: 'qr-generator', name: 'QR Code Generator', description: 'Generate and download QR codes.', category: 'qr', keywords: ['qr', 'code', 'barcode'], popular: true },
+  { id: 'password-generator', name: 'Password Generator', description: 'Create strong, random passwords.', category: 'developer', keywords: ['password', 'random', 'secure'] , howTo: ["Choose length and character options.", "Generate a password.", "Copy it to a secure password manager."]},
+  { id: 'emi-calculator', name: 'EMI Calculator', description: 'Calculate loan EMI, interest and totals.', category: 'calculators', keywords: ['emi', 'loan', 'interest'], popular: true , howTo: ["Enter loan amount, annual interest rate, and tenure.", "Click Calculate.", "Review EMI, total interest, and total payment.", "Treat results as estimates; lender terms may differ."]},
+  { id: 'word-counter', name: 'Word Counter', description: 'Count words, characters and lines.', category: 'text', keywords: ['word', 'count', 'character'], popular: true , howTo: ["Paste or type your text.", "Review word/character/sentence/paragraph counts.", "Edit text and counts update automatically."]},
+  { id: 'case-converter', name: 'Text Case Converter', description: 'Convert text between upper, lower, title and more.', category: 'text', keywords: ['case', 'upper', 'lower', 'title'] , howTo: ["Paste text into the input.", "Click the case style you want.", "Copy the converted result."]},
+  { id: 'qr-generator', name: 'QR Code Generator', description: 'Generate and download QR codes.', category: 'qr', keywords: ['qr', 'code', 'barcode'], popular: true , howTo: ["Enter the text or URL to encode.", "Adjust size/options if available.", "Generate the QR code.", "Download the QR image and test it with a scanner."]},
 
   // --- NEW TOOLS ---
   { id: 'image-flipper', name: 'Image Flipper', description: 'Flip images horizontally or vertically.', category: 'image', keywords: ['flip', 'mirror', 'horizontal', 'vertical'] },
@@ -35,18 +36,18 @@ export const TOOLS: ToolMeta[] = [
   { id: 'image-splitter', name: 'Image Splitter', description: 'Split an image into a grid of smaller images.', category: 'image', keywords: ['split', 'grid', 'tile', 'cut'] },
   { id: 'image-pixelator', name: 'Image Pixelator', description: 'Apply a mosaic / pixelation effect to an image.', category: 'image', keywords: ['pixelate', 'mosaic', 'blur'] },
 
-  { id: 'pdf-splitter', name: 'PDF Splitter', description: 'Extract a page range from a PDF into a new file.', category: 'pdf', keywords: ['split', 'pdf', 'range'] },
+  { id: 'pdf-splitter', name: 'PDF Splitter', description: 'Extract a page range from a PDF into a new file.', category: 'pdf', keywords: ['split', 'pdf', 'range'] , howTo: ["Upload a PDF.", "Enter the page range to extract (e.g. 1-3).", "Click Split/Extract.", "Download the new PDF."]},
   { id: 'pdf-page-extractor', name: 'PDF Page Extractor', description: 'Extract specific pages from a PDF.', category: 'pdf', keywords: ['extract', 'pdf', 'pages'] },
   { id: 'pdf-page-rotator', name: 'PDF Page Rotator', description: 'Rotate all pages of a PDF by 90°, 180° or 270°.', category: 'pdf', keywords: ['rotate', 'pdf', 'pages'] },
   { id: 'pdf-metadata', name: 'PDF Metadata Viewer', description: 'View title, author and other metadata in a PDF.', category: 'pdf', keywords: ['metadata', 'pdf', 'info', 'properties'] },
 
   { id: 'url-encoder', name: 'URL Encoder / Decoder', description: 'Encode or decode URL components.', category: 'developer', keywords: ['url', 'encode', 'decode', 'percent'] },
   { id: 'html-entity', name: 'HTML Entity Encoder / Decoder', description: 'Escape or unescape HTML entities.', category: 'developer', keywords: ['html', 'entity', 'escape', 'encode'] },
-  { id: 'jwt-decoder', name: 'JWT Decoder', description: 'Decode JWT header and payload (no signature verification).', category: 'developer', keywords: ['jwt', 'token', 'decode', 'auth'] },
-  { id: 'regex-tester', name: 'Regex Tester', description: 'Test regular expressions against text.', category: 'developer', keywords: ['regex', 'regexp', 'test', 'match'] },
+  { id: 'jwt-decoder', name: 'JWT Decoder', description: 'Decode JWT header and payload (no signature verification).', category: 'developer', keywords: ['jwt', 'token', 'decode', 'auth'] , howTo: ["Paste a JWT token.", "Decode to view header and payload.", "Do not paste secrets you cannot share; signature is not verified."]},
+  { id: 'regex-tester', name: 'Regex Tester', description: 'Test regular expressions against text.', category: 'developer', keywords: ['regex', 'regexp', 'test', 'match'] , howTo: ["Enter a regex pattern and flags.", "Enter sample text.", "Review matches/capture groups and adjust the pattern."]},
   { id: 'unix-timestamp', name: 'Unix Timestamp Converter', description: 'Convert between Unix timestamps and dates.', category: 'developer', keywords: ['timestamp', 'unix', 'epoch', 'date'] },
   { id: 'color-converter', name: 'Color Code Converter', description: 'Convert colors between HEX, RGB and HSL.', category: 'developer', keywords: ['color', 'hex', 'rgb', 'hsl'] },
-  { id: 'csv-to-json', name: 'CSV to JSON', description: 'Convert CSV data to JSON.', category: 'developer', keywords: ['csv', 'json', 'convert'] },
+  { id: 'csv-to-json', name: 'CSV to JSON', description: 'Convert CSV data to JSON.', category: 'developer', keywords: ['csv', 'json', 'convert'] , howTo: ["Paste CSV or upload a CSV file.", "Convert to JSON.", "Review/copy the JSON output."]},
   { id: 'json-to-csv', name: 'JSON to CSV', description: 'Convert a JSON array of objects to CSV.', category: 'developer', keywords: ['json', 'csv', 'convert'] },
   { id: 'random-number', name: 'Random Number Generator', description: 'Generate cryptographically random numbers.', category: 'developer', keywords: ['random', 'number', 'rng'] },
 
@@ -84,10 +85,10 @@ export const TOOLS: ToolMeta[] = [
 
   { id: 'loan-calculator', name: 'Loan Calculator', description: 'Calculate monthly payment, interest and total cost.', category: 'calculators', keywords: ['loan', 'emi', 'mortgage'] },
   { id: 'simple-interest', name: 'Simple Interest Calculator', description: 'Calculate simple interest on principal.', category: 'calculators', keywords: ['simple', 'interest', 'loan'] },
-  { id: 'gst-calculator', name: 'GST Calculator (India)', description: 'Add or remove GST from an amount.', category: 'calculators', keywords: ['gst', 'tax', 'india'], popular: true },
+  { id: 'gst-calculator', name: 'GST Calculator (India)', description: 'Add or remove GST from an amount.', category: 'calculators', keywords: ['gst', 'tax', 'india'], popular: true , howTo: ["Enter the amount and GST rate.", "Choose Add GST or Remove GST.", "Review base amount, GST, and total.", "Confirm the applicable rate for your case."]},
   { id: 'discount-calculator', name: 'Discount Calculator', description: 'Calculate discounts and final prices with tax.', category: 'calculators', keywords: ['discount', 'sale', 'price'] },
   { id: 'profit-loss', name: 'Profit / Loss Calculator', description: 'Calculate profit, loss and margin on trades.', category: 'calculators', keywords: ['profit', 'loss', 'margin', 'trade'] },
-  { id: 'unit-converter', name: 'Unit Converter', description: 'Convert length, weight, area, volume, speed, data and time units.', category: 'calculators', keywords: ['unit', 'convert', 'length', 'weight', 'metric'], popular: true },
+  { id: 'unit-converter', name: 'Unit Converter', description: 'Convert length, weight, area, volume, speed, data and time units.', category: 'calculators', keywords: ['unit', 'convert', 'length', 'weight', 'metric'], popular: true , howTo: ["Select a unit category.", "Enter a value and source/target units.", "Read the converted result instantly."]},
   { id: 'working-days', name: 'Working Days Calculator', description: 'Count working days between two dates.', category: 'calculators', keywords: ['working', 'days', 'business', 'weekday'] },
 
   { id: 'number-to-words', name: 'Number to Words', description: 'Convert numbers into English words.', category: 'text', keywords: ['number', 'words', 'spell'] },
@@ -95,7 +96,7 @@ export const TOOLS: ToolMeta[] = [
   { id: 'stopwatch', name: 'Stopwatch', description: 'Precise stopwatch with lap times.', category: 'text', keywords: ['stopwatch', 'timer', 'lap'] },
 
   // --- BATCH 4 ---
-  { id: 'image-cropper', name: 'Image Cropper', description: 'Crop an image to a chosen region with a live preview.', category: 'image', keywords: ['crop', 'trim', 'cut'], popular: true },
+  { id: 'image-cropper', name: 'Image Cropper', description: 'Crop an image to a chosen region with a live preview.', category: 'image', keywords: ['crop', 'trim', 'cut'], popular: true , howTo: ["Upload an image.", "Drag/select the crop area you want to keep.", "Apply the crop.", "Download the cropped result."]},
   { id: 'image-stitcher', name: 'Image Stitcher', description: 'Combine multiple images horizontally or vertically.', category: 'image', keywords: ['stitch', 'combine', 'merge', 'join'] },
   { id: 'image-metadata', name: 'Image Metadata Viewer', description: 'Inspect file size, dimensions and other properties.', category: 'image', keywords: ['metadata', 'info', 'properties', 'dimensions'] },
   { id: 'image-to-base64', name: 'Image to Base64', description: 'Convert an image to a Base64 data URL.', category: 'image', keywords: ['base64', 'data url', 'embed'] },
@@ -113,7 +114,7 @@ export const TOOLS: ToolMeta[] = [
   { id: 'csv-viewer', name: 'CSV Viewer', description: 'Paste CSV and view it as a table.', category: 'developer', keywords: ['csv', 'viewer', 'table'] },
 
   { id: 'salary-calculator', name: 'Salary Calculator (India)', description: 'Estimate monthly in-hand salary from annual CTC.', category: 'calculators', keywords: ['salary', 'ctc', 'in-hand', 'india'] },
-  { id: 'income-tax', name: 'Income Tax Calculator (India)', description: 'Calculate income tax under the new regime (FY 2024-25).', category: 'calculators', keywords: ['tax', 'income', 'india', 'regime'] },
+  { id: 'income-tax', name: 'Income Tax Calculator (India)', description: 'Calculate income tax under the new regime (FY 2024-25).', category: 'calculators', keywords: ['tax', 'income', 'india', 'regime'] , howTo: ["Enter annual income.", "Click Calculate.", "Review taxable income, tax, cess, and total.", "Use as a rough estimate only; verify against current rules."]},
   { id: 'timezone-converter', name: 'Time Zone Converter', description: 'Convert a date and time between time zones.', category: 'calculators', keywords: ['timezone', 'time', 'convert', 'utc'] },
   { id: 'countdown-timer', name: 'Countdown Timer', description: 'Count down to a target date and time.', category: 'calculators', keywords: ['countdown', 'timer', 'date'] },
   { id: 'world-clock', name: 'World Clock', description: 'See current time in major cities.', category: 'calculators', keywords: ['world clock', 'time', 'cities'] },
@@ -159,7 +160,7 @@ export const TOOLS: ToolMeta[] = [
   { id: 'image-sepia', name: 'Image Sepia', description: 'Apply a vintage sepia tone to an image.', category: 'image', keywords: ['sepia', 'vintage', 'filter'] },
   { id: 'image-blur', name: 'Image Blur', description: 'Apply a Gaussian-style blur to an image.', category: 'image', keywords: ['blur', 'filter', 'soften'] },
 
-  { id: 'pdf-to-image', name: 'PDF to Image', description: 'Render any page of a PDF as a PNG or JPG.', category: 'pdf', keywords: ['pdf', 'image', 'render', 'convert'], popular: true },
+  { id: 'pdf-to-image', name: 'PDF to Image', description: 'Render any page of a PDF as a PNG or JPG.', category: 'pdf', keywords: ['pdf', 'image', 'render', 'convert'], popular: true , howTo: ["Upload a PDF.", "Render pages to images.", "Download the generated PNG image(s)."]},
   { id: 'pdf-thumbnail', name: 'PDF Thumbnail Generator', description: 'Generate thumbnails of every page in a PDF.', category: 'pdf', keywords: ['thumbnail', 'preview', 'pdf'] },
 
   { id: 'json-to-typescript', name: 'JSON to TypeScript', description: 'Generate TypeScript interfaces from JSON.', category: 'developer', keywords: ['json', 'typescript', 'interface', 'types'], popular: true },

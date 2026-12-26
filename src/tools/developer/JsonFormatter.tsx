@@ -1,7 +1,8 @@
 import { useState } from 'react';
+import { useDraft } from '../../hooks/useDraft';
 
 export default function JsonFormatter() {
-  const [input, setInput] = useState('');
+  const [input, setInput, clearDraft] = useDraft('json-formatter', 'input', '');
   const [output, setOutput] = useState('');
   const [error, setError] = useState<string | null>(null);
 
@@ -27,7 +28,7 @@ export default function JsonFormatter() {
         <button onClick={() => run('format')} className="px-4 py-2 bg-blue-600 text-white rounded-lg">Format</button>
         <button onClick={() => run('minify')} className="px-4 py-2 bg-slate-100 dark:bg-slate-700 rounded-lg">Minify</button>
         <button onClick={() => run('validate')} className="px-4 py-2 bg-slate-100 dark:bg-slate-700 rounded-lg">Validate</button>
-        <button onClick={() => { setInput(''); setOutput(''); setError(null); }} className="px-4 py-2 bg-slate-100 dark:bg-slate-700 rounded-lg">Reset</button>
+        <button onClick={() => { clearDraft(); setOutput(''); setError(null); }} className="px-4 py-2 bg-slate-100 dark:bg-slate-700 rounded-lg">Reset</button>
       </div>
       {error && <p className="text-red-600 text-sm">Error: {error}</p>}
       {output && (

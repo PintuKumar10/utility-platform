@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useDraft } from '../../hooks/useDraft';
 
 type LineDiff = { type: 'same' | 'add' | 'rem'; text: string };
 

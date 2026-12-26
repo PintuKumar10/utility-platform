@@ -1,7 +1,8 @@
 import { useMemo, useState } from 'react';
+import { useDraft } from '../../hooks/useDraft';
 
 export default function SearchReplace() {
-  const [text, setText] = useState('');
+  const [text, setText] = useDraft('search-replace', 'text', '');
   const [find, setFind] = useState('');
   const [replace, setReplace] = useState('');
   const [caseSensitive, setCaseSensitive] = useState(true);

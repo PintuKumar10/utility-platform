@@ -1,15 +1,32 @@
 import { useEffect, useState } from 'react';
 
-export function useDraft<T extends string>(toolId: string, field: string, initial: T): [T, (v: T) => void] {
+export function useDraft(toolId: string, field: string, initial: string): [string, (v: string) => void, () => void] {
   const key = `draft:${toolId}:${field}`;
-  const [value, setValue] = useState<T>(() => {
-    try { return (localStorage.getItem(key) as T) ?? initial; } catch { return initial; }
-  });
-  useEffect(() => {
+  const [value, setValue] = useState<string>(() => {
     try {
-      if (value === initial) localStorage.removeItem(key);
-      else localStorage.setItem(key, value);
-    } catch {}
+      const v = localStorage.getItem(key);
+      return v ?? initial;
+    } catch {
+      return initial;
+    }
+  });
+
+  useEffect(() => {
+    const t = setTimeout(() => {
+      try {
+        if (value === initial || value === '') localStorage.removeItem(key);
+        else localStorage.setItem(key, value);
+      } catch {}
+    }, 400);
+    return () => clearTimeout(t);
   }, [key, value, initial]);
-  return [value, setValue];
+
+  const clear = () => {
+    try { localStorage.removeItem(key); } catch {}
+    setValue(initial);
+  };
+
+  return [value, setValue, clear];
 }
+
+export const useDraftState = useDraft;
