@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { escapeAttr, escapeMarkupText } from '../../utils/markup';
 
 function formatXml(xml: string): string {
   const doc = new DOMParser().parseFromString(xml, 'application/xml');
@@ -7,14 +8,14 @@ function formatXml(xml: string): string {
   const serialize = (node: Node, indent = ''): string => {
     if (node.nodeType === Node.TEXT_NODE) {
       const t = node.textContent?.trim();
-      return t ? `${indent}${t}\n` : '';
+      return t ? `${indent}${escapeMarkupText(t)}\n` : '';
     }
     if (node.nodeType !== Node.ELEMENT_NODE) return '';
     const el = node as Element;
-    const attrs = Array.from(el.attributes).map(a => ` ${a.name}="${a.value}"`).join('');
+    const attrs = Array.from(el.attributes).map(a => ` ${a.name}="${escapeAttr(a.value)}"`).join('');
     if (el.children.length === 0) {
       const text = el.textContent?.trim();
-      return text ? `${indent}<${el.tagName}${attrs}>${text}</${el.tagName}>\n` : `${indent}<${el.tagName}${attrs} />\n`;
+      return text ? `${indent}<${el.tagName}${attrs}>${escapeMarkupText(text)}</${el.tagName}>\n` : `${indent}<${el.tagName}${attrs} />\n`;
     }
     let out = `${indent}<${el.tagName}${attrs}>\n`;
     for (const child of Array.from(el.childNodes)) out += serialize(child, indent + '  ');

@@ -1,7 +1,8 @@
 import { defineConfig, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
-import { readFileSync, writeFileSync } from 'fs';
+import { readFileSync, writeFileSync, readdirSync, existsSync } from 'fs';
 import { resolve } from 'path';
+import { createHash } from 'crypto';
 
 function collectIds() {
   const root = process.cwd();
@@ -35,6 +36,16 @@ function sitemapPlugin(): Plugin {
       const manifest = { tools: ids, categories: cats, audiences, types, staticRoutes };
       writeFileSync(resolve(root, 'dist/tool-manifest.json'), JSON.stringify(manifest, null, 2));
       console.log(`[sitemap] wrote ${urls.length} urls; manifest ${ids.length} tools`);
+
+      const swPath = resolve(root, 'dist/sw.js');
+      if (existsSync(swPath)) {
+        const assets = existsSync(resolve(root, 'dist/assets'))
+          ? readdirSync(resolve(root, 'dist/assets')).sort().join('|')
+          : '';
+        const buildId = createHash('sha1').update(assets).digest('hex').slice(0, 8);
+        writeFileSync(swPath, readFileSync(swPath, 'utf8').replace('__BUILD_ID__', buildId));
+        console.log(`[sw] cache version utilityhub-shell-${buildId}`);
+      }
     },
   };
 }

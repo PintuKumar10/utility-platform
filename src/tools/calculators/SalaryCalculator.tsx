@@ -1,17 +1,11 @@
 import { useState } from 'react';
+import { calculateSalaryInHand } from '../../utils/calc';
 
 export default function SalaryCalculator() {
   const [ctc, setCtc] = useState(1200000);
   const [basicPct, setBasicPct] = useState(40);
 
-  const basic = (ctc * basicPct) / 100;
-  const hra = basic * 0.4;
-  const pf = basic * 0.12 * 2; // employee + employer
-  const special = ctc - basic - hra - pf;
-  const gross = basic + hra + special;
-  const professionalTax = 200 * 12;
-  const annualNet = gross - pf / 2 - professionalTax;
-  const monthlyInHand = annualNet / 12;
+  const { basic, hra, employeePf, employerPf, special, monthlyInHand } = calculateSalaryInHand(ctc, basicPct);
   const fmt = (n: number) => n.toLocaleString('en-IN', { maximumFractionDigits: 0 });
 
   return (
@@ -32,7 +26,8 @@ export default function SalaryCalculator() {
         {[
           { label: 'Basic (annual)', value: fmt(basic) },
           { label: 'HRA (annual)', value: fmt(hra) },
-          { label: 'PF contribution (both)', value: fmt(pf) },
+          { label: 'Employee PF (annual)', value: fmt(employeePf) },
+          { label: 'Employer PF (annual)', value: fmt(employerPf) },
           { label: 'Special allowance', value: fmt(special) },
         ].map(r => (
           <div key={r.label} className="p-3 rounded-lg bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700">

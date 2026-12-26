@@ -23,3 +23,14 @@ export function parseCsv(text: string): string[][] {
 export function toCsv(rows: string[][]): string {
   return rows.map(r => r.map(c => /[",\n]/.test(c) ? `"${c.replace(/"/g, '""')}"` : c).join(',')).join('\n');
 }
+
+export function csvToJson(text: string): Record<string, string>[] {
+  const rows = parseCsv(text);
+  if (rows.length < 2) throw new Error('CSV needs a header row plus at least one data row');
+  const headers = rows[0];
+  return rows.slice(1).map(vals => {
+    const obj: Record<string, string> = Object.create(null);
+    headers.forEach((h, i) => { if (h) obj[h] = vals[i] ?? ''; });
+    return obj;
+  });
+}

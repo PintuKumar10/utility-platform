@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { parseLocalDate } from '../../utils/date';
 
 export default function WorkingDays() {
   const [start, setStart] = useState('');
@@ -10,8 +11,8 @@ export default function WorkingDays() {
   const calc = () => {
     if (!start || !end) return;
     try {
-      const a = new Date(start), b = new Date(end);
-      if (isNaN(a.getTime()) || isNaN(b.getTime())) throw new Error('Invalid dates');
+      const a = parseLocalDate(start), b = parseLocalDate(end);
+      if (!a || !b) throw new Error('Invalid dates');
       const [s, e] = a < b ? [a, b] : [b, a];
       let total = 0, weekends = 0;
       const d = new Date(s);

@@ -1,15 +1,6 @@
 import { useState } from 'react';
 import { downloadBlob } from '../../utils/file';
-
-function vttToSrt(vtt: string): string {
-  let srt = vtt
-    .replace(/^WEBVTT.*\n+/m, '')
-    .replace(/\./g, ',')
-    .replace(/^(\d{2}:\d{2}:\d{2}),/gm, '$1,');
-  // Add sequential numbers
-  const blocks = srt.split(/\n\s*\n/).filter(b => b.trim());
-  return blocks.map((b, i) => `${i + 1}\n${b.trim()}`).join('\n\n') + '\n';
-}
+import { vttToSrt } from '../../utils/subtitles';
 
 export default function VttToSrt() {
   const [input, setInput] = useState('');

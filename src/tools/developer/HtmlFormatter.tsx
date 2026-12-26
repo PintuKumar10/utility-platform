@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { escapeAttr, escapeMarkupText } from '../../utils/markup';
 
 const VOID = new Set(['AREA', 'BASE', 'BR', 'COL', 'EMBED', 'HR', 'IMG', 'INPUT', 'LINK', 'META', 'PARAM', 'SOURCE', 'TRACK', 'WBR']);
 
@@ -9,12 +10,12 @@ function formatHtml(html: string): string {
     const pad = '  '.repeat(depth);
     if (node.nodeType === Node.TEXT_NODE) {
       const t = node.textContent?.trim();
-      if (t) out.push(pad + t);
+      if (t) out.push(pad + escapeMarkupText(t));
       return;
     }
     if (node.nodeType !== Node.ELEMENT_NODE) return;
     const el = node as Element;
-    const attrs = Array.from(el.attributes).map(a => ` ${a.name}="${a.value}"`).join('');
+    const attrs = Array.from(el.attributes).map(a => ` ${a.name}="${escapeAttr(a.value)}"`).join('');
     if (VOID.has(el.tagName)) { out.push(`${pad}<${el.tagName.toLowerCase()}${attrs} />`); return; }
     out.push(`${pad}<${el.tagName.toLowerCase()}${attrs}>`);
     for (const c of Array.from(el.childNodes)) walk(c, depth + 1);

@@ -1,9 +1,23 @@
 export function calcEmi(principal: number, annualRatePct: number, years: number) {
   const months = years * 12;
+  if (!Number.isFinite(months) || months <= 0) throw new Error('Tenure must be greater than 0 years');
+  if (!Number.isFinite(principal) || principal < 0) throw new Error('Loan amount must be non-negative');
   const r = annualRatePct / 12 / 100;
   const emi = r === 0 ? principal / months : (principal * r * Math.pow(1 + r, months)) / (Math.pow(1 + r, months) - 1);
   const total = emi * months;
   return { emi, totalInterest: total - principal, total };
+}
+
+export function calculateSalaryInHand(ctc: number, basicPct: number) {
+  const basic = (ctc * basicPct) / 100;
+  const hra = basic * 0.4;
+  const employeePf = basic * 0.12;
+  const employerPf = basic * 0.12;
+  const special = ctc - basic - hra - employerPf;
+  const gross = basic + hra + special;
+  const professionalTax = 200 * 12;
+  const annualNet = gross - employeePf - professionalTax;
+  return { basic, hra, employeePf, employerPf, special, gross, professionalTax, annualNet, monthlyInHand: annualNet / 12 };
 }
 
 export function gst(amount: number, rate: number, mode: 'add' | 'remove') {

@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { ageYmd, parseLocalDate } from '../../utils/date';
 
 export default function AgeCalculator() {
   const [dob, setDob] = useState('');
@@ -8,17 +9,11 @@ export default function AgeCalculator() {
   const calc = () => {
     if (!dob) return;
     try {
-      const birth = new Date(dob);
+      const birth = parseLocalDate(dob);
       const now = new Date();
-      if (isNaN(birth.getTime())) throw new Error('Invalid date');
+      if (!birth) throw new Error('Invalid date');
       if (birth > now) throw new Error('Date is in the future');
-      let y = now.getFullYear() - birth.getFullYear();
-      let m = now.getMonth() - birth.getMonth();
-      let d = now.getDate() - birth.getDate();
-      if (d < 0) { m--; d += new Date(now.getFullYear(), now.getMonth(), 0).getDate(); }
-      if (m < 0) { y--; m += 12; }
-      const totalDays = Math.floor((now.getTime() - birth.getTime()) / 86400000);
-      setResult({ y, m, d, totalDays });
+      setResult(ageYmd(birth, now));
       setErr(null);
     } catch (e) { setErr((e as Error).message); setResult(null); }
   };

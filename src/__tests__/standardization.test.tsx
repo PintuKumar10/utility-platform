@@ -6,6 +6,7 @@ import { useCopy } from '../hooks/useCopy';
 import { ToastProvider } from '../components/Toast';
 import ToolLayout from '../components/ToolLayout';
 import { getTool } from '../registry/tools';
+import { getFavorites, getRecents, pushRecent, toggleFavorite } from '../hooks/useRecents';
 import PasswordGenerator from '../tools/developer/PasswordGenerator';
 
 beforeEach(() => {
@@ -65,6 +66,25 @@ function HookHarness() {
   const { copy } = useCopy();
   return <button type="button" onClick={() => copy('hello')}>Trigger copy</button>;
 }
+
+describe('recents and favorites', () => {
+  it('tracks recents and toggles favorites with a max of 8 recents', () => {
+    for (let i = 1; i <= 10; i++) pushRecent(`tool-${i}`);
+    expect(getRecents()).toHaveLength(8);
+    expect(getRecents()[0]).toBe('tool-10');
+    pushRecent('tool-10');
+    expect(getRecents().filter(id => id === 'tool-10')).toHaveLength(1);
+    expect(toggleFavorite('tool-1')).toEqual(['tool-1']);
+    expect(getFavorites()).toEqual(['tool-1']);
+    expect(toggleFavorite('tool-1')).toEqual([]);
+  });
+
+  it('does not throw when localStorage rejects writes', () => {
+    vi.spyOn(localStorage, 'setItem').mockImplementation(() => { throw new Error('QuotaExceeded'); });
+    expect(() => pushRecent('tool-1')).not.toThrow();
+    expect(() => toggleFavorite('tool-1')).not.toThrow();
+  });
+});
 
 describe('uniform guidance and clipboard feedback', () => {
   it('renders how-to steps in ToolLayout for every tool including income-tax', () => {

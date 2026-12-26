@@ -2,13 +2,24 @@ import { useState } from 'react';
 
 function scramble(word: string): string {
   if (word.length <= 2) return word;
-  const chars = word.split('');
-  for (let i = chars.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [chars[i], chars[j]] = [chars[j], chars[i]];
+  for (let attempt = 0; attempt < 10; attempt++) {
+    const chars = word.split('');
+    for (let i = chars.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [chars[i], chars[j]] = [chars[j], chars[i]];
+    }
+    const result = chars.join('');
+    if (result !== word) return result;
   }
-  const result = chars.join('');
-  return result === word ? scramble(word) : result;
+  // Fallback: swap the first two distinct characters, or keep a word with no distinct permutation (e.g. "aaa").
+  const chars = word.split('');
+  for (let i = 1; i < chars.length; i++) {
+    if (chars[i] !== chars[0]) {
+      [chars[0], chars[i]] = [chars[i], chars[0]];
+      return chars.join('');
+    }
+  }
+  return word;
 }
 
 export default function WordScramble() {

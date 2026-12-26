@@ -1,41 +1,5 @@
 import { useState } from 'react';
-
-const ALPHABET = '!"#$%&\'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~';
-
-function encode85(bytes: Uint8Array): string {
-  let out = '';
-  for (let i = 0; i < bytes.length; i += 4) {
-    const b0 = bytes[i] || 0;
-    const b1 = bytes[i + 1] || 0;
-    const b2 = bytes[i + 2] || 0;
-    const b3 = bytes[i + 3] || 0;
-    const num = (b0 * 16777216) + (b1 * 65536) + (b2 * 256) + b3;
-    const chars = new Array(5);
-    let n = num;
-    for (let j = 4; j >= 0; j--) {
-      chars[j] = ALPHABET[n % 85];
-      n = Math.floor(n / 85);
-    }
-    out += chars.join('');
-  }
-  return out;
-}
-
-function decode85(str: string): Uint8Array {
-  const clean = str.replace(/\s/g, '');
-  if (clean.length % 5 !== 0) throw new Error('Length must be a multiple of 5');
-  const out: number[] = [];
-  for (let i = 0; i < clean.length; i += 5) {
-    let num = 0;
-    for (let j = 0; j < 5; j++) {
-      const idx = ALPHABET.indexOf(clean[i + j]);
-      if (idx === -1) throw new Error(`Invalid character: ${clean[i + j]}`);
-      num = num * 85 + idx;
-    }
-    out.push((num >>> 24) & 0xff, (num >>> 16) & 0xff, (num >>> 8) & 0xff, num & 0xff);
-  }
-  return new Uint8Array(out);
-}
+import { decode85, encode85 } from '../../utils/encoders';
 
 export default function Base85() {
   const [input, setInput] = useState('');

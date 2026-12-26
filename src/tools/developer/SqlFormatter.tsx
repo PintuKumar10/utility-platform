@@ -1,16 +1,5 @@
 import { useState } from 'react';
-
-const KEYWORDS = ['SELECT', 'FROM', 'WHERE', 'JOIN', 'LEFT', 'RIGHT', 'INNER', 'OUTER', 'ON', 'GROUP BY', 'ORDER BY', 'HAVING', 'LIMIT', 'OFFSET', 'UNION', 'INSERT INTO', 'VALUES', 'UPDATE', 'SET', 'DELETE', 'CREATE TABLE', 'ALTER TABLE', 'DROP TABLE', 'AND', 'OR'];
-
-function formatSql(sql: string): string {
-  let out = sql.replace(/\s+/g, ' ').trim();
-  for (const kw of KEYWORDS) {
-    const re = new RegExp(`\\b${kw.replace(/ /g, '\\s+')}\\b`, 'gi');
-    out = out.replace(re, kw);
-  }
-  out = out.replace(/\b(SELECT|FROM|WHERE|GROUP BY|ORDER BY|HAVING|LIMIT|OFFSET|UNION|INSERT INTO|VALUES|UPDATE|SET|DELETE|JOIN|LEFT JOIN|RIGHT JOIN|INNER JOIN)\b/g, '\n$1');
-  return out.replace(/^\n/, '');
-}
+import { formatSql } from '../../utils/sql';
 
 export default function SqlFormatter() {
   const [input, setInput] = useState('');

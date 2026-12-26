@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react';
+import { findRegexMatches } from '../../utils/regex';
 
 export default function RegexTester() {
   const [pattern, setPattern] = useState('\\d+');
@@ -7,10 +8,8 @@ export default function RegexTester() {
 
   const { matches, error, highlighted } = useMemo(() => {
     try {
-      const re = new RegExp(pattern, flags);
-      const found = Array.from(text.matchAll(re));
-      const hl = text.replace(new RegExp(pattern, flags.includes('g') ? flags : flags + 'g'), m => `⟦${m}⟧`);
-      return { matches: found.map(m => m[0]), error: null as string | null, highlighted: hl };
+      const { matches: found, highlighted: hl } = findRegexMatches(pattern, flags, text);
+      return { matches: found.map(m => m.text), error: null as string | null, highlighted: hl };
     } catch (e) {
       return { matches: [] as string[], error: (e as Error).message, highlighted: text };
     }

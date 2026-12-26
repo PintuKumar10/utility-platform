@@ -5,7 +5,7 @@ _Last updated: 2026-12-26_
 ## Summary
 
 - **Total tools implemented:** 190 (all routes/components/registry entries wired)
-- **Fully automated-tested:** 54 tests (logic: calc, CSV parser, encoders, validators, PDF, FY 2025-26 tax, ZIP writer, image limits; components/hooks: image preview workbench, compare slider, results grid, registry, persisted settings, clipboard toast, guidance)
+- **Fully automated-tested:** 82 tests (logic: calc, CSV parser, encoders, validators, PDF, FY 2025-26 tax, ZIP writer, image limits, local dates, CSS specificity, SQL/VTT/markup/regex/text correctness; components/hooks: image preview workbench, compare slider, results grid, registry, persisted settings, clipboard toast, guidance, calculator/text/markup UI regressions)
 - **Implemented with known limitations:** see below
 - **Not implemented:** see below
 
@@ -30,6 +30,15 @@ Word Counter, Case Converter, Text to Slug, Remove Duplicate Lines, Random Name 
 
 ### QR (2)
 QR Code Generator, Barcode Generator.
+
+## Correctness audit fixes (step 4)
+
+- Salary calculator: employee PF deducted once (was double-deducted), with breakdown in `src/utils/calc.ts`.
+- Income tax estimator: ₹75,000 standard deduction now applies only to salary income, not other income.
+- EMI & Loan calculators: shared `calcEmi` rejects zero/negative tenure with an inline error instead of rendering `Infinity`/`NaN`.
+- Date calculators: local calendar date parsing (`src/utils/date.ts`) fixes UTC/local weekday and age off-by-one errors in negative UTC-offset timezones and DST day counts.
+- Developer/text tools: Ascii85 partial-group length, UTF-8 text↔binary, CSS `:is()`/`:where()`/`:not()` specificity, quoted-newline CSV→JSON, non-global regex matching, SQL keyword formatting that preserves string literals/comments, escaped XML/HTML attributes/text, WebVTT→SRT timestamp-only conversion, `Object.prototype`-safe word frequencies, bounded Word Scramble retries.
+- Infrastructure: API Request Builder privacy note and CSP `connect-src` allowing user-specified HTTP(S) endpoints; `useRecents` tolerates blocked/full localStorage; service worker caches now versioned by build asset hash.
 
 ## Implemented with limitations
 
@@ -59,7 +68,7 @@ QR Code Generator, Barcode Generator.
 - Web Workers for image median/edge/sharpen filters, PDF merge/split, and xlsx read/write; minimal dependency-free STORE ZIP writer for multi-output exports.
 - Live image preview workbench (`useLiveImagePreview` + `ImagePreviewCard` + `BeforeAfterSlider` + `ImageWorkbench`) across 22 image tools, including multi-output results grid for Image Splitter (single `.zip` bulk download) and multi-input live previews for Stitcher/Collage Maker. Image Annotation remains on the interactive-canvas pattern.
 - Image size/dimension limits enforced on load (50 MB / 40 MP).
-- PWA manifest + simple service worker.
+- PWA manifest + service worker with build-hash-versioned cache, network-first HTML navigations, and cache-first hashed `/assets/`.
 - Command palette (`Ctrl/⌘K`), recents/favorites, toast system, error boundaries.
 - Draft autosave (localStorage) wired into key text/JSON/CSV tools; settings persistence (`usePersistedState`) across all 22 live-preview image tools.
 - Uniform clipboard feedback via `useCopy` + toast across all 15 clipboard-based tools.
@@ -80,7 +89,9 @@ Automated tests currently cover utility logic:
 - `src/__tests__/registry.test.tsx` (2 tests): registry/lazy-loader consistency across all 190 tools + Income Tax calculator UI.
 - `src/__tests__/imagePreview.test.tsx` (8 tests): live preview/split/multi-input hooks, file list, preview card modes, compare slider keyboard control, results grid ZIP action.
 - `src/__tests__/zip.test.ts` (3 tests): STORE ZIP structure/CRC32 and image size/dimension limits.
-- `src/__tests__/standardization.test.tsx` (6 tests): persisted settings, clipboard success/error toasts, ToolLayout guidance, clipboard tool integration.
+- `src/__tests__/standardization.test.tsx` (8 tests): persisted settings, clipboard success/error toasts, recents/favorites (including storage quota errors), ToolLayout guidance, clipboard tool integration.
+- `src/__tests__/correctness.test.ts` (19 tests): salary in-hand, zero-tenure EMI guard, standard deduction eligibility, Ascii85/UTF-8 binary round-trips, CSS specificity (including `:is`/`:where`/`:not`), quoted-newline CSV→JSON, regex without `g`, VTT→SRT punctuation, SQL literal preservation, markup escaping, local calendar dates/age/DST.
+- `src/__tests__/correctnessUi.test.tsx` (7 tests): EMI/Loan zero-tenure error UI, SalaryCalculator in-hand display, WordScramble repeated letters, WordFrequency prototype-key counts, XML/HTML attribute escaping.
 
 Vitest uses jsdom (`vitest.config.ts` + `src/__tests__/setup.ts`) with `@testing-library/react` and blob-URL mocks; heavy libraries (`pdfjs`, `tesseract.js`, `xlsx`) and canvas pixel output are not exercised in component tests.
 

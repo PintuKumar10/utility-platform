@@ -1,29 +1,12 @@
 import { useState } from 'react';
-
-function specificity(selector: string): [number, number, number] {
-  // Remove strings and attribute values before counting
-  const cleaned = selector.replace(/"[^"]*"|'[^']*'/g, '');
-  // Count IDs
-  const ids = (cleaned.match(/#[a-zA-Z_-][\w-]*/g) || []).length;
-  // Count classes, attributes, pseudo-classes
-  const classes = (cleaned.match(/\.[a-zA-Z_-][\w-]*/g) || []).length;
-  const attrs = (cleaned.match(/\[[^\]]*\]/g) || []).length;
-  // Pseudo-classes but not pseudo-elements (strip ::... first)
-  const withoutPseudoElements = cleaned.replace(/::[a-zA-Z-]+/g, ' ');
-  const pseudoClasses = (withoutPseudoElements.match(/:(?!:)[a-zA-Z-]+/g) || []).length;
-  // Elements and pseudo-elements
-  const pseudoElements = (cleaned.match(/::[a-zA-Z-]+/g) || []).length;
-  const tagParts = cleaned.replace(/[#.][\w-]+|\[[^\]]*\]|::?[\w-]+|[*>+~,()]/g, ' ').trim().split(/\s+/);
-  const tags = tagParts.filter(t => /^[a-zA-Z][\w-]*$/.test(t)).length;
-  return [ids, classes + attrs + pseudoClasses, tags + pseudoElements];
-}
+import { cssSpecificity } from '../../utils/css';
 
 export default function CssSpecificity() {
   const [selector, setSelector] = useState('nav ul li a.active:hover');
   const [result, setResult] = useState<[number, number, number] | null>(null);
 
   const calc = () => {
-    try { setResult(specificity(selector)); } catch { setResult(null); }
+    try { setResult(cssSpecificity(selector)); } catch { setResult(null); }
   };
 
   return (

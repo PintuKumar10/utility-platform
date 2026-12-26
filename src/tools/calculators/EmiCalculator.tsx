@@ -1,17 +1,22 @@
 import { useState } from 'react';
+import { calcEmi } from '../../utils/calc';
 
 export default function EmiCalculator() {
   const [principal, setPrincipal] = useState(500000);
   const [rate, setRate] = useState(8.5);
   const [years, setYears] = useState(5);
   const [result, setResult] = useState<{ emi: number; totalInterest: number; total: number } | null>(null);
+  const [err, setErr] = useState<string | null>(null);
 
   const calc = () => {
-    const months = years * 12;
-    const r = rate / 12 / 100;
-    const emi = r === 0 ? principal / months : (principal * r * Math.pow(1 + r, months)) / (Math.pow(1 + r, months) - 1);
-    const total = emi * months;
-    setResult({ emi, totalInterest: total - principal, total });
+    try {
+      const r = calcEmi(principal, rate, years);
+      setResult({ emi: r.emi, totalInterest: r.totalInterest, total: r.total });
+      setErr(null);
+    } catch (e) {
+      setResult(null);
+      setErr((e as Error).message);
+    }
   };
 
   const fmt = (n: number) => n.toLocaleString('en-IN', { maximumFractionDigits: 2 });
@@ -35,7 +40,8 @@ export default function EmiCalculator() {
             className="mt-1 w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900" />
         </label>
       </div>
-      <button onClick={calc} className="px-4 py-2 bg-blue-600 text-white rounded-lg">Calculate EMI</button>
+      <button type="button" onClick={calc} className="px-4 py-2 bg-blue-600 text-white rounded-lg">Calculate EMI</button>
+      {err && <div role="alert" className="text-sm text-red-600">{err}</div>}
       {result && (
         <div className="grid sm:grid-cols-3 gap-4">
           <div className="p-4 rounded-lg bg-blue-50 dark:bg-blue-950/30">

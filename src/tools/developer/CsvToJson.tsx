@@ -1,35 +1,5 @@
 import { useState } from 'react';
-
-function parseLine(line: string): string[] {
-  const result: string[] = [];
-  let cur = '', inQuotes = false;
-  for (let i = 0; i < line.length; i++) {
-    const ch = line[i];
-    if (inQuotes) {
-      if (ch === '"' && line[i + 1] === '"') { cur += '"'; i++; }
-      else if (ch === '"') inQuotes = false;
-      else cur += ch;
-    } else {
-      if (ch === '"') inQuotes = true;
-      else if (ch === ',') { result.push(cur); cur = ''; }
-      else cur += ch;
-    }
-  }
-  result.push(cur);
-  return result;
-}
-
-function csvToJson(csv: string) {
-  const lines = csv.trim().split(/\r?\n/);
-  if (lines.length < 2) throw new Error('CSV needs a header row plus at least one data row');
-  const headers = parseLine(lines[0]);
-  return lines.slice(1).map(line => {
-    const vals = parseLine(line);
-    const obj: Record<string, string> = {};
-    headers.forEach((h, i) => obj[h] = vals[i] ?? '');
-    return obj;
-  });
-}
+import { csvToJson } from '../../utils/csv';
 
 export default function CsvToJson() {
   const [input, setInput] = useState('');

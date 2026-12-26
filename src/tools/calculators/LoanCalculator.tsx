@@ -1,17 +1,22 @@
 import { useState } from 'react';
+import { calcEmi } from '../../utils/calc';
 
 export default function LoanCalculator() {
   const [amount, setAmount] = useState(1000000);
   const [rate, setRate] = useState(8.5);
   const [years, setYears] = useState(20);
   const [result, setResult] = useState<{ emi: number; total: number; interest: number } | null>(null);
+  const [err, setErr] = useState<string | null>(null);
 
   const calc = () => {
-    const n = years * 12;
-    const r = rate / 12 / 100;
-    const emi = r === 0 ? amount / n : (amount * r * Math.pow(1 + r, n)) / (Math.pow(1 + r, n) - 1);
-    const total = emi * n;
-    setResult({ emi, total, interest: total - amount });
+    try {
+      const r = calcEmi(amount, rate, years);
+      setResult({ emi: r.emi, total: r.total, interest: r.totalInterest });
+      setErr(null);
+    } catch (e) {
+      setResult(null);
+      setErr((e as Error).message);
+    }
   };
   const fmt = (n: number) => n.toLocaleString('en-IN', { maximumFractionDigits: 2 });
 
@@ -34,7 +39,8 @@ export default function LoanCalculator() {
             className="mt-1 w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900" />
         </label>
       </div>
-      <button onClick={calc} className="px-4 py-2 bg-blue-600 text-white rounded-lg">Calculate</button>
+      <button type="button" onClick={calc} className="px-4 py-2 bg-blue-600 text-white rounded-lg">Calculate</button>
+      {err && <div role="alert" className="text-sm text-red-600">{err}</div>}
       {result && (
         <div className="grid sm:grid-cols-3 gap-4">
           <div className="p-4 rounded-lg bg-blue-50 dark:bg-blue-950/30">

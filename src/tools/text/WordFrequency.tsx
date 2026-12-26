@@ -8,9 +8,9 @@ export default function WordFrequency() {
   const results = useMemo(() => {
     const clean = caseSensitive ? text : text.toLowerCase();
     const words = clean.match(/\b[\p{L}\p{N}']+\b/gu) || [];
-    const counts: Record<string, number> = {};
-    words.forEach(w => { counts[w] = (counts[w] || 0) + 1; });
-    return Object.entries(counts).sort((a, b) => b[1] - a[1]).slice(0, topN);
+    const counts = new Map<string, number>();
+    words.forEach(w => counts.set(w, (counts.get(w) || 0) + 1));
+    return Array.from(counts.entries()).sort((a, b) => b[1] - a[1]).slice(0, topN);
   }, [text, caseSensitive, topN]);
 
   const maxCount = results[0]?.[1] || 1;

@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { binaryToText, textToBinary } from '../../utils/encoders';
 
 export default function BinaryText() {
   const [input, setInput] = useState('');
@@ -8,14 +9,7 @@ export default function BinaryText() {
 
   const convert = () => {
     try {
-      if (mode === 'toBinary') {
-        const out = Array.from(input).map(c => c.charCodeAt(0).toString(2).padStart(8, '0')).join(' ');
-        setOutput(out);
-      } else {
-        const bytes = input.trim().split(/\s+/).map(b => parseInt(b, 2));
-        if (bytes.some(n => isNaN(n))) throw new Error('Invalid binary');
-        setOutput(new TextDecoder().decode(new Uint8Array(bytes)));
-      }
+      setOutput(mode === 'toBinary' ? textToBinary(input) : binaryToText(input));
       setErr(null);
     } catch (e) { setErr((e as Error).message); setOutput(''); }
   };

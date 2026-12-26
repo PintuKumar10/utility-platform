@@ -43,8 +43,9 @@ export function slabTaxFor(taxable: number): number {
 }
 
 export function calculateIncomeTaxNewRegime(salary: number, otherIncome = 0): IncomeTaxResult {
-  const gross = Math.max(0, salary) + Math.max(0, otherIncome);
-  const standardDeduction = Math.min(STANDARD_DEDUCTION, gross);
+  const salaryIncome = Math.max(0, salary);
+  const gross = salaryIncome + Math.max(0, otherIncome);
+  const standardDeduction = Math.min(STANDARD_DEDUCTION, salaryIncome);
   const taxable = Math.max(0, gross - standardDeduction);
   const slabTax = slabTaxFor(taxable);
 
