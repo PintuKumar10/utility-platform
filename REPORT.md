@@ -5,7 +5,7 @@ _Last updated: 2026-12-26_
 ## Summary
 
 - **Total tools implemented:** 190 (all routes/components/registry entries wired)
-- **Fully automated-tested:** 82 tests (logic: calc, CSV parser, encoders, validators, PDF, FY 2025-26 tax, ZIP writer, image limits, local dates, CSS specificity, SQL/VTT/markup/regex/text correctness; components/hooks: image preview workbench, compare slider, results grid, registry, persisted settings, clipboard toast, guidance, calculator/text/markup UI regressions)
+- **Fully automated-tested:** 88 tests (logic: calc, CSV parser, encoders, validators, PDF, FY 2025-26 tax, ZIP writer, image limits, local dates, CSS specificity, SQL/VTT/markup/regex/text correctness, tiled full-res export; components/hooks: image preview workbench, compare slider, results grid, registry, persisted settings, clipboard toast, guidance, calculator/text/markup UI regressions, browser-fallback/persistence tools)
 - **Implemented with known limitations:** see below
 - **Not implemented:** see below
 
@@ -40,14 +40,22 @@ QR Code Generator, Barcode Generator.
 - Developer/text tools: Ascii85 partial-group length, UTF-8 text↔binary, CSS `:is()`/`:where()`/`:not()` specificity, quoted-newline CSV→JSON, non-global regex matching, SQL keyword formatting that preserves string literals/comments, escaped XML/HTML attributes/text, WebVTT→SRT timestamp-only conversion, `Object.prototype`-safe word frequencies, bounded Word Scramble retries.
 - Infrastructure: API Request Builder privacy note and CSP `connect-src` allowing user-specified HTTP(S) endpoints; `useRecents` tolerates blocked/full localStorage; service worker caches now versioned by build asset hash.
 
+## Latest hardening (step 5)
+
+- Posterize pixel loop moved into `imageFilter.worker.ts` with worker-backed preview and full-res export.
+- Full-res export replaced the 8000px / 24 MP cap with reusable 1024px worker tiles (1px halo, progress indicator), covering the entire 40 MP / 50 MB image load limit.
+- Image to AVIF: persisted quality, download toast, explicit WebP fallback link when unsupported.
+- Speech to Text: persisted language selection, Copy button with toast, safer recognition startup, explicit browser-support guidance.
+- Image Annotation: persisted label settings, download toast/error handling, cancellation guard on redraw.
+
 ## Implemented with limitations
 
-- **Speech to Text (`speech-to-text`):** not fully local; uses browser speech recognition (Chrome may send audio to browser vendor speech service). UI shows an explicit privacy note.
+- **Speech to Text (`speech-to-text`):** not fully local; uses browser speech recognition (Chrome may send audio to browser vendor speech service). UI shows an explicit privacy note, language selection, copy button, and an unsupported-browser fallback.
 - **OCR Text Extractor (`ocr-extractor`):** image is processed locally, but a ~15MB language model may be downloaded on first use and cached.
-- **Image to AVIF (`image-to-avif`):** depends on browser AVIF encoding support.
+- **Image to AVIF (`image-to-avif`):** depends on browser AVIF encoding support; unsupported browsers get an explicit message and a link to the WebP-capable Image Format Converter.
 - **PDF Signature (`pdf-signature`):** visual placement/signature image only, not cryptographic digital signing.
-- **Heavy operations on main thread (partially mitigated):** median/edge/sharpen, PDF merge, PDF split, and xlsx conversions run in Web Workers; very large inputs can still take noticeable time and memory.
-- **Heavy image filters downscaled for preview:** sharpen/median/edge detect process downscaled images (1600/1200/1400px max) for responsive live preview; an "Export full resolution" button reprocesses the original via worker up to 8000px per side / 24 MP, otherwise falls back to the preview download.
+- **Heavy operations on main thread (partially mitigated):** median/edge/sharpen/posterize, PDF merge, PDF split, and xlsx conversions run in Web Workers; very large inputs can still take noticeable time and memory (native canvas filters used by other image tools).
+- **Heavy image filters downscaled for preview:** sharpen/median/edge/posterize process downscaled images (1600/1200/1400px max) for responsive live preview; "Export full resolution" reprocesses the original in 1024px worker-backed tiles with 1px halo, supporting the full 40 MP / 50 MB load limit with a live progress indicator.
 - **Markdown/HTML preview sanitization:** basic DOM sanitization is used (scripts/iframes/event handlers/javascript: URLs removed), but this is not a full hardened HTML sanitizer.
 - **JSON Schema Validator:** supports common subset (type/required/properties/items/minimum/maximum/minLength etc.), not full draft compliance.
 - **Spreadsheet tools:** first-sheet/simple CSV assumptions in some flows; very large sheets may be slow.
@@ -65,8 +73,8 @@ QR Code Generator, Barcode Generator.
 
 - SPA with React + Vite + TypeScript + Tailwind.
 - Per-tool lazy loading (`React.lazy`) and lazy heavy libraries (`pdfjs`, `pdf-lib`, `xlsx`, `js-yaml`, `marked`, `turndown`, `tesseract.js`).
-- Web Workers for image median/edge/sharpen filters, PDF merge/split, and xlsx read/write; minimal dependency-free STORE ZIP writer for multi-output exports.
-- Live image preview workbench (`useLiveImagePreview` + `ImagePreviewCard` + `BeforeAfterSlider` + `ImageWorkbench`) across 22 image tools, including multi-output results grid for Image Splitter (single `.zip` bulk download) and multi-input live previews for Stitcher/Collage Maker. Image Annotation remains on the interactive-canvas pattern.
+- Web Workers (reusable `createImageWorker`) for image median/edge/sharpen/posterize filters, PDF merge/split, and xlsx read/write; minimal dependency-free STORE ZIP writer for multi-output exports.
+- Live image preview workbench (`useLiveImagePreview` + `ImagePreviewCard` + `BeforeAfterSlider` + `ImageWorkbench`) across 22 image tools, including multi-output results grid for Image Splitter (single `.zip` bulk download) and multi-input live previews for Stitcher/Collage Maker. Image Annotation keeps its interactive-canvas pattern but now shares persisted settings and download toasts.
 - Image size/dimension limits enforced on load (50 MB / 40 MP).
 - PWA manifest + service worker with build-hash-versioned cache, network-first HTML navigations, and cache-first hashed `/assets/`.
 - Command palette (`Ctrl/⌘K`), recents/favorites, toast system, error boundaries.
@@ -92,6 +100,8 @@ Automated tests currently cover utility logic:
 - `src/__tests__/standardization.test.tsx` (8 tests): persisted settings, clipboard success/error toasts, recents/favorites (including storage quota errors), ToolLayout guidance, clipboard tool integration.
 - `src/__tests__/correctness.test.ts` (19 tests): salary in-hand, zero-tenure EMI guard, standard deduction eligibility, Ascii85/UTF-8 binary round-trips, CSS specificity (including `:is`/`:where`/`:not`), quoted-newline CSV→JSON, regex without `g`, VTT→SRT punctuation, SQL literal preservation, markup escaping, local calendar dates/age/DST.
 - `src/__tests__/correctnessUi.test.tsx` (7 tests): EMI/Loan zero-tenure error UI, SalaryCalculator in-hand display, WordScramble repeated letters, WordFrequency prototype-key counts, XML/HTML attribute escaping.
+- `src/__tests__/fullResExport.test.ts` (2 tests): tiled export halo geometry, 2×2 tile coverage, progress callback.
+- `src/__tests__/step5Tools.test.tsx` (4 tests): AVIF unsupported fallback link, Speech-to-Text copy/language persistence and unsupported fallback, ImageAnnotation setting persistence.
 
 Vitest uses jsdom (`vitest.config.ts` + `src/__tests__/setup.ts`) with `@testing-library/react` and blob-URL mocks; heavy libraries (`pdfjs`, `tesseract.js`, `xlsx`) and canvas pixel output are not exercised in component tests.
 
@@ -110,5 +120,6 @@ Recommended before release changes:
 - Developer: JSON formatter/validator/diff/schema/path, CSV<->JSON/Excel, YAML/XML conversions, JWT decode, regex.
 - Calculators: EMI/GST/income tax/percentage/date/savings/pregnancy.
 - Text: word counter/case/slug/speech-to-text (browser-dependent) / TTS / password strength.
+- Step 5: Image Posterize preview + full-res export (including a >24 MP image if available), Image Annotation label placement/download, Image to AVIF fallback, Speech-to-Text language/copy.
 
 Do not claim untested browser-specific behavior (speech recognition, AVIF encoding, large-file performance) as fully verified.

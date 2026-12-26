@@ -1,7 +1,8 @@
 type Msg =
   | { type: 'median'; width: number; height: number; data: ArrayBuffer }
   | { type: 'edge'; width: number; height: number; data: ArrayBuffer; threshold: number }
-  | { type: 'sharpen'; width: number; height: number; data: ArrayBuffer; amount: number };
+  | { type: 'sharpen'; width: number; height: number; data: ArrayBuffer; amount: number }
+  | { type: 'posterize'; width: number; height: number; data: ArrayBuffer; levels: number };
 
 self.onmessage = (e: MessageEvent<Msg>) => {
   const msg = e.data;
@@ -62,6 +63,14 @@ self.onmessage = (e: MessageEvent<Msg>) => {
           dst[idx] = Math.max(0, Math.min(255, v));
         }
         dst[(y * w + x) * 4 + 3] = src[(y * w + x) * 4 + 3];
+      }
+    }
+  } else if (msg.type === 'posterize') {
+    const step = 255 / Math.max(1, msg.levels - 1);
+    dst.set(src);
+    for (let i = 0; i < dst.length; i += 4) {
+      for (let ch = 0; ch < 3; ch++) {
+        dst[i + ch] = Math.round(Math.round(src[i + ch] / step) * step);
       }
     }
   }

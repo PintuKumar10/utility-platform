@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import FileDropzone from '../../components/FileDropzone';
-import { loadImage, canvasToBlob } from '../../utils/image';
+import { useToast } from '../../components/Toast';
+import { usePersistedState } from '../../hooks/usePersistedState';
+import { loadImage } from '../../utils/image';
 import { downloadBlob } from '../../utils/file';
 
 type Annotation = { x: number; y: number; text: string; color: string; fontSize: number };
@@ -8,29 +10,39 @@ type Annotation = { x: number; y: number; text: string; color: string; fontSize:
 export default function ImageAnnotation() {
   const [file, setFile] = useState<File | null>(null);
   const [annotations, setAnnotations] = useState<Annotation[]>([]);
-  const [pendingText, setPendingText] = useState('Label');
-  const [color, setColor] = useState('#ff0000');
-  const [fontSize, setFontSize] = useState(32);
+  const [pendingText, setPendingText] = usePersistedState('image-annotation', 'text', 'Label');
+  const [color, setColor] = usePersistedState('image-annotation', 'color', '#ff0000');
+  const [fontSize, setFontSize] = usePersistedState('image-annotation', 'fontSize', 32);
+  const [err, setErr] = useState<string | null>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const toast = useToast();
 
-  const redraw = async () => {
+  useEffect(() => {
     if (!file || !canvasRef.current) return;
-    const img = await loadImage(file);
-    const canvas = canvasRef.current;
-    canvas.width = img.width; canvas.height = img.height;
-    const ctx = canvas.getContext('2d')!;
-    ctx.drawImage(img, 0, 0);
-    for (const a of annotations) {
-      ctx.font = `bold ${a.fontSize}px sans-serif`;
-      ctx.fillStyle = a.color;
-      ctx.strokeStyle = 'black';
-      ctx.lineWidth = Math.max(1, a.fontSize / 16);
-      ctx.strokeText(a.text, a.x, a.y);
-      ctx.fillText(a.text, a.x, a.y);
-    }
-  };
-
-  useEffect(() => { redraw(); }, [file, annotations]);
+    let cancelled = false;
+    (async () => {
+      try {
+        const img = await loadImage(file);
+        if (cancelled || !canvasRef.current) return;
+        const canvas = canvasRef.current;
+        canvas.width = img.width; canvas.height = img.height;
+        const ctx = canvas.getContext('2d')!;
+        ctx.drawImage(img, 0, 0);
+        for (const a of annotations) {
+          ctx.font = `bold ${a.fontSize}px sans-serif`;
+          ctx.fillStyle = a.color;
+          ctx.strokeStyle = 'black';
+          ctx.lineWidth = Math.max(1, a.fontSize / 16);
+          ctx.strokeText(a.text, a.x, a.y);
+          ctx.fillText(a.text, a.x, a.y);
+        }
+        setErr(null);
+      } catch (e) {
+        if (!cancelled) setErr((e as Error).message);
+      }
+    })();
+    return () => { cancelled = true; };
+  }, [file, annotations]);
 
   const onCanvasClick = (e: React.MouseEvent<HTMLCanvasElement>) => {
     if (!canvasRef.current || !pendingText.trim()) return;
@@ -43,8 +55,13 @@ export default function ImageAnnotation() {
   };
 
   const download = () => {
-    canvasRef.current?.toBlob(async b => {
-      if (b) downloadBlob(b, 'annotated.png');
+    canvasRef.current?.toBlob(b => {
+      if (b) {
+        downloadBlob(b, 'annotated.png');
+        toast('Annotated image downloaded');
+      } else {
+        toast('Could not export the annotated image', 'err');
+      }
     }, 'image/png');
   };
 
@@ -68,17 +85,18 @@ export default function ImageAnnotation() {
               <input type="range" min={12} max={120} value={fontSize} onChange={e => setFontSize(+e.target.value)} className="mt-1 w-32" />
             </label>
           </div>
-          <div className="text-xs text-slate-500">Click on the image to place the label.</div>
+          <div className="text-xs text-slate-500">Click on the image to place the label at full-resolution coordinates.</div>
+          {err && <p role="alert" className="text-sm text-red-600">{err}</p>}
           <div className="border border-slate-200 dark:border-slate-700 rounded-lg overflow-hidden">
             <canvas ref={canvasRef} onClick={onCanvasClick} className="max-w-full h-auto cursor-crosshair block" />
           </div>
           <div className="flex flex-wrap gap-2">
-            <button onClick={() => setAnnotations(annotations.slice(0, -1))} disabled={annotations.length === 0}
+            <button type="button" onClick={() => setAnnotations(annotations.slice(0, -1))} disabled={annotations.length === 0}
               className="px-3 py-1.5 bg-slate-100 dark:bg-slate-700 rounded-lg text-sm disabled:opacity-40">Undo</button>
-            <button onClick={() => setAnnotations([])} disabled={annotations.length === 0}
+            <button type="button" onClick={() => setAnnotations([])} disabled={annotations.length === 0}
               className="px-3 py-1.5 bg-slate-100 dark:bg-slate-700 rounded-lg text-sm disabled:opacity-40">Clear all</button>
-            <button onClick={download} className="px-4 py-2 bg-emerald-600 text-white rounded-lg">Download PNG</button>
-            <button onClick={() => { setFile(null); setAnnotations([]); }} className="px-4 py-2 bg-slate-100 dark:bg-slate-700 rounded-lg">Reset</button>
+            <button type="button" onClick={download} className="px-4 py-2 bg-emerald-600 text-white rounded-lg">Download PNG</button>
+            <button type="button" onClick={() => { setFile(null); setAnnotations([]); }} className="px-4 py-2 bg-slate-100 dark:bg-slate-700 rounded-lg">Reset</button>
           </div>
         </>
       )}

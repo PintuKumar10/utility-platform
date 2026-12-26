@@ -35,6 +35,27 @@ if (typeof localStorage === 'undefined' || typeof localStorage.clear !== 'functi
   });
 }
 
+if (typeof globalThis.ImageData === 'undefined') {
+  class MockImageData {
+    data: Uint8ClampedArray;
+    width: number;
+    height: number;
+    colorSpace = 'srgb';
+    constructor(a: Uint8ClampedArray | number, b: number, c?: number) {
+      if (typeof a === 'number') {
+        this.width = a;
+        this.height = b;
+        this.data = new Uint8ClampedArray(a * b * 4);
+      } else {
+        this.data = a;
+        this.width = b;
+        this.height = c ?? a.length / (4 * b);
+      }
+    }
+  }
+  Object.defineProperty(globalThis, 'ImageData', { configurable: true, value: MockImageData });
+}
+
 if (typeof window !== 'undefined' && !window.matchMedia) {
   Object.defineProperty(window, 'matchMedia', {
     configurable: true,
