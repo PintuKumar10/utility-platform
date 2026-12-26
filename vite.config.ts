@@ -42,4 +42,5 @@ function sitemapPlugin(): Plugin {
 export default defineConfig({
   plugins: [react(), sitemapPlugin()],
   build: { outDir: 'dist', sourcemap: false },
+  worker: { format: 'es' },
 });

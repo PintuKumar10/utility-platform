@@ -3,6 +3,7 @@ import ImageWorkbench from '../../components/ImageWorkbench';
 import { useLiveImagePreview } from '../../hooks/useLiveImagePreview';
 import { canvasToBlob } from '../../utils/image';
 import { runImageWorker } from '../../utils/runImageWorker';
+import FullResExportButton from '../../components/FullResExportButton';
 
 const MAX_DIM = 1400;
 
@@ -33,11 +34,14 @@ export default function ImageEdgeDetect() {
       downloadName={file ? `edges-${file.name.replace(/\.[^.]+$/, '')}.png` : 'edges.png'}
       hint={`Sobel edge detection. Large images are downscaled to ${MAX_DIM}px max for responsiveness. Download matches the preview.`}
       settings={
-        <label className="block">
-          <span className="text-sm font-medium">Threshold: {threshold}</span>
-          <input type="range" min={20} max={400} value={threshold} onChange={e => setThreshold(+e.target.value)} className="mt-2 w-full" />
-          <div className="flex justify-between text-xs text-slate-500 mt-1"><span>More edges</span><span>Fewer edges</span></div>
-        </label>
+        <>
+          <label className="block">
+            <span className="text-sm font-medium">Threshold: {threshold}</span>
+            <input type="range" min={20} max={400} value={threshold} onChange={e => setThreshold(+e.target.value)} className="mt-2 w-full" />
+            <div className="flex justify-between text-xs text-slate-500 mt-1"><span>More edges</span><span>Fewer edges</span></div>
+          </label>
+          <FullResExportButton file={file} kind="edge" settings={{ threshold }} name="edges" />
+        </>
       } />
   );
 }

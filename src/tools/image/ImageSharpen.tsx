@@ -3,6 +3,7 @@ import ImageWorkbench from '../../components/ImageWorkbench';
 import { useLiveImagePreview } from '../../hooks/useLiveImagePreview';
 import { canvasToBlob } from '../../utils/image';
 import { runImageWorker } from '../../utils/runImageWorker';
+import FullResExportButton from '../../components/FullResExportButton';
 
 const MAX_DIM = 1600;
 
@@ -34,11 +35,14 @@ export default function ImageSharpen() {
       downloadName={file ? `sharpened-${file.name.replace(/\.[^.]+$/, '')}.png` : 'sharpened.png'}
       hint={`Large images are downscaled to ${MAX_DIM}px max for responsive preview/processing. Download matches the preview.`}
       settings={
-        <label className="block">
-          <span className="text-sm font-medium">Sharpening: {amount.toFixed(1)}</span>
-          <input type="range" min={0.1} max={3} step={0.1} value={amount} onChange={e => setAmount(+e.target.value)} className="mt-2 w-full" />
-          <div className="flex justify-between text-xs text-slate-500 mt-1"><span>Subtle</span><span>Aggressive</span></div>
-        </label>
+        <>
+          <label className="block">
+            <span className="text-sm font-medium">Sharpening: {amount.toFixed(1)}</span>
+            <input type="range" min={0.1} max={3} step={0.1} value={amount} onChange={e => setAmount(+e.target.value)} className="mt-2 w-full" />
+            <div className="flex justify-between text-xs text-slate-500 mt-1"><span>Subtle</span><span>Aggressive</span></div>
+          </label>
+          <FullResExportButton file={file} kind="sharpen" settings={{ amount }} name="sharpened" />
+        </>
       } />
   );
 }

@@ -3,6 +3,7 @@ import ImageWorkbench from '../../components/ImageWorkbench';
 import { useLiveImagePreview } from '../../hooks/useLiveImagePreview';
 import { canvasToBlob } from '../../utils/image';
 import { runImageWorker } from '../../utils/runImageWorker';
+import FullResExportButton from '../../components/FullResExportButton';
 
 const MAX_DIM = 1200;
 
@@ -31,6 +32,11 @@ export default function ImageMedianFilter() {
     <ImageWorkbench file={file} onFile={fs => setFile(fs[0])} onClear={() => setFile(null)} original={original} result={result} processing={processing} error={error}
       downloadName={file ? `denoised-${file.name.replace(/\.[^.]+$/, '')}.png` : 'denoised.png'}
       hint={`3×3 median filter (salt-and-pepper noise). Large images are downscaled to ${MAX_DIM}px max for responsiveness. Download matches the preview.`}
-      settings={<div className="p-3 rounded-lg bg-slate-50 dark:bg-slate-900 text-sm text-slate-600 dark:text-slate-400">No settings — the denoised result appears automatically.</div>} />
+      settings={
+        <>
+          <div className="p-3 rounded-lg bg-slate-50 dark:bg-slate-900 text-sm text-slate-600 dark:text-slate-400">No settings — the denoised result appears automatically.</div>
+          <FullResExportButton file={file} kind="median" name="denoised" />
+        </>
+      } />
   );
 }

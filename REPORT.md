@@ -5,7 +5,7 @@ _Last updated: 2026-12-26_
 ## Summary
 
 - **Total tools implemented:** 190 (all routes/components/registry entries wired)
-- **Fully automated-tested:** 45 tests (logic: calc, CSV parser, encoders, validators, PDF, FY 2025-26 tax; components/hooks: image preview workbench, compare slider, results grid, registry)
+- **Fully automated-tested:** 48 tests (logic: calc, CSV parser, encoders, validators, PDF, FY 2025-26 tax, ZIP writer, image limits; components/hooks: image preview workbench, compare slider, results grid, registry)
 - **Implemented with known limitations:** see below
 - **Not implemented:** see below
 
@@ -37,9 +37,8 @@ QR Code Generator, Barcode Generator.
 - **OCR Text Extractor (`ocr-extractor`):** image is processed locally, but a ~15MB language model may be downloaded on first use and cached.
 - **Image to AVIF (`image-to-avif`):** depends on browser AVIF encoding support.
 - **PDF Signature (`pdf-signature`):** visual placement/signature image only, not cryptographic digital signing.
-- **Heavy operations on main thread (partially mitigated):** median/edge/sharpen and PDF merge run in Web Workers; PDF split and some xlsx conversions still run on the main thread and may freeze UI for very large files.
-- **Heavy image filters downscaled:** sharpen/median/edge detect process downscaled images (1600/1200/1400px max) for responsive live preview; downloads match the preview, not full original resolution.
-- **Bulk image downloads:** Image Splitter "Download all" uses staggered browser downloads (not a ZIP archive); browsers may prompt/block large batches.
+- **Heavy operations on main thread (partially mitigated):** median/edge/sharpen, PDF merge, PDF split, and xlsx conversions run in Web Workers; very large inputs can still take noticeable time and memory.
+- **Heavy image filters downscaled for preview:** sharpen/median/edge detect process downscaled images (1600/1200/1400px max) for responsive live preview; an "Export full resolution" button reprocesses the original via worker up to 8000px per side / 24 MP, otherwise falls back to the preview download.
 - **Markdown/HTML preview sanitization:** basic DOM sanitization is used (scripts/iframes/event handlers/javascript: URLs removed), but this is not a full hardened HTML sanitizer.
 - **JSON Schema Validator:** supports common subset (type/required/properties/items/minimum/maximum/minLength etc.), not full draft compliance.
 - **Spreadsheet tools:** first-sheet/simple CSV assumptions in some flows; very large sheets may be slow.
@@ -57,8 +56,9 @@ QR Code Generator, Barcode Generator.
 
 - SPA with React + Vite + TypeScript + Tailwind.
 - Per-tool lazy loading (`React.lazy`) and lazy heavy libraries (`pdfjs`, `pdf-lib`, `xlsx`, `js-yaml`, `marked`, `turndown`, `tesseract.js`).
-- Web Worker for image median/edge/sharpen filters.
-- Live image preview workbench (`useLiveImagePreview` + `ImagePreviewCard` + `BeforeAfterSlider` + `ImageWorkbench`) across 22 image tools, including multi-output results grid for Image Splitter and multi-input live previews for Stitcher/Collage Maker. Image Annotation remains on the interactive-canvas pattern.
+- Web Workers for image median/edge/sharpen filters, PDF merge/split, and xlsx read/write; minimal dependency-free STORE ZIP writer for multi-output exports.
+- Live image preview workbench (`useLiveImagePreview` + `ImagePreviewCard` + `BeforeAfterSlider` + `ImageWorkbench`) across 22 image tools, including multi-output results grid for Image Splitter (single `.zip` bulk download) and multi-input live previews for Stitcher/Collage Maker. Image Annotation remains on the interactive-canvas pattern.
+- Image size/dimension limits enforced on load (50 MB / 40 MP).
 - PWA manifest + simple service worker.
 - Command palette (`Ctrl/⌘K`), recents/favorites, toast system, error boundaries.
 - Draft autosave (localStorage) wired into key text/JSON/CSV tools.
@@ -77,7 +77,8 @@ Automated tests currently cover utility logic:
 - `src/__tests__/pdf.test.ts` (1 test): pdf-lib merge output (page count/sizes/PDF header).
 - `src/__tests__/tax.test.ts` (7 tests): India FY 2025-26 new regime slabs, ₹12L rebate, marginal relief, cess, edge cases.
 - `src/__tests__/registry.test.tsx` (2 tests): registry/lazy-loader consistency across all 190 tools + Income Tax calculator UI.
-- `src/__tests__/imagePreview.test.tsx` (8 tests): live preview/split/multi-input hooks, file list, preview card modes, compare slider keyboard control, results grid.
+- `src/__tests__/imagePreview.test.tsx` (8 tests): live preview/split/multi-input hooks, file list, preview card modes, compare slider keyboard control, results grid ZIP action.
+- `src/__tests__/zip.test.ts` (3 tests): STORE ZIP structure/CRC32 and image size/dimension limits.
 
 Vitest uses jsdom (`vitest.config.ts` + `src/__tests__/setup.ts`) with `@testing-library/react` and blob-URL mocks; heavy libraries (`pdfjs`, `tesseract.js`, `xlsx`) and canvas pixel output are not exercised in component tests.
 

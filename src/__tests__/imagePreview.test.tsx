@@ -154,7 +154,7 @@ describe('ResultsGrid', () => {
     render(<ResultsGrid results={tiles} processing={false} error={null} downloadAllPrefix="split" />);
     expect(screen.getByText('2 results')).toBeInTheDocument();
     expect(screen.getByAltText('r1c1')).toBeInTheDocument();
-    expect(screen.getByText('Download all')).toBeInTheDocument();
+    expect(screen.getByText('Download all (.zip)')).toBeInTheDocument();
     expect(screen.getAllByRole('button', { name: 'Download r1c1' })).toHaveLength(2);
   });
 });

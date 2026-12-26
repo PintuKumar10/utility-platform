@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Download, Image as ImageIcon } from 'lucide-react';
 import { downloadBlob, formatBytes } from '../utils/file';
+import { createZip } from '../utils/zip';
 import type { ResultTile } from '../hooks/useLiveImageSplit';
 
 interface Props {
@@ -12,23 +13,27 @@ interface Props {
 }
 
 export default function ResultsGrid({ results, processing, error, hint, downloadAllPrefix = 'result' }: Props) {
-  const [downloading, setDownloading] = useState<string | null>(null);
+  const [busy, setBusy] = useState(false);
+  const [zipError, setZipError] = useState<string | null>(null);
 
   const downloadOne = (tile: ResultTile) => {
     downloadBlob(tile.blob, `${downloadAllPrefix}-${tile.label}.png`);
   };
 
   const downloadAll = async () => {
-    if (results.length > 10) {
-      const ok = window.confirm(`Downloading ${results.length} files. Browsers may prompt/block multiple downloads. Continue?`);
-      if (!ok) return;
+    setBusy(true);
+    setZipError(null);
+    try {
+      const entries = await Promise.all(results.map(async tile => ({
+        name: `${downloadAllPrefix}-${tile.label}.png`,
+        data: new Uint8Array(await tile.blob.arrayBuffer()),
+      })));
+      downloadBlob(createZip(entries), `${downloadAllPrefix}.zip`);
+    } catch (e) {
+      setZipError((e as Error).message);
+    } finally {
+      setBusy(false);
     }
-    for (const tile of results) {
-      setDownloading(tile.label);
-      downloadBlob(tile.blob, `${downloadAllPrefix}-${tile.label}.png`);
-      await new Promise(r => setTimeout(r, 250));
-    }
-    setDownloading(null);
   };
 
   const totalSize = results.reduce((s, t) => s + t.blob.size, 0);
@@ -72,10 +77,10 @@ export default function ResultsGrid({ results, processing, error, hint, download
 
       {results.length > 1 && (
         <div className="flex items-center justify-between gap-3 px-4 py-3 border-t border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/50">
-          <div className="text-xs text-slate-600 dark:text-slate-400">{downloading ? `Downloading ${downloading}…` : `${results.length} files ready`}</div>
-          <button type="button" onClick={downloadAll} disabled={downloading !== null}
+          <div className="text-xs text-slate-600 dark:text-slate-400">{zipError ? zipError : busy ? 'Building ZIP…' : `${results.length} files ready`}</div>
+          <button type="button" onClick={downloadAll} disabled={busy}
             className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg text-sm font-medium shrink-0 disabled:opacity-50">
-            <Download className="w-3.5 h-3.5" />Download all
+            <Download className="w-3.5 h-3.5" />Download all (.zip)
           </button>
         </div>
       )}

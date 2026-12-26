@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { loadXLSX } from '../../utils/heavy';
+import { runXlsxWorker } from '../../utils/runXlsxWorker';
 import FileDropzone from '../../components/FileDropzone';
 import { downloadBlob } from '../../utils/file';
 
@@ -7,24 +7,26 @@ export default function ExcelToCsv() {
   const [csv, setCsv] = useState('');
   const [name, setName] = useState('');
   const [err, setErr] = useState<string | null>(null);
+  const [busy, setBusy] = useState(false);
 
   const convert = async (files: File[]) => {
     const f = files[0];
-    setErr(null);
+    setErr(null); setBusy(true);
     try {
-      const XLSX: any = await loadXLSX();
       const buf = await f.arrayBuffer();
-      const wb = XLSX.read(buf, { type: 'array' });
-      const sheet = wb.Sheets[wb.SheetNames[0]];
-      const csvOut = XLSX.utils.sheet_to_csv(sheet);
-      setCsv(csvOut);
-      setName(f.name.replace(/\.(xlsx|xls)$/i, '.csv'));
+      const res = await runXlsxWorker({ type: 'read-csv', data: buf });
+      if ('csv' in res) {
+        setCsv(res.csv);
+        setName(f.name.replace(/\.(xlsx|xls)$/i, '.csv'));
+      }
     } catch (e) { setErr((e as Error).message); setCsv(''); }
+    finally { setBusy(false); }
   };
 
   return (
     <div className="space-y-4">
-      {!csv && <FileDropzone accept=".xlsx,.xls" onFiles={convert} label="Drop an Excel file" />}
+      {!csv && <FileDropzone accept=".xlsx,.xls" onFiles={convert} label={busy ? 'Converting…' : 'Drop an Excel file'} />}
+      {busy && <p className="text-sm text-slate-500">Converting in background…</p>}
       {err && <p className="text-red-600 text-sm">{err}</p>}
       {csv && (
         <>
