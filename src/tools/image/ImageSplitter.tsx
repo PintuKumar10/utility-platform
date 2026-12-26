@@ -1,63 +1,63 @@
-import { useState } from 'react';
+import { useCallback, useState } from 'react';
+import { X } from 'lucide-react';
 import FileDropzone from '../../components/FileDropzone';
-import { loadImage, canvasToBlob } from '../../utils/image';
-import { downloadBlob } from '../../utils/file';
+import ResultsGrid from '../../components/ResultsGrid';
+import { useLiveImageSplit } from '../../hooks/useLiveImageSplit';
+import { usePersistedState } from '../../hooks/usePersistedState';
+import { canvasToBlob } from '../../utils/image';
+import { formatBytes } from '../../utils/file';
 
 export default function ImageSplitter() {
   const [file, setFile] = useState<File | null>(null);
-  const [cols, setCols] = useState(2);
-  const [rows, setRows] = useState(2);
-  const [parts, setParts] = useState<{ blob: Blob; name: string }[]>([]);
+  const [cols, setCols] = usePersistedState<number>('image-splitter', 'cols', 2);
+  const [rows, setRows] = usePersistedState<number>('image-splitter', 'rows', 2);
 
-  const split = async () => {
-    if (!file) return;
-    const img = await loadImage(file);
-    const cw = Math.floor(img.width / cols);
-    const ch = Math.floor(img.height / rows);
-    const results: { blob: Blob; name: string }[] = [];
+  const split = useCallback(async (img: HTMLImageElement) => {
+    const cw = Math.max(1, Math.floor(img.width / cols));
+    const ch = Math.max(1, Math.floor(img.height / rows));
+    const tiles: { blob: Blob; label: string; width: number; height: number }[] = [];
     for (let r = 0; r < rows; r++) {
       for (let c = 0; c < cols; c++) {
-        const cnv = document.createElement('canvas');
-        cnv.width = cw; cnv.height = ch;
-        cnv.getContext('2d')!.drawImage(img, c * cw, r * ch, cw, ch, 0, 0, cw, ch);
-        const blob = await canvasToBlob(cnv, 'image/png');
-        results.push({ blob, name: `part-${r + 1}-${c + 1}.png` });
+        const canvas = document.createElement('canvas');
+        canvas.width = cw;
+        canvas.height = ch;
+        canvas.getContext('2d')!.drawImage(img, c * cw, r * ch, cw, ch, 0, 0, cw, ch);
+        tiles.push({ blob: await canvasToBlob(canvas, 'image/png'), label: `r${r + 1}c${c + 1}`, width: cw, height: ch });
       }
     }
-    setParts(results);
-  };
+    return tiles;
+  }, [cols, rows]);
 
+  const { source, results, processing, error } = useLiveImageSplit(file, { cols, rows }, split);
+
+  if (!file) return <FileDropzone accept="image/*" onFiles={fs => setFile(fs[0])} label="Drop an image to split" />;
+
+  const totalTiles = cols * rows;
   return (
-    <div className="space-y-4">
-      {!file && <FileDropzone accept="image/*" onFiles={fs => { setFile(fs[0]); setParts([]); }} label="Drop an image to split" />}
-      {file && (
-        <>
-          <div className="grid grid-cols-2 gap-4">
-            <label className="block">
-              <span className="text-sm font-medium">Columns: {cols}</span>
-              <input type="range" min={1} max={10} value={cols} onChange={e => setCols(+e.target.value)} className="mt-1 w-full" />
-            </label>
-            <label className="block">
-              <span className="text-sm font-medium">Rows: {rows}</span>
-              <input type="range" min={1} max={10} value={rows} onChange={e => setRows(+e.target.value)} className="mt-1 w-full" />
-            </label>
+    <div className="grid lg:grid-cols-5 gap-6 items-start">
+      <div className="lg:col-span-2 space-y-4">
+        <div className="flex items-center justify-between p-3 rounded-lg bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700">
+          <div className="min-w-0">
+            <div className="text-sm font-medium truncate">{file.name}</div>
+            {source && <div className="text-xs text-slate-500 mt-0.5">{source.width}×{source.height} · {formatBytes(source.size)}</div>}
           </div>
-          <div className="flex gap-2">
-            <button onClick={split} className="px-4 py-2 bg-blue-600 text-white rounded-lg">Split ({cols * rows} parts)</button>
-            <button onClick={() => { setFile(null); setParts([]); }} className="px-4 py-2 bg-slate-100 dark:bg-slate-700 rounded-lg">Reset</button>
-          </div>
-          {parts.length > 0 && (
-            <div className="grid sm:grid-cols-2 gap-2">
-              {parts.map(p => (
-                <div key={p.name} className="flex items-center justify-between p-2 border border-slate-200 dark:border-slate-700 rounded-lg text-sm">
-                  <span>{p.name}</span>
-                  <button onClick={() => downloadBlob(p.blob, p.name)} className="px-2 py-1 bg-emerald-600 text-white rounded text-xs">Download</button>
-                </div>
-              ))}
-            </div>
-          )}
-        </>
-      )}
+          <button type="button" onClick={() => setFile(null)} aria-label="Remove image" className="p-1 text-slate-400 hover:text-red-600 shrink-0"><X className="w-4 h-4" /></button>
+        </div>
+
+        <label className="block"><span className="text-sm font-medium">Columns: {cols}</span>
+          <input type="range" min={1} max={10} value={cols} onChange={e => setCols(+e.target.value)} className="mt-2 w-full" /></label>
+        <label className="block"><span className="text-sm font-medium">Rows: {rows}</span>
+          <input type="range" min={1} max={10} value={rows} onChange={e => setRows(+e.target.value)} className="mt-2 w-full" /></label>
+
+        <div className="p-3 rounded-lg bg-blue-50 dark:bg-blue-950/30 text-sm text-slate-700 dark:text-slate-300">
+          Will produce <strong>{totalTiles}</strong> tile{totalTiles !== 1 ? 's' : ''}
+          {source && totalTiles > 1 && <> of <strong>{Math.floor(source.width / cols)}×{Math.floor(source.height / rows)}</strong> each</>}
+        </div>
+      </div>
+      <div className="lg:col-span-3">
+        <ResultsGrid results={results} processing={processing} error={error} downloadAllPrefix={file.name.replace(/\.[^.]+$/, '')}
+          hint={`Splits into a ${cols}×${rows} grid. Results update live as you adjust sliders.`} />
+      </div>
     </div>
   );
 }
