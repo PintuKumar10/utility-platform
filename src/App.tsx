@@ -6,6 +6,10 @@ import SearchPage from './pages/SearchPage';
 import NotFound from './pages/NotFound';
 import AudiencePage from './pages/AudiencePage';
 import TypePage from './pages/TypePage';
+import PrivacyPage from './pages/PrivacyPage';
+import AboutPage from './pages/AboutPage';
+import ContactPage from './pages/ContactPage';
+import TermsPage from './pages/TermsPage';
 import ToolLayout from './components/ToolLayout';
 import { ToastProvider } from './components/Toast';
 import { ToolErrorBoundary } from './components/ToolErrorBoundary';
@@ -53,6 +57,10 @@ export default function App() {
           <Route path="/for/:audienceId" element={<AudiencePage />} />
           <Route path="/type/:typeId" element={<TypePage />} />
           <Route path="/search" element={<SearchPage />} />
+        <Route path="/privacy" element={<PrivacyPage />} />
+        <Route path="/about" element={<AboutPage />} />
+        <Route path="/contact" element={<ContactPage />} />
+        <Route path="/terms" element={<TermsPage />} />
           <Route path="/tools/:toolId" element={<ToolPage />} />
           <Route path="*" element={<NotFound />} />
         </Routes>

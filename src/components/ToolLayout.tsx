@@ -52,9 +52,16 @@ export default function ToolLayout({ meta, children }: { meta: ToolMeta; childre
           </button>
         </div>
         <p className="mt-2 text-slate-600 dark:text-slate-400">{meta.description}</p>
-        <div className="mt-4 flex items-center gap-2 text-sm text-emerald-700 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-900 rounded-lg px-3 py-2">
-          <Shield className="w-4 h-4" aria-hidden="true" /> Your files are processed locally in your browser and are not uploaded to our servers.
-        </div>
+        {meta.privacyNote ? (
+          <div className="mt-4 flex items-start gap-2 text-sm text-amber-800 dark:text-amber-200 bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-900 rounded-lg px-3 py-2" role="note">
+            <Shield className="w-4 h-4 mt-0.5 shrink-0" aria-hidden="true" />
+            <span>{meta.privacyNote}</span>
+          </div>
+        ) : (
+          <div className="mt-4 flex items-center gap-2 text-sm text-emerald-700 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-900 rounded-lg px-3 py-2">
+            <Shield className="w-4 h-4" aria-hidden="true" /> Your files are processed locally in your browser and are not uploaded to our servers.
+          </div>
+        )}
 
         <section className="mt-8 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-2xl p-6" aria-label="Tool">
           {children}

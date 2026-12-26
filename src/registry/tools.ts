@@ -8,6 +8,7 @@ export interface ToolMeta {
   keywords: string[];
   popular?: boolean;
   recent?: boolean;
+  privacyNote?: string;
 }
 
 export const TOOLS: ToolMeta[] = [
@@ -170,7 +171,7 @@ export const TOOLS: ToolMeta[] = [
   { id: 'word-frequency', name: 'Word Frequency Counter', description: 'Count how often each word appears in text.', category: 'text', keywords: ['frequency', 'word', 'count'] },
   { id: 'levenshtein', name: 'Levenshtein Distance', description: 'Measure edit distance between two strings.', category: 'text', keywords: ['levenshtein', 'edit', 'distance', 'similarity'] },
   { id: 'text-to-speech', name: 'Text to Speech', description: 'Have your browser read text aloud.', category: 'text', keywords: ['tts', 'speech', 'voice'] },
-  { id: 'speech-to-text', name: 'Speech to Text', description: 'Transcribe speech using your browser\'s recognizer.', category: 'text', keywords: ['stt', 'speech', 'transcribe', 'dictation'] },
+  { id: 'speech-to-text', name: 'Speech to Text', description: 'Transcribe speech using your browser\'s recognizer.', category: 'text', keywords: ['stt', 'speech', 'transcribe', 'dictation'], privacyNote: 'Uses your browser\'s built-in speech recognizer. In Chrome, audio may be sent to Google\'s speech service for transcription. This is a browser feature, not our backend — transcription is not fully local.' },
   { id: 'roman-numerals', name: 'Roman Numeral Converter', description: 'Convert between numbers and Roman numerals.', category: 'text', keywords: ['roman', 'numerals', 'convert'] },
 
   { id: 'tip-calculator', name: 'Tip Calculator', description: 'Calculate tip, total and per-person split.', category: 'calculators', keywords: ['tip', 'restaurant', 'bill', 'split'] },
@@ -186,7 +187,7 @@ export const TOOLS: ToolMeta[] = [
   { id: 'image-brightness', name: 'Image Brightness / Contrast', description: 'Adjust brightness and contrast of an image.', category: 'image', keywords: ['brightness', 'contrast', 'adjust'] },
   { id: 'image-sharpen', name: 'Image Sharpen', description: 'Sharpen an image with an adjustable amount.', category: 'image', keywords: ['sharpen', 'sharpness', 'detail'] },
   { id: 'passport-photo', name: 'Passport Photo Maker', description: 'Crop and size a portrait to passport or visa dimensions.', category: 'image', keywords: ['passport', 'visa', 'photo', 'id'] },
-  { id: 'ocr-extractor', name: 'OCR Text Extractor', description: 'Extract text from images using local OCR.', category: 'image', keywords: ['ocr', 'text', 'extract', 'tesseract'] },
+  { id: 'ocr-extractor', name: 'OCR Text Extractor', description: 'Extract text from images using local OCR.', category: 'image', keywords: ['ocr', 'text', 'extract', 'tesseract'], privacyNote: 'Your image is processed locally. On first use, a ~15MB Tesseract language model is downloaded and cached by your browser. The image itself is not uploaded anywhere.' },
   { id: 'pdf-to-text', name: 'PDF to Text', description: 'Extract embedded text from every page of a PDF.', category: 'pdf', keywords: ['pdf', 'text', 'extract'] },
   { id: 'pdf-insert-image', name: 'PDF Insert Image', description: 'Insert a PNG or JPG image into a PDF as a new page.', category: 'pdf', keywords: ['pdf', 'image', 'insert'] },
   { id: 'xml-to-json', name: 'XML to JSON', description: 'Convert XML documents into JSON.', category: 'developer', keywords: ['xml', 'json', 'convert'] },
