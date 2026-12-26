@@ -5,7 +5,7 @@ _Last updated: 2026-12-26_
 ## Summary
 
 - **Total tools implemented:** 190 (all routes/components/registry entries wired)
-- **Fully automated-tested (logic-level):** 28 unit tests (calc, CSV parser, encoders, validators, PDF merge/output)
+- **Fully automated-tested:** 45 tests (logic: calc, CSV parser, encoders, validators, PDF, FY 2025-26 tax; components/hooks: image preview workbench, compare slider, results grid, registry)
 - **Implemented with known limitations:** see below
 - **Not implemented:** see below
 
@@ -38,11 +38,13 @@ QR Code Generator, Barcode Generator.
 - **Image to AVIF (`image-to-avif`):** depends on browser AVIF encoding support.
 - **PDF Signature (`pdf-signature`):** visual placement/signature image only, not cryptographic digital signing.
 - **Heavy operations on main thread (partially mitigated):** median/edge/sharpen and PDF merge run in Web Workers; PDF split and some xlsx conversions still run on the main thread and may freeze UI for very large files.
+- **Heavy image filters downscaled:** sharpen/median/edge detect process downscaled images (1600/1200/1400px max) for responsive live preview; downloads match the preview, not full original resolution.
+- **Bulk image downloads:** Image Splitter "Download all" uses staggered browser downloads (not a ZIP archive); browsers may prompt/block large batches.
 - **Markdown/HTML preview sanitization:** basic DOM sanitization is used (scripts/iframes/event handlers/javascript: URLs removed), but this is not a full hardened HTML sanitizer.
 - **JSON Schema Validator:** supports common subset (type/required/properties/items/minimum/maximum/minLength etc.), not full draft compliance.
 - **Spreadsheet tools:** first-sheet/simple CSV assumptions in some flows; very large sheets may be slow.
 - **PDF text extraction:** works for PDFs with embedded text; scanned PDFs require OCR.
-- **Financial calculators:** estimates only (tax/EMI/savings assumptions are simplified and labeled in UI where applicable).
+- **Financial calculators:** estimates only (tax/EMI/savings assumptions are simplified and labeled in UI where applicable). Income Tax Estimator models India FY 2025-26 new regime with ₹75,000 standard deduction, ₹12L rebate, marginal relief and 4% cess; excludes surcharge and other deductions.
 
 ## Not implemented / intentionally excluded
 
@@ -56,6 +58,7 @@ QR Code Generator, Barcode Generator.
 - SPA with React + Vite + TypeScript + Tailwind.
 - Per-tool lazy loading (`React.lazy`) and lazy heavy libraries (`pdfjs`, `pdf-lib`, `xlsx`, `js-yaml`, `marked`, `turndown`, `tesseract.js`).
 - Web Worker for image median/edge/sharpen filters.
+- Live image preview workbench (`useLiveImagePreview` + `ImagePreviewCard` + `BeforeAfterSlider` + `ImageWorkbench`) across 22 image tools, including multi-output results grid for Image Splitter and multi-input live previews for Stitcher/Collage Maker. Image Annotation remains on the interactive-canvas pattern.
 - PWA manifest + simple service worker.
 - Command palette (`Ctrl/⌘K`), recents/favorites, toast system, error boundaries.
 - Draft autosave (localStorage) wired into key text/JSON/CSV tools.
@@ -72,6 +75,11 @@ Automated tests currently cover utility logic:
 - `src/__tests__/encoders.test.ts` (6 tests): UTF-8 Base64, Base32 RFC 4648 vectors, hex.
 - `src/__tests__/validators.test.ts` (4 tests): CIDR, Luhn, ISBN-10/13.
 - `src/__tests__/pdf.test.ts` (1 test): pdf-lib merge output (page count/sizes/PDF header).
+- `src/__tests__/tax.test.ts` (7 tests): India FY 2025-26 new regime slabs, ₹12L rebate, marginal relief, cess, edge cases.
+- `src/__tests__/registry.test.tsx` (2 tests): registry/lazy-loader consistency across all 190 tools + Income Tax calculator UI.
+- `src/__tests__/imagePreview.test.tsx` (8 tests): live preview/split/multi-input hooks, file list, preview card modes, compare slider keyboard control, results grid.
+
+Vitest uses jsdom (`vitest.config.ts` + `src/__tests__/setup.ts`) with `@testing-library/react` and blob-URL mocks; heavy libraries (`pdfjs`, `tesseract.js`, `xlsx`) and canvas pixel output are not exercised in component tests.
 
 Run:
 
