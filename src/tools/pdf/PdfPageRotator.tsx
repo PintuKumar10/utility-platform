@@ -1,5 +1,4 @@
 import { useState } from 'react';
-import { PDFDocument, degrees } from 'pdf-lib';
 import FileDropzone from '../../components/FileDropzone';
 import { downloadBlob, formatBytes } from '../../utils/file';
 
@@ -13,6 +12,7 @@ export default function PdfPageRotator() {
     if (!file) return;
     setErr(null); setOut(null);
     try {
+      const { PDFDocument, degrees } = await import('pdf-lib');
       const pdf = await PDFDocument.load(await file.arrayBuffer());
       pdf.getPages().forEach(p => {
         const current = p.getRotation().angle;

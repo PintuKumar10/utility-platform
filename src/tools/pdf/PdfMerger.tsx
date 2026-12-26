@@ -1,5 +1,4 @@
 import { useState } from 'react';
-import { PDFDocument } from 'pdf-lib';
 import FileDropzone from '../../components/FileDropzone';
 import { downloadBlob, formatBytes } from '../../utils/file';
 
@@ -13,6 +12,7 @@ export default function PdfMerger() {
     if (files.length < 2) { setErr('Select at least 2 PDF files.'); return; }
     setBusy(true); setErr(null); setOut(null);
     try {
+      const { PDFDocument } = await import('pdf-lib');
       const merged = await PDFDocument.create();
       for (const f of files) {
         const src = await PDFDocument.load(await f.arrayBuffer());

@@ -1,5 +1,4 @@
 import { useState } from 'react';
-import { PDFDocument } from 'pdf-lib';
 import FileDropzone from '../../components/FileDropzone';
 import { downloadBlob, formatBytes } from '../../utils/file';
 
@@ -15,6 +14,7 @@ export default function PdfSignature() {
     if (!sigFile || !pdfFile) return;
     setErr(null); setOut(null);
     try {
+      const { PDFDocument } = await import('pdf-lib');
       const pdf = await PDFDocument.load(await pdfFile.arrayBuffer());
       const sigBytes = await sigFile.arrayBuffer();
       const img = sigFile.type === 'image/png'

@@ -1,5 +1,4 @@
 import { useState } from 'react';
-import { PDFDocument } from 'pdf-lib';
 import FileDropzone from '../../components/FileDropzone';
 import { downloadBlob } from '../../utils/file';
 
@@ -14,6 +13,7 @@ export default function PdfInsertImage() {
     if (!pdfFile || !imgFile) return;
     setErr(null); setOut(null);
     try {
+      const { PDFDocument } = await import('pdf-lib');
       const pdf = await PDFDocument.load(await pdfFile.arrayBuffer());
       const bytes = await imgFile.arrayBuffer();
       const img = imgFile.type === 'image/png'

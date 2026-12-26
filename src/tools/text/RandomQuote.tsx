@@ -29,15 +29,14 @@ export default function RandomQuote() {
   const pick = () => {
     setQuote(QUOTES[Math.floor(Math.random() * QUOTES.length)]);
   };
-  const copy = () => {
-    if (quote) navigator.clipboard.writeText(`"${quote.text}" — ${quote.author}`).catch(() => {});
-  };
+  const [copied, setCopied] = useState(false);
+  const copy = async () => { if (quote) { try { await navigator.clipboard.writeText(`"${quote.text}" — ${quote.author}`); setCopied(true); setTimeout(()=>setCopied(false),1500); } catch {} } };
 
   return (
     <div className="space-y-4">
       <div className="flex gap-2">
         <button onClick={pick} className="px-4 py-2 bg-blue-600 text-white rounded-lg">Random quote</button>
-        {quote && <button onClick={copy} className="px-4 py-2 bg-slate-100 dark:bg-slate-700 rounded-lg">Copy</button>}
+        {quote && <button onClick={copy} className="px-4 py-2 bg-slate-100 dark:bg-slate-700 rounded-lg">{copied ? '✓ Copied' : 'Copy'}</button>}
       </div>
       {quote && (
         <blockquote className="p-6 rounded-lg bg-blue-50 dark:bg-blue-950/30 border-l-4 border-blue-500">

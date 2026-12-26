@@ -1,5 +1,4 @@
 import { useState } from 'react';
-import { PDFDocument } from 'pdf-lib';
 import FileDropzone from '../../components/FileDropzone';
 import { downloadBlob } from '../../utils/file';
 
@@ -13,6 +12,7 @@ export default function PdfPageReorder() {
     const f = fs[0];
     setFile(f); setOut(null); setErr(null);
     try {
+      const { PDFDocument } = await import('pdf-lib');
       const pdf = await PDFDocument.load(await f.arrayBuffer());
       setOrder(Array.from({ length: pdf.getPageCount() }, (_, i) => i + 1));
     } catch (e) { setErr((e as Error).message); }
@@ -29,6 +29,7 @@ export default function PdfPageReorder() {
   const apply = async () => {
     if (!file) return;
     try {
+      const { PDFDocument } = await import('pdf-lib');
       const src = await PDFDocument.load(await file.arrayBuffer());
       const doc = await PDFDocument.create();
       const pages = await doc.copyPages(src, order.map(n => n - 1));

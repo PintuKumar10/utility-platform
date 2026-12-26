@@ -1,5 +1,4 @@
 import { useState } from 'react';
-import { PDFDocument } from 'pdf-lib';
 import FileDropzone from '../../components/FileDropzone';
 import { downloadBlob } from '../../utils/file';
 
@@ -13,6 +12,7 @@ export default function PdfInsertBlankPage() {
   const load = async (fs: File[]) => {
     const f = fs[0]; setFile(f); setOut(null); setErr(null);
     try {
+      const { PDFDocument } = await import('pdf-lib');
       const pdf = await PDFDocument.load(await f.arrayBuffer());
       const c = pdf.getPageCount();
       setPageCount(c);
@@ -23,6 +23,7 @@ export default function PdfInsertBlankPage() {
   const apply = async () => {
     if (!file) return;
     try {
+      const { PDFDocument } = await import('pdf-lib');
       const src = await PDFDocument.load(await file.arrayBuffer());
       const first = src.getPage(0);
       const { width, height } = first.getSize();

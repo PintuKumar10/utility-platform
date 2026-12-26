@@ -1,13 +1,14 @@
 import { useState } from 'react';
-import yaml from 'js-yaml';
+import { loadYaml } from '../../utils/heavy';
 
 export default function YamlFormatter() {
   const [input, setInput] = useState('');
   const [output, setOutput] = useState('');
   const [err, setErr] = useState<string | null>(null);
 
-  const format = () => {
+  const format = async () => {
     try {
+      const yaml: any = await loadYaml();
       const parsed = yaml.load(input);
       setOutput(yaml.dump(parsed, { indent: 2, lineWidth: 100 }));
       setErr(null);

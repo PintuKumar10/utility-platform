@@ -1,5 +1,4 @@
 import { useState } from 'react';
-import { PDFDocument, StandardFonts, rgb, degrees } from 'pdf-lib';
 import FileDropzone from '../../components/FileDropzone';
 import { downloadBlob, formatBytes } from '../../utils/file';
 
@@ -15,6 +14,7 @@ export default function PdfWatermark() {
     if (!file) return;
     setErr(null); setOut(null);
     try {
+      const { PDFDocument, StandardFonts, rgb, degrees } = await import('pdf-lib');
       const pdf = await PDFDocument.load(await file.arrayBuffer());
       const font = await pdf.embedFont(StandardFonts.HelveticaBold);
       for (const page of pdf.getPages()) {

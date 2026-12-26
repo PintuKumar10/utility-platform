@@ -1,13 +1,14 @@
 import { useState } from 'react';
-import yaml from 'js-yaml';
+import { loadYaml } from '../../utils/heavy';
 
 export default function JsonToYaml() {
   const [input, setInput] = useState('');
   const [output, setOutput] = useState('');
   const [err, setErr] = useState<string | null>(null);
 
-  const convert = () => {
-    try { setOutput(yaml.dump(JSON.parse(input), { indent: 2, lineWidth: 100 })); setErr(null); }
+  const convert = async () => {
+    try {
+      const yaml: any = await loadYaml(); setOutput(yaml.dump(JSON.parse(input), { indent: 2, lineWidth: 100 })); setErr(null); }
     catch (e) { setErr((e as Error).message); setOutput(''); }
   };
 

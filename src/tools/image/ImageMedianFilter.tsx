@@ -2,6 +2,7 @@ import { useState } from 'react';
 import FileDropzone from '../../components/FileDropzone';
 import { loadImage, canvasToBlob } from '../../utils/image';
 import { downloadBlob } from '../../utils/file';
+import { runImageWorker } from '../../utils/runImageWorker';
 
 export default function ImageMedianFilter() {
   const [file, setFile] = useState<File | null>(null);
@@ -13,7 +14,6 @@ export default function ImageMedianFilter() {
     setBusy(true);
     try {
       const img = await loadImage(file);
-      // Cap working size for performance
       const maxDim = 1200;
       const scale = Math.min(1, maxDim / Math.max(img.width, img.height));
       const w = Math.floor(img.width * scale);
@@ -23,21 +23,8 @@ export default function ImageMedianFilter() {
       const ctx = c.getContext('2d')!;
       ctx.drawImage(img, 0, 0, w, h);
       const src = ctx.getImageData(0, 0, w, h);
-      const dst = ctx.createImageData(w, h);
-      for (let y = 1; y < h - 1; y++) {
-        for (let x = 1; x < w - 1; x++) {
-          for (let ch = 0; ch < 3; ch++) {
-            const vals: number[] = [];
-            for (let dy = -1; dy <= 1; dy++)
-              for (let dx = -1; dx <= 1; dx++)
-                vals.push(src.data[((y + dy) * w + (x + dx)) * 4 + ch]);
-            vals.sort((a, b) => a - b);
-            dst.data[(y * w + x) * 4 + ch] = vals[4];
-          }
-          dst.data[(y * w + x) * 4 + 3] = src.data[(y * w + x) * 4 + 3];
-        }
-      }
-      ctx.putImageData(dst, 0, 0);
+      const result = await runImageWorker({ type: 'median', width: w, height: h, data: src.data.buffer as ArrayBuffer });
+      ctx.putImageData(result, 0, 0);
       setOut(await canvasToBlob(c, 'image/png'));
     } finally { setBusy(false); }
   };

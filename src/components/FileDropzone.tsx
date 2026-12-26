@@ -1,53 +1,40 @@
-import { useRef, useState, DragEvent } from 'react';
+import { useRef, useState } from 'react';
 import { Upload } from 'lucide-react';
 
 interface Props {
-  accept?: string;
+  accept: string;
   multiple?: boolean;
-  maxSizeMB?: number;
   onFiles: (files: File[]) => void;
   label?: string;
 }
 
-export default function FileDropzone({ accept, multiple, maxSizeMB = 50, onFiles, label = 'Drop files here' }: Props) {
-  const inputRef = useRef<HTMLInputElement>(null);
-  const [drag, setDrag] = useState(false);
-  const [error, setError] = useState<string | null>(null);
+export default function FileDropzone({ accept, multiple, onFiles, label }: Props) {
+  const input = useRef<HTMLInputElement>(null);
+  const [dragging, setDragging] = useState(false);
 
-  const handle = (list: FileList | null) => {
-    if (!list || list.length === 0) return;
-    const files = Array.from(list);
-    for (const f of files) {
-      if (f.size > maxSizeMB * 1024 * 1024) {
-        setError(`File "${f.name}" exceeds ${maxSizeMB}MB.`);
-        return;
-      }
-    }
-    setError(null);
-    onFiles(files);
-  };
-
-  const onDrop = (e: DragEvent) => {
-    e.preventDefault();
-    setDrag(false);
-    handle(e.dataTransfer.files);
+  const handle = (fileList: FileList | null) => {
+    if (!fileList) return;
+    const files = Array.from(fileList);
+    if (files.length) onFiles(multiple ? files : [files[0]]);
   };
 
   return (
-    <div>
-      <div
-        onClick={() => inputRef.current?.click()}
-        onDragOver={e => { e.preventDefault(); setDrag(true); }}
-        onDragLeave={() => setDrag(false)}
-        onDrop={onDrop}
-        className={`cursor-pointer rounded-xl border-2 border-dashed p-8 text-center transition-colors ${drag ? 'border-blue-500 bg-blue-50 dark:bg-blue-950/20' : 'border-slate-300 dark:border-slate-700 hover:border-blue-400'}`}>
-        <Upload className="w-8 h-8 mx-auto text-slate-400" />
-        <p className="mt-3 font-medium">{label}</p>
-        <p className="text-sm text-slate-500 mt-1">Click to browse or drag files here</p>
-        <input ref={inputRef} type="file" accept={accept} multiple={multiple} className="hidden"
-          onChange={e => { handle(e.target.files); e.target.value = ''; }} />
-      </div>
-      {error && <p className="mt-2 text-sm text-red-600">{error}</p>}
+    <div
+      onClick={() => input.current?.click()}
+      onDragOver={e => { e.preventDefault(); setDragging(true); }}
+      onDragLeave={() => setDragging(false)}
+      onDrop={e => { e.preventDefault(); setDragging(false); handle(e.dataTransfer.files); }}
+      onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); input.current?.click(); } }}
+      role="button"
+      tabIndex={0}
+      aria-label={label || 'Choose files'}
+      className={`border-2 border-dashed rounded-xl p-10 text-center cursor-pointer transition-colors focus-visible:ring-2 ring-blue-500 outline-none
+        ${dragging ? 'border-blue-500 bg-blue-50 dark:bg-blue-950/30' : 'border-slate-300 dark:border-slate-700 hover:border-blue-400'}`}>
+      <Upload className="w-8 h-8 mx-auto mb-3 text-slate-400" aria-hidden="true" />
+      <p className="text-sm text-slate-600 dark:text-slate-400">{label || 'Drop files here or click to browse'}</p>
+      <p className="text-xs text-slate-400 mt-1">{accept}</p>
+      <input ref={input} type="file" accept={accept} multiple={multiple} className="hidden"
+        onChange={e => handle(e.target.files)} aria-hidden="true" tabIndex={-1} />
     </div>
   );
 }

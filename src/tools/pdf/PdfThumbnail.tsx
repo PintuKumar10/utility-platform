@@ -1,11 +1,9 @@
 import { useState } from 'react';
-import * as pdfjsLib from 'pdfjs-dist';
-import workerSrc from 'pdfjs-dist/build/pdf.worker.min.mjs?url';
 import FileDropzone from '../../components/FileDropzone';
 import { canvasToBlob } from '../../utils/image';
 import { downloadBlob } from '../../utils/file';
+import { loadPdfJs } from '../../utils/heavy';
 
-pdfjsLib.GlobalWorkerOptions.workerSrc = workerSrc;
 
 export default function PdfThumbnail() {
   const [pages, setPages] = useState<string[]>([]);
@@ -17,6 +15,7 @@ export default function PdfThumbnail() {
     const f = files[0];
     setPages([]); setErr(null); setBusy(true);
     try {
+      const pdfjsLib: any = await loadPdfJs();
       const pdf = await pdfjsLib.getDocument({ data: await f.arrayBuffer() }).promise;
       setCount(pdf.numPages);
       const thumbs: string[] = [];

@@ -1,11 +1,12 @@
 import { useState } from 'react';
-import TurndownService from 'turndown';
+import { loadTurndown } from '../../utils/heavy';
 
 export default function HtmlToMarkdown() {
   const [input, setInput] = useState('');
   const [output, setOutput] = useState('');
 
-  const convert = () => {
+  const convert = async () => {
+    const TurndownService = await loadTurndown();
     const td = new TurndownService({ headingStyle: 'atx', codeBlockStyle: 'fenced' });
     setOutput(td.turndown(input));
   };

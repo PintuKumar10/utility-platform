@@ -1,5 +1,4 @@
 import { useState } from 'react';
-import { PDFDocument } from 'pdf-lib';
 import FileDropzone from '../../components/FileDropzone';
 
 export default function PdfMetadataViewer() {
@@ -9,6 +8,7 @@ export default function PdfMetadataViewer() {
   const load = async (files: File[]) => {
     setErr(null); setMeta(null);
     try {
+      const { PDFDocument } = await import('pdf-lib');
       const pdf = await PDFDocument.load(await files[0].arrayBuffer());
       setMeta([
         ['Page count', String(pdf.getPageCount())],

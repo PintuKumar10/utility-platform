@@ -1,10 +1,8 @@
 import { useState } from 'react';
-import * as pdfjsLib from 'pdfjs-dist';
-import workerSrc from 'pdfjs-dist/build/pdf.worker.min.mjs?url';
 import FileDropzone from '../../components/FileDropzone';
 import { downloadBlob } from '../../utils/file';
+import { loadPdfJs } from '../../utils/heavy';
 
-pdfjsLib.GlobalWorkerOptions.workerSrc = workerSrc;
 
 export default function PdfToText() {
   const [text, setText] = useState('');
@@ -16,6 +14,7 @@ export default function PdfToText() {
     const f = files[0];
     setText(''); setErr(null); setBusy(true); setPageInfo('');
     try {
+      const pdfjsLib: any = await loadPdfJs();
       const pdf = await pdfjsLib.getDocument({ data: await f.arrayBuffer() }).promise;
       const parts: string[] = [];
       for (let i = 1; i <= pdf.numPages; i++) {

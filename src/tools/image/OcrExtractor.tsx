@@ -1,5 +1,4 @@
 import { useState } from 'react';
-import { createWorker } from 'tesseract.js';
 import FileDropzone from '../../components/FileDropzone';
 import { downloadBlob } from '../../utils/file';
 
@@ -22,6 +21,7 @@ export default function OcrExtractor() {
     const f = files[0];
     setText(''); setErr(null); setBusy(true); setProgress(0);
     try {
+      const { createWorker } = await import('tesseract.js');
       const worker = await createWorker(lang, 1, {
         logger: (m: any) => {
           if (m.status === 'recognizing text') setProgress(Math.round(m.progress * 100));

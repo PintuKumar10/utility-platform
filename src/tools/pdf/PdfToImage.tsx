@@ -1,11 +1,9 @@
 import { useState } from 'react';
-import * as pdfjsLib from 'pdfjs-dist';
-import workerSrc from 'pdfjs-dist/build/pdf.worker.min.mjs?url';
 import FileDropzone from '../../components/FileDropzone';
 import { canvasToBlob } from '../../utils/image';
 import { downloadBlob, formatBytes } from '../../utils/file';
+import { loadPdfJs } from '../../utils/heavy';
 
-pdfjsLib.GlobalWorkerOptions.workerSrc = workerSrc;
 
 export default function PdfToImage() {
   const [file, setFile] = useState<File | null>(null);
@@ -21,6 +19,7 @@ export default function PdfToImage() {
     const f = files[0];
     setFile(f); setOut(null); setErr(null);
     try {
+      const pdfjsLib: any = await loadPdfJs();
       const pdf = await pdfjsLib.getDocument({ data: await f.arrayBuffer() }).promise;
       setPageCount(pdf.numPages);
       setPage(1);
@@ -31,6 +30,7 @@ export default function PdfToImage() {
     if (!file) return;
     setBusy(true); setErr(null); setOut(null);
     try {
+      const pdfjsLib: any = await loadPdfJs();
       const pdf = await pdfjsLib.getDocument({ data: await file.arrayBuffer() }).promise;
       const p = await pdf.getPage(page);
       const viewport = p.getViewport({ scale });

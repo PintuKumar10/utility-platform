@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import * as XLSX from 'xlsx';
+import { loadXLSX } from '../../utils/heavy';
 import FileDropzone from '../../components/FileDropzone';
 import { downloadBlob } from '../../utils/file';
 
@@ -12,6 +12,7 @@ export default function ExcelToCsv() {
     const f = files[0];
     setErr(null);
     try {
+      const XLSX: any = await loadXLSX();
       const buf = await f.arrayBuffer();
       const wb = XLSX.read(buf, { type: 'array' });
       const sheet = wb.Sheets[wb.SheetNames[0]];

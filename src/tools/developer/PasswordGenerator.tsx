@@ -22,7 +22,8 @@ export default function PasswordGenerator() {
     setPassword(result);
   };
 
-  const copy = async () => { try { await navigator.clipboard.writeText(password); } catch {} };
+  const [copied, setCopied] = useState(false);
+  const copy = async () => { try { await navigator.clipboard.writeText(password); setCopied(true); setTimeout(()=>setCopied(false),1500); } catch {} };
 
   return (
     <div className="space-y-4">
@@ -39,7 +40,7 @@ export default function PasswordGenerator() {
       </div>
       <div className="flex gap-2">
         <button onClick={generate} className="px-4 py-2 bg-blue-600 text-white rounded-lg">Generate</button>
-        {password && <button onClick={copy} className="px-4 py-2 bg-slate-100 dark:bg-slate-700 rounded-lg">Copy</button>}
+        {password && <button onClick={copy} className="px-4 py-2 bg-slate-100 dark:bg-slate-700 rounded-lg">{copied ? '✓ Copied' : 'Copy'}</button>}
       </div>
       {password && (
         <div className="p-3 rounded-lg bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 font-mono text-sm break-all">

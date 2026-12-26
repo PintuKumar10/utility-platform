@@ -1,13 +1,14 @@
 import { useState } from 'react';
-import * as XLSX from 'xlsx';
+import { loadXLSX } from '../../utils/heavy';
 import { downloadBlob } from '../../utils/file';
 
 export default function JsonToExcel() {
   const [input, setInput] = useState('');
   const [err, setErr] = useState<string | null>(null);
 
-  const convert = () => {
+  const convert = async () => {
     try {
+      const XLSX: any = await loadXLSX();
       const parsed = JSON.parse(input);
       if (!Array.isArray(parsed) || parsed.length === 0) throw new Error('Expected a non-empty array of objects');
       const ws = XLSX.utils.json_to_sheet(parsed);

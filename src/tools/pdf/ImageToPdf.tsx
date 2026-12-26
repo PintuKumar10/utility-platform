@@ -1,5 +1,4 @@
 import { useState } from 'react';
-import { PDFDocument } from 'pdf-lib';
 import FileDropzone from '../../components/FileDropzone';
 import { loadImage } from '../../utils/image';
 import { downloadBlob, formatBytes } from '../../utils/file';
@@ -14,6 +13,7 @@ export default function ImageToPdf() {
     if (files.length === 0) return;
     setBusy(true); setErr(null); setOut(null);
     try {
+      const { PDFDocument } = await import('pdf-lib');
       const pdf = await PDFDocument.create();
       for (const f of files) {
         const img = await loadImage(f);

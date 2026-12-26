@@ -1,5 +1,4 @@
 import { useState } from 'react';
-import { PDFDocument } from 'pdf-lib';
 import FileDropzone from '../../components/FileDropzone';
 import { downloadBlob } from '../../utils/file';
 
@@ -13,6 +12,7 @@ export default function PdfPageDelete() {
   const load = async (fs: File[]) => {
     const f = fs[0]; setFile(f); setOut(null); setErr(null); setRemove(new Set());
     try {
+      const { PDFDocument } = await import('pdf-lib');
       const pdf = await PDFDocument.load(await f.arrayBuffer());
       setCount(pdf.getPageCount());
     } catch (e) { setErr((e as Error).message); }
@@ -27,6 +27,7 @@ export default function PdfPageDelete() {
   const apply = async () => {
     if (!file) return;
     try {
+      const { PDFDocument } = await import('pdf-lib');
       const src = await PDFDocument.load(await file.arrayBuffer());
       const keep = [];
       for (let i = 0; i < src.getPageCount(); i++) if (!remove.has(i + 1)) keep.push(i);

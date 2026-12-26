@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import * as XLSX from 'xlsx';
+import { loadXLSX } from '../../utils/heavy';
 import FileDropzone from '../../components/FileDropzone';
 import { downloadBlob } from '../../utils/file';
 
@@ -27,8 +27,9 @@ export default function CsvToExcel() {
   const [csv, setCsv] = useState('');
   const [err, setErr] = useState<string | null>(null);
 
-  const convert = () => {
+  const convert = async () => {
     try {
+      const XLSX: any = await loadXLSX();
       const data = parseCsv(csv);
       if (data.length === 0) throw new Error('No data');
       const ws = XLSX.utils.aoa_to_sheet(data);

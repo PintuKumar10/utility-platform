@@ -1,5 +1,4 @@
 import { useState } from 'react';
-import { PDFDocument } from 'pdf-lib';
 import FileDropzone from '../../components/FileDropzone';
 import { downloadBlob, formatBytes } from '../../utils/file';
 
@@ -13,6 +12,7 @@ export default function PdfPageExtractor() {
     if (!file) return;
     setErr(null); setOut(null);
     try {
+      const { PDFDocument } = await import('pdf-lib');
       const src = await PDFDocument.load(await file.arrayBuffer());
       const total = src.getPageCount();
       const indices = pagesStr.split(',').map(s => parseInt(s.trim()) - 1).filter(i => i >= 0 && i < total);

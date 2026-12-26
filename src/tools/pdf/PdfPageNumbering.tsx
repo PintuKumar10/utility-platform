@@ -1,5 +1,4 @@
 import { useState } from 'react';
-import { PDFDocument, StandardFonts, rgb } from 'pdf-lib';
 import FileDropzone from '../../components/FileDropzone';
 import { downloadBlob, formatBytes } from '../../utils/file';
 
@@ -14,6 +13,7 @@ export default function PdfPageNumbering() {
     if (!file) return;
     setErr(null); setOut(null);
     try {
+      const { PDFDocument, StandardFonts, rgb } = await import('pdf-lib');
       const pdf = await PDFDocument.load(await file.arrayBuffer());
       const font = await pdf.embedFont(StandardFonts.Helvetica);
       const pages = pdf.getPages();
